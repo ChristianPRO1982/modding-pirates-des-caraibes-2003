@@ -411,7 +411,7 @@ int CreateTempQuestCharacters(int n)
 	ch.name = "Soldat";
 	ch.lastname = "";
 	ch.id = "PJ_B1_2_DutchFakeEnglishGuard1";
-	ch.model = "offic_eng";
+	ch.model = "soldier_eng2";
 	ch.sex = "man";
 	ch.sound_type = "soldier";
 	LAi_NoRebirthEnable(ch);
@@ -447,7 +447,7 @@ int CreateTempQuestCharacters(int n)
 	ch.name = "Soldat";
 	ch.lastname = "";
 	ch.id = "PJ_B1_2_DutchFakeEnglishGuard2";
-	ch.model = "offic_eng";
+	ch.model = "soldier_eng3";
 	ch.sex = "man";
 	ch.sound_type = "soldier";
 	LAi_NoRebirthEnable(ch);

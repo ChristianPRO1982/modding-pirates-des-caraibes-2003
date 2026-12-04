@@ -385,6 +385,9 @@ void B12A_SpawnTheftGuards()
 
 	B12_HideCoreB12Npcs();
 
+	B12_SetModel(characterFromID(B12_NPC_GUARD1), "soldier_eng2", "man");
+	B12_SetModel(characterFromID(B12_NPC_GUARD2), "soldier_eng3", "man");
+
 	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD2, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD_CHIEF, B12_DIALOG_FILE_GUARD_CHIEF);

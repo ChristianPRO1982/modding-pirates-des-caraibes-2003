@@ -1,4 +1,4 @@
-string DLG_TEXT[70] = {
+string DLG_TEXT[71] = {
 	"Aaah. Capitaine ",
 	" servant sur le fameux ",
 	". ",
@@ -68,5 +68,6 @@ string DLG_TEXT[70] = {
 	"Vous avez déjà vos instructions. Allez à Conceicao et voyez Barreto.",
 	"Je prends la route.",
 	"Vous avez ce que Barreto devait vous remettre. Maintenant, retournez à Redmond sans attirer l'attention.",
-	"Je poursuis."
+	"Je poursuis.",
+	"À les entendre, j'ai cru qu'ils venaient d'un autre pays. Je serais bien en peine de vous dire lequel."
 };

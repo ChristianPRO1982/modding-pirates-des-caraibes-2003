@@ -79,8 +79,8 @@ void B12B_ResetFakeGuardPresentation()
 	guard2 = characterFromID(B12_NPC_GUARD2);
 	chief = characterFromID(B12_NPC_GUARD_CHIEF);
 
-	B12_SetModel(guard1, "offic_eng", "man");
-	B12_SetModel(guard2, "offic_eng", "man");
+	B12_SetModel(guard1, "soldier_eng2", "man");
+	B12_SetModel(guard2, "soldier_eng3", "man");
 	B12_SetModel(chief, "offic_eng", "man");
 
 	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_GUARD);

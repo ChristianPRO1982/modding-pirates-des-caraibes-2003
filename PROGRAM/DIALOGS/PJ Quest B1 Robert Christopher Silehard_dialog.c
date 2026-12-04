@@ -253,7 +253,7 @@ void ProcessDialogEvent()
 
 		case "B1_2A_stolen_2":
 			d.Text = "Alors ils savaient ce qu'ils prenaient. Nous sommes tres decus... Je suis tres decu par cette issue.";
-			Link.l1 = "Leur parler trahissait autre chose. Des tournures etranges. Presque hollandaises.";
+			Link.l1 = DLG_TEXT[70];
 			Link.l1.go = "B1_2A_stolen_3";
 		break;
 
