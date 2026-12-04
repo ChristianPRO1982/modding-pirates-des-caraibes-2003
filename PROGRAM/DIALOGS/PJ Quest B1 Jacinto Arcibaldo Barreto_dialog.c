@@ -190,6 +190,7 @@ void ProcessDialogEvent()
 		break;
 
 		case "B1_2A_report_stolen_1":
+			B1_AddJournalRecord("8");
 			dialog.text = DLG_TEXT[38];
 			link.l1 = DLG_TEXT[39];
 			link.l1.go = "B1_2A_report_stolen_2";

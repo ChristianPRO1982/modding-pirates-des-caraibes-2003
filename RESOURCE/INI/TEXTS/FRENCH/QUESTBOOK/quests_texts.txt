@@ -1024,6 +1024,12 @@ Pendant le retour vers Redmond, j'ai enfin pu reconstituer la statue complète. I
 J'ai remis la statue complète à Silehard. Son intérêt pour cette affaire dépasse celui d'un simple collectionneur, et je doute que tout cela s'arrête ici.
 #TEXT	6
 Silehard m'a fait entrer dans une affaire plus politique encore. Je dois gagner Conceicao pour y récupérer, auprès du gouverneur portugais, une lettre de cachet anglaise et un cadeau diplomatique.
+#TEXT	7
+De faux soldats anglais m'ont pris la lettre de cachet et le cadeau diplomatique.
+#TEXT	8
+J'ai signalé le vol à Barreto, le gouverneur portugais.
+#TEXT	9
+J'ai signalé le vol à Silehard, le gouverneur anglais.
 #QUEST	PJ_B1_1
 Les Fils de l'Ombre d'Inty
 #TEXT	1
@@ -1065,3 +1071,11 @@ Le gouverneur portugais m'a confie une lettre de cachet et un cadeau diplomatiqu
 Des soldats en uniforme anglais m'ont barré la route et ont exigé la lettre et le cadeau, en prétendant agir sur ordre. Leur façon de parler m'a paru étrange.
 #TEXT	3
 Les soldats sont partis avec la lettre de cachet et le cadeau diplomatique. Je dois décider à qui rapporter le vol en premier, à Barreto ou à Silehard.
+#TEXT	4
+J'ai informé Barreto du vol. Il veut que je prévienne Silehard et que je retrouve les objets.
+#TEXT	5
+J'ai informé Silehard du vol de la lettre de cachet et du cadeau diplomatique.
+#TEXT	6
+Silehard veut que je retrouve les voleurs et que j'établisse leur origine.
+#TEXT	7
+La mission diplomatique est terminée. Je dois reprendre la piste des faux soldats.

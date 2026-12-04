@@ -239,6 +239,7 @@ void ProcessDialogEvent()
 		break;
 
 		case "B1_2A_stolen_1":
+			B1_AddJournalRecord("9");
 			if (B12A_GetReportTarget() == "portugal")
 			{
 				d.Text = "Et vous avez donc cru bon d'aller d'abord trouver Barreto. Apres tout ce que je vous avais explique sur ce qui menace deja ces mers.";

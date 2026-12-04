@@ -458,6 +458,7 @@ void B12A_CompleteTheftScene()
 	B12A_SetStatus(B12A_STATUS_STOLEN);
 	AddQuestRecord(B12A_HEADER, "2");
 	AddQuestRecord(B12A_HEADER, "3");
+	B1_AddJournalRecord("7");
 	LAi_LockFightMode(pchar, false);
 	B12_HideCoreB12Npcs();
 	Log_SetStringToLog("PJ B1.2a: diplomatic objects stolen");
