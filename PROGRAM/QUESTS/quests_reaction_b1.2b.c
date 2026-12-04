@@ -406,9 +406,6 @@ void B12B_StartQuest()
 	}
 
 	B12B_ResetRuntime();
-	DeleteQuestHeader(B12B_HEADER);
-	SetQuestHeader(B12B_HEADER);
-	AddQuestRecord(B12B_HEADER, "1");
 	B12B_SetStatus(B12B_STATUS_DOUWESEN_INQUIRY);
 	pchar.quest_b1_status = "b1_2b_started";
 	B12B_SetSpyRagged();
@@ -433,6 +430,10 @@ void B12B_RegisterWitness(string witnessId)
 {
 	int count;
 
+	if (B12B_GetStatus() != B12B_STATUS_DOUWESEN_INQUIRY)
+	{
+		return;
+	}
 	if (B12B_HasWitness(witnessId))
 	{
 		return;
@@ -441,6 +442,11 @@ void B12B_RegisterWitness(string witnessId)
 	B12B_MarkWitness(witnessId);
 	count = B12B_GetWitnessCount() + 1;
 	B12B_SetWitnessCount(count);
+
+	if (count == 1)
+	{
+		AddQuestRecord(B12B_HEADER, "1");
+	}
 
 	if (count >= 3)
 	{

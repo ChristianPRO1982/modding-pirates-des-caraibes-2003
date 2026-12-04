@@ -506,6 +506,7 @@ void B12A_TransitionToB12B()
 	pchar.quest_b1_status = "b1_2b_started";
 	B12_HideCoreB12Npcs();
 	LAi_LockFightMode(pchar, false);
+	B1_AddJournalRecord("10");
 	B12B_StartQuest();
 }
 

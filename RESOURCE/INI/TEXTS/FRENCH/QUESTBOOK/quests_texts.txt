@@ -1030,6 +1030,8 @@ De faux soldats anglais m'ont pris la lettre de cachet et le cadeau diplomatique
 J'ai signalé le vol à Barreto, le gouverneur portugais.
 #TEXT	9
 J'ai signalé le vol à Silehard, le gouverneur anglais.
+#TEXT	10
+Je dois maintenant mener mon enquête à travers toutes les Caraïbes pour retrouver ces foutus soldats anglais... qui ne sont même pas anglais !
 #QUEST	PJ_B1_1
 Les Fils de l'Ombre d'Inty
 #TEXT	1
