@@ -506,7 +506,7 @@ void B12A_TransitionToB12B()
 	pchar.quest_b1_status = "b1_2b_started";
 	B12_HideCoreB12Npcs();
 	LAi_LockFightMode(pchar, false);
-	Log_SetStringToLog("PJ B1.2a: transition prepared for B1.2b");
+	B12B_StartQuest();
 }
 
 void B1_2A_UpdateQuestTracker()

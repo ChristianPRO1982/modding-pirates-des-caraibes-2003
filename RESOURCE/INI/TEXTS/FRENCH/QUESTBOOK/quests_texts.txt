@@ -1079,3 +1079,8 @@ J'ai informé Silehard du vol de la lettre de cachet et du cadeau diplomatique.
 Silehard veut que je retrouve les voleurs et que j'établisse leur origine.
 #TEXT	7
 La mission diplomatique est terminée. Je dois reprendre la piste des faux soldats.
+
+#QUEST	PJ_B1_2B
+La Lettre dérobée
+#TEXT	1
+Silehard me charge de retrouver les faux soldats. Je vais questionner les habitants des îles sur leur façon de parler, en commençant par Douwesen.

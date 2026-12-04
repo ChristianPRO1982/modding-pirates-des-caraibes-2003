@@ -114,11 +114,20 @@ void B12B_ClearNavalDeathHooks()
 void B12B_CleanupNavalDefense()
 {
 	B12B_ClearNavalDeathHooks();
-	Group_DeleteGroup(B12B_GROUP_CAPTAINS);
-	SetCharacterShipLocation(characterFromID(B12_NPC_CAPTAIN1), "none");
-	SetCharacterShipLocation(characterFromID(B12_NPC_CAPTAIN2), "none");
-	B11_HideNpc(B12_NPC_CAPTAIN1);
-	B11_HideNpc(B12_NPC_CAPTAIN2);
+	if (Group_FindGroup(B12B_GROUP_CAPTAINS) >= 0)
+	{
+		Group_DeleteGroup(B12B_GROUP_CAPTAINS);
+	}
+	if (B11_HasNpc(B12_NPC_CAPTAIN1))
+	{
+		SetCharacterShipLocation(characterFromID(B12_NPC_CAPTAIN1), "none");
+		B11_HideNpc(B12_NPC_CAPTAIN1);
+	}
+	if (B11_HasNpc(B12_NPC_CAPTAIN2))
+	{
+		SetCharacterShipLocation(characterFromID(B12_NPC_CAPTAIN2), "none");
+		B11_HideNpc(B12_NPC_CAPTAIN2);
+	}
 }
 
 bool B12B_AreNavalCaptainsDead()
@@ -341,7 +350,7 @@ void B12B_SetSpyRagged()
 	B12_SetModel(spy, "brodyaga", "man");
 	B12_SetDialogFile(B12_NPC_SPY, B12_DIALOG_FILE_SPY);
 	B12_SetDialogNode(B12_NPC_SPY, "B1_2B_ragged");
-	B11_PlaceNpc(B12_NPC_SPY, "Douwesen_tavern", "goto");
+	ChangeCharacterAddressGroup(spy, "Douwesen_Tavern", "goto", "goto3");
 	LAi_SetCitizenType(spy);
 }
 
@@ -403,7 +412,6 @@ void B12B_StartQuest()
 	B12B_SetStatus(B12B_STATUS_DOUWESEN_INQUIRY);
 	pchar.quest_b1_status = "b1_2b_started";
 	B12B_SetSpyRagged();
-	B12B_SpawnDouwesenWitnesses();
 	Log_SetStringToLog("PJ B1.2b: investigation started");
 }
 
