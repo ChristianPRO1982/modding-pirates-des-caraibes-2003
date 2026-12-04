@@ -1466,7 +1466,7 @@ int CreateTempQuestCharacters(int n)
 	ch.greeting = "Gr_Malcolm Hatcher";
 	n = n + 1;
 	
-	//FIN DE TOUTES LES QUETES S1
+	//FIN DE TOUTES LES QUÊTES S1
 	makeref(ch,Characters[n]);
 	ch.name = "Youyi";
 	ch.lastname = "";
@@ -2014,7 +2014,7 @@ int CreateTempQuestCharacters(int n)
 	n = n + 1;
 	
 	////////////\\\\\\\\\\\\
-	///// FIN DE QUETE \\\\\
+	///// FIN DE QUÊTE \\\\\
 	////////////\\\\\\\\\\\\
 	makeref(ch,Characters[n]);
 	ch.name = "Fabiola";

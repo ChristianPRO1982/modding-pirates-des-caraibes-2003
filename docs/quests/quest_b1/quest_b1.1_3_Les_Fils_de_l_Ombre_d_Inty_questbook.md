@@ -1,8 +1,8 @@
-# B1.1 - Les Fils de l'Ombre d'Inty - Livre de quete
+# B1.1 - Les Fils de l'Ombre d'Inty - Livre de quête
 
 ## Destination
 
-Ces textes sont destines a etre ajoutes dans:
+Ces textes sont destines a être ajoutes dans :
 
 ```text
 RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt
@@ -28,16 +28,16 @@ Les Fils de l'Ombre d'Inty
 Les Fils de l'Ombre d'Inty
 
 #TEXT    1
-Le gouverneur anglais de Redmond m'a demande de lui rapporter plusieurs objets incas. Il pretend vouloir les reunir pour une exposition ou pour enrichir sa collection.
+Le gouverneur anglais de Redmond m'a demande de lui rapporter plusieurs objets incas. Il prétend vouloir les reunir pour une exposition ou pour enrichir sa collection.
 
 #TEXT    2
 Je dois maintenant rassembler les objets incas demandes par le gouverneur anglais.
 
 #TEXT    3
-J'ai reuni les objets demandes. Il ne me reste plus qu'a retourner a Redmond pour les remettre au gouverneur.
+J'ai reuni les objets demandes. Il ne me reste plus qu'a retourner à Redmond pour les remettre au gouverneur.
 
 #TEXT    4
-Le gouverneur m'a parle d'une ancienne secte nommee les Fils de l'Ombre d'Inty. Il pretend qu'une statue leur appartenait autrefois et que ses differentes parties sont encore dispersees entre plusieurs contacts.
+Le gouverneur m'a parle d'une ancienne secte nommee les Fils de l'Ombre d'Inty. Il prétend qu'une statue leur appartenait autrefois et que ses differentes parties sont encore dispersees entre plusieurs contacts.
 
 Je dois me rendre sur la Cote eloignee d'Isla Muelle et ne parler qu'aux Anglais.
 
@@ -48,10 +48,10 @@ J'ai parle au soldat espagnol avant de m'adresser au contact anglais. L'Anglais 
 Le contact anglais d'Isla Muelle refuse de parler devant le soldat espagnol. Il m'a demande de poursuivre la conversation sur son navire.
 
 #TEXT    7
-J'ai obtenu les pieds de la statue. Le prochain contact m'attendrait au Havre radieux, a Conceicao, en compagnie d'un Portugais.
+J'ai obtenu les pieds de la statue. Le prochain contact m'attendrait au Havre radieux, à Conceicao, en compagnie d'un Portugais.
 
 #TEXT    8
-J'ai parle au Portugais avant de m'adresser au contact anglais. L'Anglais a disparu, comme a Isla Muelle. Je devrai revenir demain.
+J'ai parle au Portugais avant de m'adresser au contact anglais. L'Anglais a disparu, comme à Isla Muelle. Je devrai revenir demain.
 
 #TEXT    9
 Le contact anglais de Conceicao refuse lui aussi de parler sur la plage. Il m'attend sur son navire.
@@ -66,43 +66,43 @@ J'ai obtenu les bras de la statue. Le dernier morceau, la tete, n'est plus conse
 J'ai trouve dans la jungle un ancien signe qui semble indiquer un endroit ou creuser.
 
 #TEXT    13
-J'ai retrouve la tete de la statue. Toutes les pieces sont maintenant reunies. Je dois retourner a Redmond pour remettre la statue au gouverneur anglais.
+J'ai retrouve la tete de la statue. Toutes les pieces sont maintenant reunies. Je dois retourner à Redmond pour remettre la statue au gouverneur anglais.
 
 #TEXT    14
-J'ai remis la statue au gouverneur anglais. Son enthousiasme et ses connaissances m'ont paru excessifs pour un simple amateur d'antiquites. Il pretend pourtant que cette statue rejoindra une grande exposition en Europe.
+J'ai remis la statue au gouverneur anglais. Son enthousiasme et ses connaissances m'ont paru excessifs pour un simple amateur d'antiquites. Il prétend pourtant que cette statue rejoindra une grande exposition en Europe.
 
 Le gouverneur estime que je l'ai bien servi et il pourrait me confier des missions plus importantes a l'avenir.
 ```
 
-## Correspondance des etapes
+## Correspondance des étapes
 
-| TEXT | Etat cible | Usage |
+| TEXT | État cible | Usage |
 |---|---|---|
-| 1 | Intro acceptee | Silehard a confie la premiere collecte. |
+| 1 | Intro acceptée | Silehard a confie la première collecte. |
 | 2 | Collecte du premier groupe | Le joueur cherche les objets incas. |
-| 3 | Premier groupe complet | Retour a Redmond. |
-| 4 | Deuxieme entretien avec Silehard | La mission statue commence. |
-| 5 | Echec Isla Muelle | Le joueur a parle au mauvais interlocuteur. |
+| 3 | Premier groupe complet | Retour à Redmond. |
+| 4 | Deuxième entretien avec Silehard | La mission statue commence. |
+| 5 | Échec Isla Muelle | Le joueur a parle au mauvais interlocuteur. |
 | 6 | Isla Muelle, suite anglaise | Transition vers la remise. |
 | 7 | Pieds obtenus | Cap sur Conceicao. |
-| 8 | Echec Conceicao | Le joueur a parle au mauvais interlocuteur. |
+| 8 | Échec Conceicao | Le joueur a parle au mauvais interlocuteur. |
 | 9 | Conceicao, suite anglaise | Transition vers la remise. |
 | 10 | Corps obtenu | Cap sur Douwesen. |
-| 11 | Bras obtenus | Debut de l'exploration jungle. |
+| 11 | Bras obtenus | Début de l'exploration jungle. |
 | 12 | Indice trouve | Le joueur sait qu'il faut creuser. |
-| 13 | Tete obtenue | Retour final vers Silehard. |
-| 14 | Quete terminee | Fermeture de `B1.1` et ouverture de la suite. |
+| 13 | Tête obtenue | Retour final vers Silehard. |
+| 14 | Quête terminée | Fermeture de `B1.1` et ouverture de la suite. |
 
 ## Notes de contenu
 
 - Le journal ne doit jamais nommer Shango.
 - Le journal ne doit jamais confirmer qu'Inty est encore active.
-- Le journal peut trouver Silehard etrange, mais pas le demasquer.
-- Le joueur doit sentir que les "relations diplomatiques" sont douteuses sans recevoir d'explication definitive.
+- Le journal peut trouver Silehard étrange, mais pas le démasquer.
+- Le joueur doit sentir que les "relations diplomatiques" sont douteuses sans recevoir d'explication définitive.
 
-## Sequence de fermeture recommandee
+## Séquence de fermeture recommandée
 
-Sequence cible a la fin:
+Séquence cible à la fin :
 
 ```c
 SetQuestHeader("PJ_B1_1");
@@ -110,11 +110,11 @@ AddQuestRecord("PJ_B1_1", "14");
 CloseQuestHeader("PJ_B1_1");
 ```
 
-Si le header est deja ouvert, ne pas le dupliquer inutilement.
+Si le header est déjà ouvert, ne pas le dupliquer inutilement.
 
 ## Points de vigilance
 
 - Garder le header `PJ_B1_1` distinct du vieux `blaze_to_incas_collection`.
 - Ne pas copier tel quel les anciens textes incas du jeu de base.
-- Verifier les tabulations et espaces autour de `#QUEST` et `#TEXT`.
+- Vérifier les tabulations et espaces autour de `#QUEST` et `#TEXT`.
 - Conserver l'encodage attendu par le fichier final si insertion dans `quests_texts.txt`.

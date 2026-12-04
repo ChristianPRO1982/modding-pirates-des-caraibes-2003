@@ -1,48 +1,48 @@
 # S2 The Lovers' Quest
 
 ## Overview
-`S2` designe une famille de petites quetes urbaines autour de jeunes amoureux qui cherchent un cadeau de fiancailles. Le joueur rencontre un amoureux dans une ville civilisee, accepte de l'aider, trouve le bijou demande, puis le remet a la demoiselle concernee avant la fin du delai.
+`S2` désigne une famille de petites quêtes urbaines autour de jeunes amoureux qui cherchent un cadeau de fiançailles. Le joueur rencontre un amoureux dans une ville civilisée, accepte de l'aider, trouve le bijou demande, puis le remet a la demoiselle concernée avant la fin du délai.
 
-La famille contient 7 variantes au total: une par port civilise. Il n'y a pas de variante sur l'ile des pirates Quebradas Costillas.
+La famille contient 7 variantes au total : une par port civilise. Il n'y a pas de variante sur l'île des pirates Quebradas Costillas.
 
-Ce document decrit la version cible a viser pour la suite. `V3` sert ici de reference technique pour comprendre comment la famille etait branchee, pas de modele a recopier a l'identique.
+Ce document décrit la version cible a viser pour la suite. `V3` sert ici de référence technique pour comprendre comment la famille était branchée, pas de modele a recopier a l'identique.
 
 ## Availability
-`S2` n'est pas disponible des le debut du jeu au niveau runtime. Dans le depot actif, la famille s'ouvre seulement apres `blaze_from_prison_to_residence_complete`.
+`S2` n'est pas disponible des le début du jeu au niveau runtime. Dans le dépôt actif, la famille s'ouvre seulement après `blaze_from_prison_to_residence_complete`.
 
-En revanche, l'amoureux ne fait confiance au joueur que si sa reputation est suffisante. La condition de confiance issue de `V3` est conservee:
+En revanche, l'amoureux ne fait confiance au joueur que si sa réputation est suffisante. La condition de confiance issue de `V3` est conservée :
 
 ```c
 pchar.reputation > 64
 ```
 
-Design attendu:
+Design attendu :
 
-- les amoureux ne peuvent apparaitre qu'apres `blaze_from_prison_to_residence_complete`,
-- un joueur de mauvaise reputation peut les rencontrer mais ne peut pas accepter leur demande,
-- la condition de reputation appartient au dialogue de l'amoureux, pas au spawn,
-- cette condition donne du sens au theme: les amoureux ne confient leur avenir qu'a un capitaine juge fiable.
+- les amoureux ne peuvent apparaitre qu'après `blaze_from_prison_to_residence_complete`,
+- un joueur de mauvaise réputation peut les rencontrer mais ne peut pas accepter leur demande,
+- la condition de réputation appartient au dialogue de l'amoureux, pas au spawn,
+- cette condition donne du sens au thème : les amoureux ne confient leur avenir qu'a un capitaine juge fiable.
 
 ## Quest Loop
-La boucle standard `S2` doit rester simple et courte:
+La boucle standard `S2` doit rester simple et courte :
 
-1. Un amoureux apparait aleatoirement dans une ville civilisee.
-2. Il explique qu'il aime une demoiselle mais qu'il n'a pas les moyens de lui offrir le cadeau de fiancailles qu'elle attend.
-3. Il precise qu'il ne reste qu'une semaine avant le retour d'Europe du pretendant le plus serieux.
+1. Un amoureux apparait aléatoirement dans une ville civilisée.
+2. Il explique qu'il aime une demoiselle mais qu'il n'a pas les moyens de lui offrir le cadeau de fiançailles qu'elle attend.
+3. Il précise qu'il ne reste qu'une semaine avant le retour d'Europe du prétendant le plus sérieux.
 4. Le joueur accepte ou refuse d'aider.
 5. Si le joueur accepte, une variante `S2` devient active.
-6. La demoiselle apparait dans la ville prevue pour cette variante.
+6. La demoiselle apparait dans la ville prévue pour cette variante.
 7. Le joueur doit obtenir le bijou fixe attendu pour cette ville.
-8. Si le joueur remet le bon bijou a temps, la mini-quete est reussie.
-9. Si le delai expire, la mini-quete est perdue.
-10. La variante concernee ne doit plus etre rejouable.
+8. Si le joueur remet le bon bijou a temps, la mini-quête est réussie.
+9. Si le délai expire, la mini-quête est perdue.
+10. La variante concernée ne doit plus être rejouable.
 
-Une seule variante `S2` peut etre active a la fois.
+Une seule variante `S2` peut être active à la fois.
 
 ## Timeout
-Le delai cible est de 7 jours.
+Le délai cible est de 7 jours.
 
-Il doit etre conserve comme parametre interne au code, afin d'eviter de disperser la valeur magique dans plusieurs endroits. Le nom exact peut etre adapte au style du code existant, mais l'intention doit rester claire:
+Il doit être conserve comme paramètre interne au code, afin d'éviter de disperser la valeur magique dans plusieurs endroits. Le nom exact peut être adapte au style du code existant, mais l'intention doit rester claire :
 
 ```c
 QUEST_S2_TIMEOUT_DAYS = 7
@@ -50,26 +50,26 @@ QUEST_S2_TIMEOUT_DAYS = 7
 
 Le timer est arme quand le joueur accepte d'aider l'amoureux.
 
-En cas de reussite, le timer doit etre neutralise proprement.
+En cas de réussite, le timer doit être neutralise proprement.
 
-En cas d'expiration, la variante active est marquee comme terminee mais non reussie.
+En cas d'expiration, la variante active est marquée comme terminée mais non réussie.
 
 ## Spawn Rules
 Le spawn reprend l'esprit de `V3`:
 
-- les PNJ `S2` sont retires des locators a chaque entree de lieu,
-- si aucune variante n'est active, le jeu peut faire apparaitre un amoureux eligible,
-- le choix est aleatoire par ville, avec un point d'apparition stable,
+- les PNJ `S2` sont retires des locators a chaque entrée de lieu,
+- si aucune variante n'est active, le jeu peut faire apparaitre un amoureux éligible,
+- le choix est aléatoire par ville, avec un point d'apparition stable,
 - si une variante est active, seule la demoiselle correspondante doit apparaitre,
 - les amoureux et les demoiselles utilisent des locators de type `goto`,
 - la logique principale de spawn reste dans `QuestsCheck_forLocEnter()`.
 
-Le hasard choisit si la rencontre apparait. Il ne doit pas choisir un nouveau locator a chaque fois.
+Le hasard choisit si la rencontre apparait. Il ne doit pas choisir un nouveau locator à chaque fois.
 
-Le bloc debug de `V3`, qui forcait l'apparition des amoureux, peut rester utile comme reference historique mais ne doit pas etre conserve comme comportement normal.
+Le bloc debug de `V3`, qui forçait l'apparition des amoureux, peut rester utile comme référence historique mais ne doit pas être conserve comme comportement normal.
 
 ## Cities And Fixed Jewels
-Les bijoux restent fixes par ville. Ne pas remplacer ce fonctionnement par un tirage aleatoire.
+Les bijoux restent fixes par ville. Ne pas remplacer ce fonctionnement par un tirage aléatoire.
 
 | Variante | Ville | Amoureux | Demoiselle | Lieu amoureux | Lieu demoiselle | Bijou |
 |---|---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Les bijoux restent fixes par ville. Ne pas remplacer ce fonctionnement par un ti
 | 6 | Greenford | Rawlin Feaver | Astrid Weather | `Greenford_town` | `Greenford_town` | `jewelry15` |
 | 7 | Oxbay | Rys Scorer | Valeria Pride | `Oxbay_town` | `Oxbay_town` | `jewelry16` |
 
-Commentaires de prix a garder pres du mapping technique:
+Commentaires de prix a garder pres du mapping technique :
 
 ```c
 // jewelry6 : bague en argent et saphir = 769
@@ -93,74 +93,74 @@ Commentaires de prix a garder pres du mapping technique:
 // jewelry16 : collier en pierres precieuses = 384
 ```
 
-Note de nettoyage: dans `V3`, l'id de `Alejandra de Zúñiga` semble contenir une tabulation dans certains appels historiques sous son ancien nom. La cible doit utiliser un identifiant propre et stable, sans tabulation parasite.
+Note de nettoyage : dans `V3`, l'id de `Alejandra de Zúñiga` semble contenir une tabulation dans certains appels historiques sous son ancien nom. La cible doit utiliser un identifiant propre et stable, sans tabulation parasite.
 
 ## Dialog Design
-Les dialogues existants de `V3` doivent etre conserves dans leur logique generale:
+Les dialogues existants de `V3` doivent être conserves dans leur logique générale :
 
 - l'amoureux aborde le joueur,
 - il presente son amour et son manque d'argent,
-- il explique le delai d'une semaine,
+- il explique le délai d'une semaine,
 - le joueur peut accepter ou refuser,
-- si la reputation est trop faible, l'amoureux refuse de se confier,
-- la demoiselle reagit au nom de l'amoureux,
+- si la réputation est trop faible, l'amoureux refuse de se confier,
+- la demoiselle réagit au nom de l'amoureux,
 - elle refuse une demande pauvre ou trop simple,
 - elle accepte si le joueur apporte le bon bijou,
 - elle remercie ensuite le joueur.
 
-Ne pas transformer `S2` en quete marchande pure. Le coeur de la quete est le petit theatre romantique: confiance, cadeau, orgueil social, urgence et recompense morale.
+Ne pas transformer `S2` en quête marchande pure. Le coeur de la quête est le petit théâtre romantique : confiance, cadeau, orgueil social, urgence et récompense morale.
 
 ## Success Outcome
-La reussite se produit quand le joueur remet a la demoiselle le bijou fixe attendu par la variante active.
+La réussite se produit quand le joueur remet a la demoiselle le bijou fixe attendu par la variante active.
 
-Comportement attendu:
+Comportement attendu :
 
-1. verifier que le joueur possede le bon bijou,
+1. vérifier que le joueur possède le bon bijou,
 2. retirer ce bijou de l'inventaire,
-3. ajouter l'entree de journal de reussite,
-4. donner les gains de mini-quete,
-5. marquer la variante comme terminee,
-6. marquer la variante comme reussie,
+3. ajouter l'entrée de journal de réussite,
+4. donner les gains de mini-quête,
+5. marquer la variante comme terminée,
+6. marquer la variante comme réussie,
 7. fermer proprement le timer,
-8. fermer le journal de quete si aucune suite immediate n'est a afficher.
+8. fermer le journal de quête si aucune suite immédiate n'est a afficher.
 
-Gains de mini-quete a conserver depuis `V3`:
+Gains de mini-quête a conserver depuis `V3`:
 
 ```c
 ChangeCharacterReputation(pchar, 7);
 AddPartyExp(pchar, 1000 * makeint(pchar.rank));
 ```
 
-Il n'y a pas de gain d'argent direct dans une mini-quete `S2`.
+Il n'y a pas de gain d'argent direct dans une mini-quête `S2`.
 
 ## Failure Outcome
-L'echec se produit quand le timer expire.
+L'échec se produit quand le timer expire.
 
-Comportement attendu:
+Comportement attendu :
 
-1. afficher le log d'echec,
-2. ajouter l'entree de journal d'echec,
-3. marquer la variante active comme terminee,
-4. ne pas la marquer comme reussie,
+1. afficher le log d'échec,
+2. ajouter l'entrée de journal d'échec,
+3. marquer la variante active comme terminée,
+4. ne pas la marquer comme réussie,
 5. remettre `pchar.quest_S2_started` a `0`,
 6. fermer proprement le timer,
-7. empecher cette variante de reapparaitre.
+7. empêcher cette variante de réapparaitre.
 
 Correction importante par rapport a `V3`:
 
-- ne pas deduire la variante terminee depuis `pchar.location`,
-- utiliser la variante active stockee avant remise a zero,
-- par exemple `pchar.quest_S2_started`, ou une variable equivalente comme `pchar.quest_S2_current_city`.
+- ne pas déduire la variante terminée depuis `pchar.location`,
+- utiliser la variante active stockée avant remise a zéro,
+- par exemple `pchar.quest_S2_started`, ou une variable équivalente comme `pchar.quest_S2_current_city`.
 
-Cette correction evite qu'un echec en mer, dans une taverne, dans une jungle ou dans une autre ville ferme la mauvaise variante ou ne ferme aucune variante.
+Cette correction évite qu'un échec en mer, dans une taverne, dans une jungle ou dans une autre ville ferme la mauvaise variante ou ne ferme aucune variante.
 
 ## State Model
-La cible doit distinguer clairement deux notions:
+La cible doit distinguer clairement deux notions :
 
-- `done`: la variante est terminee et ne peut plus etre rejouee,
-- `success`: la variante a ete reussie.
+- `done`: la variante est terminée et ne peut plus être rejouée,
+- `success`: la variante a été réussie.
 
-Nommage recommande, a adapter au style exact du depot actif:
+Nommage recommande, a adapter au style exact du dépôt actif :
 
 ```c
 pchar.quest_S2_Redmond_done
@@ -179,7 +179,7 @@ pchar.quest_S2_Oxbay_done
 pchar.quest_S2_Oxbay_success
 ```
 
-`pchar.quest_S2_started` peut rester l'indicateur de variante active:
+`pchar.quest_S2_started` peut rester l'indicateur de variante active :
 
 ```c
 0 = aucune variante active
@@ -192,41 +192,41 @@ pchar.quest_S2_Oxbay_success
 7 = Oxbay
 ```
 
-Le code doit eviter de remettre `pchar.quest_S2_started` a `0` avant d'avoir utilise sa valeur pour fermer la bonne variante.
+Le code doit éviter de remettre `pchar.quest_S2_started` a `0` avant d'avoir utilise sa valeur pour fermer la bonne variante.
 
 ## Final Encounter
-Quand les 7 variantes ont ete reussies, Fabiola Rochefort apparait et force une discussion avec le joueur.
+Quand les 7 variantes ont été réussies, Fabiola Rochefort apparait et force une discussion avec le joueur.
 
-La logique de rencontre finale de `V3` est bonne dans l'esprit:
+La logique de rencontre finale de `V3` est bonne dans l'esprit :
 
 - apparition dans la location courante,
 - passage en actor type,
 - Fabiola suit le joueur,
 - le dialogue se lance obligatoirement,
-- le joueur reprend ensuite le controle.
+- le joueur reprend ensuite le contrôle.
 
-Condition cible:
+Condition cible :
 
 ```c
 all 7 success flags == true
 ```
 
-Ne pas declencher la Ligue des Fleurs Bleues si les 7 variantes sont seulement `done` mais pas toutes `success`.
+Ne pas déclencher la Ligue des Fleurs Bleues si les 7 variantes sont seulement `done` mais pas toutes `success`.
 
-La Ligue remercie le joueur pour les couples effectivement aides, pas pour les echecs.
+La Ligue remercie le joueur pour les couples effectivement aides, pas pour les échecs.
 
 ## Final Reward
-La recompense finale doit etre fixe.
+La récompense finale doit être fixe.
 
-Ne pas conserver la recompense variable de `V3` basee sur:
+Ne pas conserver la récompense variable de `V3` basée sur :
 
 ```c
 rand(makeint(pchar.skill.Sneak)) + makeint(pchar.rank)
 ```
 
-Cette formule est historique mais peu lisible et sans lien fort avec le theme romantique de la quete.
+Cette formule est historique mais peu lisible et sans lien fort avec le thème romantique de la quête.
 
-Recompense cible:
+Récompense cible :
 
 - 10 x `jewelry6`,
 - 10 x `jewelry7`,
@@ -236,33 +236,33 @@ Recompense cible:
 - 10 x `jewelry15`,
 - 10 x `jewelry16`.
 
-Il ne faut pas ajouter de grosse recompense finale en argent, ni de gros bonus final d'XP. Les mini-quetes donnent deja XP et reputation. Le final sert surtout a rentabiliser les depenses par un coffre de bijoux.
+Il ne faut pas ajouter de grosse récompense finale en argent, ni de gros bonus final d'XP. Les mini-quêtes donnent déjà XP et réputation. Le final sert surtout a rentabiliser les dépenses par un coffre de bijoux.
 
-## Repeatability And Completion
+## Repeatability And Complétion
 Chaque variante `S2` est jouable une seule fois.
 
-La famille n'est pas repetable au sens strict:
+La famille n'est pas répétable au sens strict :
 
-- un amoureux deja aide ou echoue ne reapparait plus,
-- une ville terminee sort du tirage,
-- une variante echouee ne peut pas etre retentee,
+- un amoureux déjà aide ou échoue ne réapparait plus,
+- une ville terminée sort du tirage,
+- une variante échouée ne peut pas être retentée,
 - la rencontre finale est unique,
-- apres la rencontre finale, `S2` est totalement terminee.
+- après la rencontre finale, `S2` est totalement terminée.
 
-Si certaines variantes sont echouees, la famille peut tout de meme cesser de proposer ces villes, mais la rencontre finale de Fabiola ne doit pas se declencher tant que les 7 variantes ne sont pas reussies.
+Si certaines variantes sont échouées, la famille peut tout de même cesser de proposer ces villes, mais la rencontre finale de Fabiola ne doit pas se déclencher tant que les 7 variantes ne sont pas réussies.
 
 ## Questbook
-Le journal de quete reste `PJ_S2`.
+Le journal de quête reste `PJ_S2`.
 
-Les entrees `V3` servent de reference de structure:
+Les entrées `V3` servent de référence de structure :
 
-- entrees de route par ville,
-- entree de contexte amoureux,
-- entree de reussite,
-- entree d'echec,
-- entree finale avec Fabiola Rochefort.
+- entrées de route par ville,
+- entrée de contexte amoureux,
+- entrée de réussite,
+- entrée d'échec,
+- entrée finale avec Fabiola Rochefort.
 
-Format obligatoire du livre de quete:
+Format obligatoire du livre de quête :
 
 ```text
 TEXT    1
@@ -271,23 +271,23 @@ TEXT    2
 Autre texte.
 ```
 
-Ne pas utiliser de guillemets typographiques, de points de suspension typographiques ou de caracteres hors CP1252.
+Ne pas utiliser de guillemets typographiques, de points de suspension typographiques ou de caractères hors CP1252.
 
 ## Technical Anchors
-Points de reference utiles dans le depot historique `V3`:
+Points de référence utiles dans le dépôt historique `V3`:
 
-- logique de spawn: `old_version/V3/PROGRAM/QUESTS/quests.c`
-- reactions et timers: `old_version/V3/PROGRAM/QUESTS/quests_reaction.c`
-- PNJ temporaires: `old_version/V3/PROGRAM/Characters/French/init/TempQuestCharacters.c`
-- dialogue amoureux: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 amant_dialog.c`
-- textes amoureux: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 amant_dialog.h`
-- dialogue demoiselle: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 smjh_dialog.c`
-- textes demoiselle: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 smjh_dialog.h`
-- dialogue final: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 Fabiola Rochefort_dialog.c`
-- textes final: `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 Fabiola Rochefort_dialog.h`
+- logique de spawn : `old_version/V3/PROGRAM/QUESTS/quests.c`
+- réactions et timers : `old_version/V3/PROGRAM/QUESTS/quests_reaction.c`
+- PNJ temporaires : `old_version/V3/PROGRAM/Characters/French/init/TempQuestCharacters.c`
+- dialogue amoureux : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 amant_dialog.c`
+- textes amoureux : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 amant_dialog.h`
+- dialogue demoiselle : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 smjh_dialog.c`
+- textes demoiselle : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 smjh_dialog.h`
+- dialogue final : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 Fabiola Rochefort_dialog.c`
+- textes final : `old_version/V3/PROGRAM/DIALOGS/PJ Quest S2 Fabiola Rochefort_dialog.h`
 - journal `PJ_S2`: `old_version/V3/RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`
 
-Ancres de lecture utiles:
+Ancres de lecture utiles :
 
 - `//quest S2`
 - `pchar.quest_S2_started`
@@ -301,34 +301,34 @@ Ancres de lecture utiles:
 - `Fabiola Rochefort`
 
 ## Notes from V3
-Elements de `V3` a conserver dans l'esprit:
+Éléments de `V3` a conserver dans l'esprit :
 
-- famille de 7 quetes urbaines,
-- une seule variante active a la fois,
-- amoureux places aleatoirement dans les villes,
-- demoiselle placee quand la variante est active,
+- famille de 7 quêtes urbaines,
+- une seule variante active à la fois,
+- amoureux places aléatoirement dans les villes,
+- demoiselle placée quand la variante est active,
 - condition de confiance `pchar.reputation > 64`,
 - bijoux fixes par ville,
-- gains de mini-quete: reputation `+7` et XP `1000 * rank`,
-- rencontre finale forcee par Fabiola Rochefort.
+- gains de mini-quête : réputation `+7` et XP `1000 * rank`,
+- rencontre finale forcée par Fabiola Rochefort.
 
-Ecarts historiques a corriger:
+Écarts historiques a corriger :
 
 - `quest_S2_closed_2` ne doit plus utiliser `pchar.location` pour savoir quelle variante fermer,
-- le final ne doit plus se declencher sur les seuls flags `done`,
-- il faut distinguer les variantes terminees des variantes reussies,
-- la recompense finale ne doit plus dependre de `rank + Sneak`,
+- le final ne doit plus se déclencher sur les seuls flags `done`,
+- il faut distinguer les variantes terminées des variantes réussies,
+- la récompense finale ne doit plus dépendre de `rank + Sneak`,
 - l'id de `Alejandra de Zúñiga` ne doit pas contenir de tabulation parasite.
 
 ## Scope
-Cette spec reste volontairement courte:
+Cette spec reste volontairement courte :
 
-- elle resume `S2` comme mecanique et famille de quetes,
-- elle reprend la mecanique generale de `V3`,
+- elle résume `S2` comme mécanique et famille de quêtes,
+- elle reprend la mécanique générale de `V3`,
 - elle fixe les corrections de robustesse attendues,
-- elle ne cree pas de nouveau fichier de quete sensible,
+- elle ne crée pas de nouveau fichier de quête sensible,
 - elle ne demande pas de nouvel asset graphique,
-- elle ne cree pas de nouveau lieu,
-- elle ne transforme pas `S2` en systeme economique ou marchand.
+- elle ne crée pas de nouveau lieu,
+- elle ne transforme pas `S2` en système économique ou marchand.
 
-Les details fins de reecriture des dialogues, des textes de journal ou des locators exacts peuvent etre documentes plus tard dans une annexe dediee si necessaire.
+Les détails fins de réécriture des dialogues, des textes de journal ou des locators exacts peuvent être documentes plus tard dans une annexe dédiée si nécessaire.

@@ -292,7 +292,7 @@ int CreateFalaiseDeFleurCharacters(int n)
 	// plus de PNJ en ville/port/faubourg
 	if (pchar.quest.PNJ_villes == true) {
 		makeref(ch,Characters[n]);
-		ch.name 	= "Frere Joachim";
+		ch.name 	= "Frère Joachim";
 		ch.lastname 	= "";
 		ch.id		= "Frere Joachim";
 		ch.model = "Monk";
@@ -570,7 +570,7 @@ int CreateFalaiseDeFleurCharacters(int n)
 	// plus de PNJ en ville/port/faubourg
 	if (pchar.quest.PNJ_villes == true) {
 		makeref(ch,Characters[n]);
-		ch.name 	= "Frere Pierre";
+		ch.name 	= "Frère Pierre";
 		ch.lastname 	= "";
 		ch.id		= "Frere Pierre";
 		ch.model = "monk2";
@@ -1191,7 +1191,7 @@ int CreateFalaiseDeFleurCharacters(int n)
 		n = n + 1;
 
 		makeref(ch,Characters[n]);
-		ch.name 	= "Pere Guy Gilbert";
+		ch.name 	= "Père Guy Gilbert";
 		ch.lastname 	= "";
 		ch.id		= "Pere Guy Gilbert";
 		ch.model = "priest_spa";
@@ -1565,7 +1565,7 @@ int CreateFalaiseDeFleurCharacters(int n)
 	// plus de PNJ en ville/port/faubourg
 	if (pchar.quest.PNJ_villes == true) {
 		makeref(ch,Characters[n]);
-		ch.name 	= "Pere Emeric";
+		ch.name 	= "Père Emeric";
 		ch.lastname 	= "";
 		ch.id		= "Pere Emeric";
 		ch.model = "priest";

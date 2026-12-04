@@ -30,12 +30,12 @@ Ce bras droit du joueur n'intervient jamais. On le croise à terre dans les ports
 
 Pendant `B1.2b`, Malcolm sert explicitement de PNJ de "triche".
 
-Regle retenue:
+Règle retenue :
 
-- si `B1.2b` est ouverte et que la piste du Francais n'a pas encore ete identifiee, Malcolm donne une instruction courte, directe et spoilante;
-- son aide reste active entre l'ouverture de `B1.2b` et la validation de l'enquete a `Douwesen`.
+- si `B1.2b` est ouverte et que la piste du Français n'a pas encore été identifiée, Malcolm donne une instruction courte, directe et spoilante ;
+- son aide reste active entre l'ouverture de `B1.2b` et la validation de l'enquête a `Douwesen`.
 
-Replique de reference:
+Réplique de référence :
 
 ```text
 Capt'aine, des expressions comme celles entendus, ca se trouve dans les rues des villes. Va parler aux habitants de chaque ville de ces maudites iles et reprenons la mer au plus vite.

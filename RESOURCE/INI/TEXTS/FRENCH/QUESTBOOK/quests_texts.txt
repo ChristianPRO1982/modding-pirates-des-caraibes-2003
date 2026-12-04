@@ -5,11 +5,11 @@ Des troupes françaises ont pris la colonie anglaise d'Oxbay. Les Français ont ré
 #QUEST	Story_1stTaskReceived
 Mener une reconnaissance à Oxbay, prise par l'ennemi.
 #TEXT	1
-Je n'aurais peut-être pas dû dire au gouverneur qu'Oxbay avait été attaquée. Quand il a appris la nouvelle, il a tout de suite entamé des préparatifs de guerre et a failli réquisitionné mon navire. J'ai été obligé de me joindre à l'armée du roi afin de ne pas perdre mon navire. La première mission que m'a confiée le gouverneur est de débarquer sur l'île d'Oxbay, non loin de la ville assiégée, de m'introduire dans la ville et d'apprendre tout ce que je pourrai sur les forces françaises et leurs plans.
+Je n'aurais peut-être pas dû dire au gouverneur qu'Oxbay avait été attaquée. Quand il a appris la nouvelle, il a tout de suite entamé des préparatifs de guerre et a failli réquisitionner mon navire. J'ai été obligé de me joindre à l'armée du roi afin de ne pas perdre mon navire. La première mission que m'a confiée le gouverneur est de débarquer sur l'île d'Oxbay, non loin de la ville assiégée, de m'introduire dans la ville et d'apprendre tout ce que je pourrai sur les forces françaises et leurs plans.
 #TEXT	2
 À mon arrivée à Oxbay, j'ai réussi à parler avec le tavernier, un dénommé Everard Gordon. Il m'a dit que les habitants étaient prêts à apporter toute l'aide qu'ils pourraient pour libérer Oxbay. Les Français ont un comportement détestable et les habitants les haïssent. Le tavernier m'a également dit que les Français recrutaient des volontaires pour leurs équipages. C'est l'occasion rêvée d'introduire un espion parmi eux. Au cours de la conversation, l'idée m'est venue de sympathiser avec un officier français, de le faire boire puis de lui soutirer toutes les informations dont j'aurais besoin.
 #TEXT	4
-Tout a marché comme je l'espérais. Sous la menace et ivre, Massoni m'a dit que le navire l'Oiseau mouillait dans le port de Falaise de Fleur. C'est ce bâtiment qui est censé livrer des munitions aux forces françaises, mais il ne prendra la mer tant que lorsqu'ils auront trouvé un navire d'escorte. Dois-je en informer Silehard ou simplement naviguer jusqu'à Falaise de Fleur et me rendre compte de la situation par moi-même ?
+Tout a marché comme je l'espérais. Sous la menace et ivre, Massoni m'a dit que le navire l'Oiseau mouillait dans le port de Falaise de Fleur. C'est ce bâtiment qui est censé livrer des munitions aux forces françaises, mais il ne prendra la mer que lorsqu'ils auront trouvé un navire d'escorte. Dois-je en informer Silehard ou simplement naviguer jusqu'à Falaise de Fleur et me rendre compte de la situation par moi-même ?
 #TEXT	5
 Après avoir rendu compte de la situation à Silehard, celui-ci m'a donné de l'or et m'a dit de faire en sorte que l'Oiseau ne puisse pas rejoindre Oxbay. C'est plus facile à dire qu'à faire. En me rendant à Falaise de Fleur pour y évaluer la situation, je pourrai peut-être trouver un moyen de mener à bien cette mission.
 #TEXT	6
@@ -153,7 +153,7 @@ J'ai trouvé une lettre dans la maison de Rheims. Il y demande à quelqu'un de l'a
 #TEXT	10
 J'ai tué les gardes et j'ai réussi à entrer dans la maison. Nous allons voir ce que je vais pouvoir y trouver.
 #TEXT	11
-Le gouverneur Silehard n'a pas trop mal réagi à la nouvelle de mon échec. Je m'attandais à ce qu'il soit furieux. Il m'a même payé le restant de la somme prévue pour cette mission. Dame Fortune me sourit peut-être.
+Le gouverneur Silehard n'a pas trop mal réagi à la nouvelle de mon échec. Je m'attendais à ce qu'il soit furieux. Il m'a même payé le restant de la somme prévue pour cette mission. Dame Fortune me sourit peut-être.
 #TEXT	12
 J'ai découvert que Rheims avait bien séjourné à Quebradas Costillas. Il a passé le plus clair de son temps à la taverne. Je devrais sûrement parler à la tavernière. Je suis sûr qu'elle aura quelque chose d'intéressant à me raconter.
 #TEXT	13
@@ -376,7 +376,7 @@ La dure vie d'assassin.
 #TEXT	1
 Ambroz Bricenos m'a engagé pour tuer Mateus Santos. Santos habite à Isla Muelle, dans la maison qui se trouve à droite du chantier naval.
 #TEXT	2
-Je n'ai pas réussi à tuerc Santos. Mais lui ne m'a pas tué non plus ; en réalité, il m'a proposé un travail. J'ai accepté et ma cible est maintenant Ambroz Bricenos. Bricenos m'attend sur le rivage de Conceicao, près du repaire des contrebandiers.
+Je n'ai pas réussi à tuer Santos. Mais lui ne m'a pas tué non plus ; en réalité, il m'a proposé un travail. J'ai accepté et ma cible est maintenant Ambroz Bricenos. Bricenos m'attend sur le rivage de Conceicao, près du repaire des contrebandiers.
 #TEXT	3
 Ambroz Bricenos est mort. Je dois retourner voir Santos pour ma récompense.
 #TEXT	4
@@ -618,7 +618,7 @@ Le 'professeur' m'a pris pour un animiste et m'a dit où se trouvait le repaire. 
 #TEXT	36
 Tous les animistes sont morts, y compris leur maître. Ça n'a pas été un adversaire facile. Je dois maintenant ramener les enfants à Douwesen et annoncer la réussite de la mission au père Bernard.
 #TEXT	37
-Avec le démantèlement du groupee d'animistes, mes problèmes sont résolus. Le 'Mefisto', la frégate aux voiles noires, m'attendait dans la baie.
+Avec le démantèlement du groupe d'animistes, mes problèmes sont résolus. Le 'Mefisto', la frégate aux voiles noires, m'attendait dans la baie.
 #QUEST	artois
 Artois Voysey.
 #TEXT	1
@@ -710,7 +710,7 @@ Escorter un navire marchand jusqu'à Douwesen.
 #TEXT	1
 Je dois escorter un navire marchand jusqu'à Douwesen.
 #QUEST convoy_por
-Escorter unnavire marchand jusqu'à Conceicao.
+Escorter un navire marchand jusqu'à Conceicao.
 #TEXT	1
 Je dois escorter un navire marchand jusqu'à Conceicao.
 #QUEST	convoy_smg
@@ -965,34 +965,34 @@ J'ai rencontré Fabiola Rochefort, une vieille femme qui m'a observé depuis tout 
 #QUEST	PJ_S3
 Par l'Article du Sabre
 #TEXT	1
-Un homme peu frequentable m'a propose un contrat en dehors de la ville. Il m'a finalement donne le nom de sa cible. Ses explications sont troubles. Avant de lever la main, je ferais mieux d'interroger les habitants.
+Un homme peu fréquentable m'a proposé un contrat en dehors de la ville. Il m'a finalement donné le nom de sa cible. Ses explications sont troubles. Avant de lever la main, je ferais mieux d'interroger les habitants.
 #TEXT	2
-La cible est morte. Reste a savoir si j'ai rendu justice ou si je me suis laisse acheter par un menteur. Le commanditaire m'attend pour regler le contrat.
+La cible est morte. Reste à savoir si j'ai rendu justice ou si je me suis laissé acheter par un menteur. Le commanditaire m'attend pour régler le contrat.
 #TEXT	3
-J'ai choisi de laisser partir la cible. Si mes soupcons sont justes, le vrai danger se trouve peut-etre du cote du commanditaire.
+J'ai choisi de laisser partir la cible. Si mes soupçons sont justes, le vrai danger se trouve peut-être du côté du commanditaire.
 #TEXT	4
-Le commanditaire m'a paye comme promis. L'affaire est close, mais l'or pese parfois plus lourd que le sang.
+Le commanditaire m'a payé comme promis. L'affaire est close, mais l'or pèse parfois plus lourd que le sang.
 #TEXT	5
-Le commanditaire a tire l'acier quand il a compris que je ne suivrais pas son jeu. Il est mort par la lame qu'il voulait acheter.
+Le commanditaire a tiré l'acier quand il a compris que je ne suivrais pas son jeu. Il est mort par la lame qu'il voulait acheter.
 #TEXT	6
-La ville sait maintenant que j'ai elimine une crapule. Certains habitants me remercient a demi-mot. Dans ces iles, c'est deja beaucoup.
+La ville sait maintenant que j'ai éliminé une crapule. Certains habitants me remercient à demi-mot. Dans ces îles, c'est déjà beaucoup.
 #TEXT	7
-J'ai fait tuer un innocent. L'or est bienvenu, mais il laisse un gout amer.
+J'ai fait tuer un innocent. L'or est bienvenu, mais il laisse un goût amer.
 #TEXT	8
-J'ai laisse filer une vraie menace. Les habitants risquent de payer longtemps mon erreur.
+J'ai laissé filer une vraie menace. Les habitants risquent de payer longtemps mon erreur.
 #TEXT	9
-Le commanditaire m'a designe Jean-Baptiste Lemoine. Si je dois agir, je veux d'abord savoir quel homme il est vraiment.
+Le commanditaire m'a désigné Jean-Baptiste Lemoine. Si je dois agir, je veux d'abord savoir quel homme il est vraiment.
 #TEXT	10
-Le commanditaire m'a designe Jeanne Mercier. Si je dois agir, je veux d'abord savoir quelle femme elle est vraiment.
+Le commanditaire m'a désigné Jeanne Mercier. Si je dois agir, je veux d'abord savoir quelle femme elle est vraiment.
 
 #QUEST	PJ_S3_CODEX
 Codex des Frères de l'Horizon
 #TEXT	1
-Article X - Des Mots Interdits en Mer : "Certains mots attirent la malchance et les tempêtes. Le mot ?retraite? est formellement proscrit en mer. Celui qui le prononce devra affronter une bouteille à la mer contenant? un message d'amour de sa mère."
+Article X - Des Mots Interdits en Mer : "Certains mots attirent la malchance et les tempêtes. Le mot « retraite » est formellement proscrit en mer. Celui qui le prononce devra affronter une bouteille à la mer contenant un message d'amour de sa mère."
 #TEXT	2
-Article IX - De l'Hospitalité Obligée : "Tout navire pirate doit offrir refuge à un frère ou une s?ur du Code traqué(e) par les autorités, sauf si ladite personne a trahi l'Article I. Le refus d'accueil est vu comme une tentative de collaboration terrestre."
+Article IX - De l'Hospitalité Obligée : "Tout navire pirate doit offrir refuge à un frère ou une soeur du Code traqué(e) par les autorités, sauf si ladite personne a trahi l'Article I. Le refus d'accueil est vu comme une tentative de collaboration terrestre."
 #TEXT	3
-Article VIII - Du Droit au Duel : "Lorsqu'un litige éclate entre pirates, le duel à l'épée ou au pistolet peut être invoqué. Le duel doit être public, loyal, et les témoins doivent être sobres au minimum de l'?il gauche."
+Article VIII - Du Droit au Duel : "Lorsqu'un litige éclate entre pirates, le duel à l'épée ou au pistolet peut être invoqué. Le duel doit être public, loyal, et les témoins doivent être sobres au minimum de l'oeil gauche."
 #TEXT	4
 Article VII - Du Partage Juste du Butin : "Tout butin trouvé ou pris en mer devra être partagé équitablement selon les parts jurées. Les tricheurs auront les poches cousues et les doigts comptés à la dague."
 #TEXT	5
@@ -1023,7 +1023,7 @@ Pendant le retour vers Redmond, j'ai enfin pu reconstituer la statue complète. I
 #TEXT	5
 J'ai remis la statue complète à Silehard. Son intérêt pour cette affaire dépasse celui d'un simple collectionneur, et je doute que tout cela s'arrête ici.
 #TEXT	6
-Silehard m'a fait entrer dans une affaire plus politique encore. Je dois gagner Conceicao pour y recuperer, aupres du gouverneur portugais, une lettre de cachet anglaise et un cadeau diplomatique.
+Silehard m'a fait entrer dans une affaire plus politique encore. Je dois gagner Conceicao pour y récupérer, auprès du gouverneur portugais, une lettre de cachet anglaise et un cadeau diplomatique.
 #QUEST	PJ_B1_1
 Les Fils de l'Ombre d'Inty
 #TEXT	1

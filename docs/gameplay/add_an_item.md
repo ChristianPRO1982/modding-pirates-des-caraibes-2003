@@ -227,7 +227,7 @@ itm.picIndex = 4;
 itm.picTexture = "ITEMS_4";
 ```
 
-### Point critique : `itm.name` et `itm.describe` sont des cles techniques
+### Point critique : `itm.name` et `itm.describe` sont des clés techniques
 
 Les champs :
 
@@ -257,16 +257,16 @@ Les bras de la statue inca.
 }
 ```
 
-Convention recommandee :
+Convention recommandée :
 
-- utiliser un prefixe stable lie a la quete ou au systeme, par exemple `PJ_B1_1_`
+- utiliser un préfixe stable lie a la quête ou au système, par exemple `PJ_B1_1_`
 - garder la forme `...itmname...` pour le nom et `...itmdescr...` pour la description
-- pour des objets de quete suivis individuellement dans l'inventaire, preferer des cles dediees a des cles generiques partagees
+- pour des objets de quête suivis individuellement dans l'inventaire, préférer des clés dédiées a des clés génériques partagées
 
-Consequence pratique :
+Conséquence pratique :
 
-- si la cle n'existe pas dans `ItemsDescribe.txt`, les interfaces ne peuvent pas afficher correctement le nom ou la description ;
-- reutiliser une cle generique n'est correct que pour des objets reellement interchangeables, pas pour des fragments de quete que le joueur doit distinguer un par un.
+- si la clé n'existe pas dans `ItemsDescribe.txt`, les interfaces ne peuvent pas afficher correctement le nom ou la description ;
+- réutiliser une clé générique n'est correct que pour des objets réellement interchangeables, pas pour des fragments de quête que le joueur doit distinguer un par un.
 
 
 Cela veut dire qu'en pratique l'image doit �tre ajout�e dans l'atlas correspondant � `ITEMS_1` � `ITEMS_6`, pas comme un fichier isol� d�clar� directement dans l'item.

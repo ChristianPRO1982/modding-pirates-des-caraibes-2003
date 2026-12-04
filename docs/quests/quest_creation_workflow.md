@@ -1,33 +1,33 @@
-# Workflow de creation d'une quete sans nouvel asset
+# Workflow de création d'une quête sans nouvel asset
 
 ## Objectif
-Ce workflow sert a creer une nouvelle quete en reutilisant uniquement les fichiers plats du depot. Il ne suppose ni nouvelle ile, ni nouveau model, ni nouveau son, ni nouvelle video.
+Ce workflow sert à créer une nouvelle quête en réutilisant uniquement les fichiers plats du dépôt. Il ne suppose ni nouvelle île, ni nouveau model, ni nouveau son, ni nouvelle video.
 
-Contrainte pratique a garder en tete des le debut:
+Contrainte pratique a garder en tête des le début :
 
-- les fichiers plats historiques du runtime, surtout sous `PROGRAM/` et `RESOURCE/`, sont a preserver en `ISO-8859-1`,
-- il faut eviter les sauvegardes automatiques en `UTF-8` qui peuvent corrompre ou reformater silencieusement ces fichiers.
+- les fichiers plats historiques du runtime, surtout sous `PROGRAM/` et `RESOURCE/`, sont a préserver en `ISO-8859-1`,
+- il faut éviter les sauvegardes automatiques en `UTF-8` qui peuvent corrompre ou reformater silencieusement ces fichiers.
 
-Le cas cible est:
+Le cas cible est :
 
 - un lieu existant,
 - un PNJ existant ou temporaire,
 - un enchainement de dialogues,
-- une progression geree par `PChar.quest.*`,
-- un journal de quete dans `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`.
+- une progression gérée par `PChar.quest.*`,
+- un journal de quête dans `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`.
 
-## 1. Chaine complete d'une quete
+## 1. Chaîne complete d'une quête
 
-Une quete propre passe en general par cette chaine:
+Une quête propre passe en général par cette chaîne :
 
 1. Choisir un lieu et des locators existants.
-2. Choisir ou creer le PNJ de quete.
+2. Choisir ou créer le PNJ de quête.
 3. Donner au PNJ un fichier de dialogue.
-4. Poser un etat initial de quete.
-5. Declarer une ou plusieurs conditions de progression.
-6. Traiter la progression dans les handlers de quete.
+4. Poser un état initial de quête.
+5. Déclarer une ou plusieurs conditions de progression.
+6. Traiter la progression dans les handlers de quête.
 7. Mettre a jour le journal et les messages visibles.
-8. Nettoyer les conditions, scenes et etats temporaires.
+8. Nettoyer les conditions, scènes et états temporaires.
 
 ## 2. Families de fichiers a modifier
 
@@ -42,57 +42,57 @@ Une quete propre passe en general par cette chaine:
 - `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`
 - `RESOURCE/INI/TEXTS/FRENCH/globals.txt`
 
-Note d'encodage:
+Note d'encodage :
 
 - pour ces fichiers historiques, conserver `ISO-8859-1`,
-- verifier l'encodage avant une grosse serie d'edits ou apres un copier-coller externe.
+- vérifier l'encodage avant une grosse série d'édits ou après un copier-coller externe.
 
-### Dans ce depot, la branche de travail la plus concrete est
+### Dans ce dépôt, la branche de travail la plus concrète est
 - `PROGRAM/Characters/French/init/*.c`
 - `PROGRAM/DIALOGS/French/*.h`
 
-## 3. Etape 1: choisir un lieu existant
+## 3. Étape 1 : choisir un lieu existant
 
-Verifier les vrais IDs dans:
+Vérifier les vrais IDs dans :
 
 - `PROGRAM/Locations/init/*.c`
 - `PROGRAM/Locations/init/QuestLocations.c`
 - `PROGRAM/Locations/location_init.txt`
 
-Ce qu'il faut fixer des le debut:
+Ce qu'il faut fixer des le début :
 
 - `location id`
 - `locator group`
 - `locator name`
-- chemins de sortie/reload si la scene change de lieu
+- chemins de sortie/reload si la scène change de lieu
 
-Si un lieu temporaire suffit et qu'il existe deja dans `QuestLocations.c`, le reutiliser plutot que creer une nouvelle geometrie.
+Si un lieu temporaire suffit et qu'il existe déjà dans `QuestLocations.c`, le réutiliser plutôt que créer une nouvelle géométrie.
 
-## 4. Etape 2: choisir ou creer le PNJ
+## 4. Étape 2 : choisir ou créer le PNJ
 
-### Reutiliser un PNJ existant
-Le plus economique est souvent de reutiliser:
+### Réutiliser un PNJ existant
+Le plus économique est souvent de réutiliser :
 
 - un tavernier,
 - un gouverneur,
 - un marchand,
-- un PNJ de quete deja scenario-compatible.
+- un PNJ de quête déjà scénario-compatible.
 
-Dans ce cas, on modifie surtout:
+Dans ce cas, on modifie surtout :
 
 - son dialogue,
 - son `Dialog.CurrentNode`,
-- son etat `NPChar.quest.*`,
-- eventuellement quelques reactions dans `QUESTS/*.c`.
+- son état `NPChar.quest.*`,
+- éventuellement quelques réactions dans `QUESTS/*.c`.
 
-### Creer un PNJ temporaire
-Si besoin, le definir dans un fichier d'init adapte, par exemple:
+### Créer un PNJ temporaire
+Si besoin, le définir dans un fichier d'init adapte, par exemple :
 
 - `PROGRAM/Characters/French/init/StoryCharacters.c`
 - `PROGRAM/Characters/French/init/TempQuestCharacters.c`
 - `PROGRAM/Characters/French/init/TempQuestEnemy.c`
 
-Champs a verifier au minimum:
+Champs a vérifier au minimum :
 
 - `ch.id`
 - `ch.name` / `ch.lastname`
@@ -105,61 +105,61 @@ Champs a verifier au minimum:
 - `ch.greeting`
 - type IA via `LAi_*`
 
-## 5. Etape 3: brancher le dialogue
+## 5. Étape 3 : brancher le dialogue
 
-Creer ou modifier le couple:
+Créer ou modifier le couple :
 
 - `PROGRAM/DIALOGS/<nom>_dialog.c`
 - `PROGRAM/DIALOGS/French/<nom>_dialog.h`
 
-Le `.c` doit:
+Le `.c` doit :
 
-- lire l'etat de la quete,
+- lire l'état de la quête,
 - offrir les branches utiles,
-- poser ou avancer les flags de quete,
-- declencher un event ou une condition si necessaire.
+- poser ou avancer les flags de quête,
+- déclencher un évent ou une condition si nécessaire.
 
-Le `.h` doit:
+Le `.h` doit :
 
 - contenir toutes les lignes `DLG_TEXT[]`,
-- rester dans le meme ordre que la logique du `.c`.
+- rester dans le même ordre que la logique du `.c`.
 
-Bon reflexe:
+Bon réflexe :
 
-- faire partir la quete depuis un noeud de dialogue explicite,
-- eviter les branches magiques diffuses dans tout le script.
+- faire partir la quête depuis un noeud de dialogue explicite,
+- éviter les branches magiques diffuses dans tout le script.
 
-## 6. Etape 4: poser l'etat initial de quete
+## 6. Étape 4 : poser l'état initial de quête
 
-L'etat peut etre lance:
+L'état peut être lance :
 
 - depuis un dialogue,
 - depuis l'init d'un personnage,
-- depuis un handler de quete precedent.
+- depuis un handler de quête précèdent.
 
-Exemples courants:
+Exemples courants :
 
 ```c
 PChar.quest.MyQuest = "begin";
 PChar.quest.MyQuestStage = "talked_to_tavernkeeper";
 ```
 
-Si la quete doit apparaitre dans le journal:
+Si la quête doit apparaitre dans le journal :
 
 ```c
 SetQuestHeader("MyQuest");
 AddQuestRecord("MyQuest", "1");
 ```
 
-Les textes correspondants doivent exister dans:
+Les textes correspondants doivent exister dans :
 
 - `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`
 
-## 7. Etape 5: declarer la progression
+## 7. Étape 5 : déclarer la progression
 
-Les conditions sont verifiees par `PROGRAM/QUESTS/quests_check.c`.
+Les conditions sont vérifiées par `PROGRAM/QUESTS/quests_check.c`.
 
-Conditions typiques:
+Conditions typiques :
 
 - `location`
 - `locator`
@@ -170,7 +170,7 @@ Conditions typiques:
 - `MapEnter`
 - `ExitFromLocation`
 
-Exemple de structure:
+Exemple de structure :
 
 ```c
 PChar.quest.MyQuestStep.win_condition.l1 = "location";
@@ -179,28 +179,28 @@ PChar.quest.MyQuestStep.win_condition = "MyQuestStepComplete";
 PChar.quest.MyQuestStep.fail_condition = "MyQuestFailed";
 ```
 
-## 8. Etape 6: comprendre le dispatcher de quete
+## 8. Étape 6 : comprendre le dispatcher de quête
 
-Le point cle du depot est dans `PROGRAM/QUESTS/quests.c`.
+Le point clé du dépôt est dans `PROGRAM/QUESTS/quests.c`.
 
 ### Ce qui se passe
-- `quests.c` enregistre les handlers et inclut les sous-fichiers de quete.
-- Quand une completion est declenchee, `quests.c` appelle `QuestComplete()` puis `BothQuestComplete()`.
-- `PROGRAM/QUESTS/quests_check.c` peut aussi appeler les deux quand une `win_condition` ou `fail_condition` se resout.
+- `quests.c` enregistre les handlers et inclut les sous-fichiers de quête.
+- Quand une complétion est déclenchée, `quests.c` appelle `QuestComplete()` puis `BothQuestComplete()`.
+- `PROGRAM/QUESTS/quests_check.c` peut aussi appeler les deux quand une `win_condition` ou `fail_condition` se résout.
 
 ### Lecture pratique
 - `PROGRAM/QUESTS/quests_reaction.c`
-  A utiliser pour la logique principale de la quete.
+  A utiliser pour la logique principale de la quête.
 - `PROGRAM/QUESTS/both_reaction.c`
-  A utiliser pour les reactions partagees, les scenes transverses, ou les patterns deja factorises.
+  A utiliser pour les réactions partagées, les scènes transverses, ou les patterns déjà factorises.
 - `PROGRAM/QUESTS/quests_movie.c`
-  A utiliser si la progression demande une mise en scene.
+  A utiliser si la progression demande une mise en scène.
 - `PROGRAM/QUESTS/quests_scenes.c`
-  A utiliser si la progression est portee par une scene script plus structuree.
+  A utiliser si la progression est portée par une scène script plus structurée.
 
-## 9. Etape 7: mettre en scene les personnages
+## 9. Étape 7 : mettre en scène les personnages
 
-Pour les scenes de quete, on reutilise surtout:
+Pour les scènes de quête, on réutilise surtout :
 
 - `ChangeCharacterAddressGroup()`
 - `LAi_SetActorType()`
@@ -210,55 +210,55 @@ Pour les scenes de quete, on reutilise surtout:
 - `LAi_SetStayType()`
 - `LAi_group_MoveCharacter()`
 
-Regle importante:
+Règle importante :
 
-- le PNJ doit etre dans le bon lieu et charge au bon moment,
+- le PNJ doit être dans le bon lieu et charge au bon moment,
 - le locator doit exister,
 - le type IA doit correspondre a l'action attendue.
 
-Avant de bricoler, relire:
+Avant de bricoler, relire :
 
 - `PROGRAM/Loc_ai/doc/functions.txt`
 - `PROGRAM/Loc_ai/doc/character_type.txt`
 
-## 10. Etape 8: journal et messages
+## 10. Étape 8 : journal et messages
 
-### Journal de quete
-Ajouter la quete et ses paragraphes dans:
+### Journal de quête
+Ajouter la quête et ses paragraphes dans :
 
 - `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`
 
-Structure attendue:
+Structure attendue :
 
 - `#QUEST <id>`
-- titre de quete
+- titre de quête
 - `#TEXT <n>`
-- texte de l'etape
+- texte de l'étape
 
 ### Messages globaux
-Si la quete utilise `Log_SetStringToLog(GlobalStringConvert(...))`, ajouter les cles dans:
+Si la quête utilise `Log_SetStringToLog(GlobalStringConvert(...))`, ajouter les clés dans :
 
 - `RESOURCE/INI/TEXTS/FRENCH/globals.txt`
 
-Ne pas confondre:
+Ne pas confondre :
 
-- journal de quete -> `quests_texts.txt`
+- journal de quête -> `quests_texts.txt`
 - message bref / rumeur / forme d'adresse / texte global -> `globals.txt`
 
-## 11. Etape 9: fermer proprement la quete
+## 11. Étape 9 : fermer proprement la quête
 
-Checklist de fin de quete:
+Checklist de fin de quête :
 
-- `SetQuestHeader(...)` si la quete doit apparaitre au journal
-- `AddQuestRecord(...)` pour chaque etape importante
-- `CloseQuestHeader(...)` si la quete est terminee
+- `SetQuestHeader(...)` si la quête doit apparaitre au journal
+- `AddQuestRecord(...)` pour chaque étape importante
+- `CloseQuestHeader(...)` si la quête est terminée
 - `win_condition` correctes
 - `fail_condition` correctes
-- conditions one-shot marquees `.over = "yes"` si necessaire
-- PNJ temporaires retires ou remis dans un etat stable
-- dialogues temporaires rendus a leur fichier/noeud normal si necessaire
+- conditions one-shot marquées `.over = "yes"` si nécessaire
+- PNJ temporaires retires ou remis dans un état stable
+- dialogues temporaires rendus a leur fichier/noeud normal si nécessaire
 
-Exemples de nettoyage frequents:
+Exemples de nettoyage fréquents :
 
 ```c
 PChar.quest.MyQuestStep.over = "yes";
@@ -269,30 +269,30 @@ CloseQuestHeader("MyQuest");
 
 ## 12. Workflow minimal recommande
 
-### Cas standard "nouvelle quete sur lieu existant"
+### Cas standard "nouvelle quête sur lieu existant"
 1. Choisir un port, une taverne ou un lieu de ville existant.
-2. Reutiliser un PNJ ou en declarer un temporaire.
-3. Ajouter une branche de dialogue qui lance la quete.
+2. Réutiliser un PNJ ou en déclarer un temporaire.
+3. Ajouter une branche de dialogue qui lance la quête.
 4. Poser `SetQuestHeader()` et `AddQuestRecord("...","1")`.
-5. Ajouter une `win_condition` simple: lieu, locator, timer, ou mort de PNJ.
-6. Gerer cette completion dans `quests_reaction.c`.
-7. Ajouter le texte de l'etape suivante dans `quests_texts.txt`.
+5. Ajouter une `win_condition` simple : lieu, locator, timer, ou mort de PNJ.
+6. Gérer cette complétion dans `quests_reaction.c`.
+7. Ajouter le texte de l'étape suivante dans `quests_texts.txt`.
 8. Fermer les conditions inutiles et nettoyer les PNJ.
 
-## 13. Pieges frequents
+## 13. Pièges fréquents
 
 - Modifier `quests_reaction.old` au lieu de `quests_reaction.c`.
 - Oublier le header `PROGRAM/DIALOGS/French/*.h`.
 - Utiliser un mauvais `location id` en se fiant au nom affiche au lieu de l'ID runtime.
-- Lancer une scene sur un locator inexistant.
-- Poser une `win_condition` sans la desactiver ensuite.
+- Lancer une scène sur un locator inexistant.
+- Poser une `win_condition` sans la désactiver ensuite.
 - Ajouter un texte de journal sans l'appeler via `AddQuestRecord()`.
-- Ajouter un `GlobalStringConvert()` sans la cle dans `globals.txt`.
-- Sauvegarder un fichier historique en `UTF-8` alors que le depot attend ici du `ISO-8859-1`.
+- Ajouter un `GlobalStringConvert()` sans la clé dans `globals.txt`.
+- Sauvegarder un fichier historique en `UTF-8` alors que le dépôt attend ici du `ISO-8859-1`.
 
-## 14. Definition de fini
-Une quete est "propre" dans ce depot quand un lecteur peut suivre sans deviner:
+## 14. Définition de fini
+Une quête est "propre" dans ce dépôt quand un lecteur peut suivre sans deviner :
 
 `init PNJ -> dialogue de depart -> etat PChar.quest -> condition -> handler de completion -> journal -> nettoyage`
 
-Si une de ces etapes manque ou est implicite, il faut resserrer le design avant d'ajouter davantage de logique.
+Si une de ces étapes manque ou est implicite, il faut resserrer le design avant d'ajouter davantage de logique.

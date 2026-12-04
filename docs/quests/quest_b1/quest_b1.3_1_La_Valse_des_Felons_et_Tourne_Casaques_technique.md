@@ -1,20 +1,20 @@
-# B1.3 - La Valse des Felons et Tourne-Casaques - Technique
+# B1.3 - La Valse des Félons et Tourne-Casaques - Technique
 
 ## Overview
 
-`B1.3` couvre:
+`B1.3` couvre :
 
 - `B1.3 - La Valse des Felons et Tourne-Casaques`
 - `B1.3a - Kidnaping de la fille du gouverneur francais`
 
 Cette partie est la campagne de guerre de l'arc `B1`.
 
-Elle doit:
+Elle doit :
 
-- faire vivre la "drole de guerre" issue de `B1.2`;
-- donner au joueur dix missions de guerre et de duplicite;
-- memoriser ses fidelites, trahisons et succes;
-- ouvrir eventuellement l'entree de la France via `B1.3a`;
+- faire vivre la "drôle de guerre" issue de `B1.2`;
+- donner au joueur dix missions de guerre et de duplicité ;
+- mémoriser ses fidélités, trahisons et succès ;
+- ouvrir éventuellement l'entrée de la France via `B1.3a`;
 - produire l'issue politique qui branche vers `B1.4a`, `B1.4b`, `B1.4c` ou `B1.4d`.
 
 ## Documents
@@ -28,26 +28,26 @@ Elle doit:
 
 `B1.3` n'est pas une seule mission longue mais une campagne.
 
-Contraintes:
+Contraintes :
 
-- dix missions principales maximum;
-- une meme ossature doit supporter plusieurs choix de loyaute;
-- `B1.3a` reste une branche laterale structurelle, pas une quete completement separee du reste de la campagne;
-- les resultats doivent pouvoir se resumer par des compteurs et quelques flags clefs;
-- la France reste neutre jusqu'a l'evenement de la fille du gouverneur.
+- dix missions principales maximum ;
+- une même ossature doit supporter plusieurs choix de loyauté ;
+- `B1.3a` reste une branche latérale structurelle, pas une quête complètement séparée du reste de la campagne ;
+- les résultats doivent pouvoir se résumer par des compteurs et quelques flags clefs ;
+- la France reste neutre jusqu'à l'événement de la fille du gouverneur.
 
 ## Availability
 
-Conditions cibles:
+Conditions cibles :
 
-- `B1.2b` terminee;
-- timer de quatorze jours arrive a son terme;
-- relations de guerre posees;
+- `B1.2b` terminée ;
+- timer de quatorze jours arrive a son terme ;
+- relations de guerre posées ;
 - `pchar.quest_b1_3_available = "yes"`.
 
 ## Quest Headers
 
-Headers recommandes:
+Headers recommandes :
 
 ```text
 PJ_B1_3
@@ -56,13 +56,13 @@ PJ_B1_3A
 
 ## Campaign Model
 
-La campagne `B1.3` doit etre pensee comme une boucle:
+La campagne `B1.3` doit être pensée comme une boucle :
 
-1. attribution de mission;
-2. execution;
-3. debriefing;
-4. lecture de loyaute / trahison;
-5. mise a jour des scores;
+1. attribution de mission ;
+2. exécution ;
+3. debriefing ;
+4. lecture de loyauté / trahison ;
+5. mise a jour des scores ;
 6. mission suivante.
 
 ## Mission Families
@@ -70,22 +70,22 @@ La campagne `B1.3` doit etre pensee comme une boucle:
 la première moitier, les anglais font des coups bas alors que les espagnols sont plus pour des missions de guerre franche. La deuxième moitier, les anglais muscle le jeu car ils perdent du terrain et les espagnols essais des coups fourbes. Effet miroir.
 Dans le récit : "Les espagnols gagnent les premières batailles pendant que les anglais s'organise et essai de déstabiliser l'adversaire. Silehard n'est pas un maître de guerre et préfère mener sa barque. Puis les espagnols montrent quelques signes de faiblesse et les anglais en profite pour muscler leurs attaques directes. Les espagnols répliquent par des sabotages.
 
-Les dix missions n'ont pas encore toutes leur nom final, mais elles doivent rester dans ces familles:
+Les dix missions n'ont pas encore toutes leur nom final, mais elles doivent rester dans ces familles :
 
-1. pour les anglo-hollandais : sabotage;
-2. pour les hispano-portugais : couler un navire de poudre;
-3. pour les hispano-portugais : couler un navire de nouvelles armes puissantes;
-4. pour les anglo-hollandais : escorte d'un navire à bon port;
-5. pour les hispano-portugais : action navale limitee, destruction d'une flotille légère de transport de troupe;
-6. pour les anglo-hollandais : arraisonner un bateau enemi pour connaitre les plans de bataille;
-7. pour les anglo-hollandais : couler le navire d'un amiral;
-8. pour les anglo-hollandais : détruire une flotille de guerre;
-9. pour les hispano-portugais : sabotage;
+1. pour les anglo-hollandais : sabotage ;
+2. pour les hispano-portugais : couler un navire de poudre ;
+3. pour les hispano-portugais : couler un navire de nouvelles armes puissantes ;
+4. pour les anglo-hollandais : escorte d'un navire à bon port ;
+5. pour les hispano-portugais : action navale limitée, destruction d'une flotille légère de transport de troupe ;
+6. pour les anglo-hollandais : arraisonner un bateau enemi pour connaître les plans de bataille ;
+7. pour les anglo-hollandais : couler le navire d'un amiral ;
+8. pour les anglo-hollandais : détruire une flotille de guerre ;
+9. pour les hispano-portugais : sabotage ;
 10. pour les hispano-portugais : prendre part à une bataille ouverte où les deux camps sont à forces égales.
 
 ## State Machine
 
-Etat global recommande:
+État global recommande :
 
 ```text
 not_started
@@ -105,9 +105,9 @@ b1_4_ready
 
 ## Scoring Model
 
-Compteurs recommandes:
+Compteurs recommandes :
 
-| Flag | Role |
+| Flag | Rôle |
 |---|---|
 | `pchar.quest_b1_3_score_england_holland` | Points donnes au camp anglo-hollandais |
 | `pchar.quest_b1_3_score_spain_portugal` | Points donnes au camp hispano-portugais |
@@ -115,37 +115,37 @@ Compteurs recommandes:
 | `pchar.quest_b1_3_missions_completed` | Missions principales accomplies |
 | `pchar.quest_b1_3_alignment` | Tendance finale du joueur |
 
-## Resolution Families
+## Résolution Families
 
-Sept fins cibles au niveau politique:
+Sept fins cibles au niveau politique :
 
-1. neutre;
-2. allie Angleterre-Hollande;
-3. incorpore Angleterre-Hollande;
-4. hero Angleterre-Hollande;
-5. allie Espagne-Portugal;
-6. incorpore Espagne-Portugal;
-7. hero Espagne-Portugal.
+1. neutre ;
+2. allie Angleterre-Hollande ;
+3. incorpore Angleterre-Hollande ;
+4. héro Angleterre-Hollande ;
+5. allie Espagne-Portugal ;
+6. incorpore Espagne-Portugal ;
+7. héro Espagne-Portugal.
 
-Ces fins doivent ensuite determiner le branchement vers `B1.4`.
+Ces fins doivent ensuite déterminer le branchement vers `B1.4`.
 
 ## `B1.3a` Trigger
 
-Condition narrative cible:
+Condition narrative cible :
 
-- si le joueur a obtenu six victoires confirmees pour le camp hispano-portugais;
-- si la France est encore neutre;
-- alors le gouverneur francais signale le kidnaping de sa fille.
+- si le joueur a obtenu six victoires confirmées pour le camp hispano-portugais ;
+- si la France est encore neutre ;
+- alors le gouverneur français signale le kidnaping de sa fille.
 
-`B1.3a` doit:
+`B1.3a` doit :
 
-- prouver que Shango veut maintenir la France hors du conflit;
-- permettre de sauver la fille vivante;
-- ouvrir ensuite la possibilite de `B1.4d`.
+- prouver que Shango veut maintenir la France hors du conflit ;
+- permettre de sauver la fille vivante ;
+- ouvrir ensuite la possibilité de `B1.4d`.
 
 ## France Entry Logic
 
-Etats minimaux:
+États minimaux :
 
 - `not_considering_entry`
 - `considering_entry`
@@ -156,45 +156,45 @@ Etats minimaux:
 
 ## Runtime Surfaces
 
-Fichiers cibles probables:
+Fichiers cibles probables :
 
 - `PROGRAM/QUESTS/quests_reaction.c`
 - `PROGRAM/DIALOGS/...` des gouverneurs et contacts de guerre
 - `PROGRAM/Characters/French/init/TempQuestCharacters.c`
 - `RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt`
 
-Fichiers potentiellement touches plus tard:
+Fichiers potentiellement touches plus tard :
 
-- relations entre nations;
-- eventuels PNJ-officiers recrutables;
+- relations entre nations ;
+- éventuels PNJ-officiers recrutables ;
 - navires et escortes de mission.
 
 ## Suggested Flags
 
-| Flag | Role |
+| Flag | Rôle |
 |---|---|
-| `pchar.quest_b1_3_status` | Etat global de campagne |
+| `pchar.quest_b1_3_status` | État global de campagne |
 | `pchar.quest_b1_3_current_mission` | Mission active `01..10` |
 | `pchar.quest_b1_3_score_england_holland` | Score camp 1 |
 | `pchar.quest_b1_3_score_spain_portugal` | Score camp 2 |
 | `pchar.quest_b1_3_betrayal_count` | Trahisons |
-| `pchar.quest_b1_3a_status` | Etat de la fille du gouverneur |
-| `pchar.quest_b1_france_status` | Etat politique francais |
-| `pchar.quest_b1_3_final_outcome` | Une des 7 resolutions |
+| `pchar.quest_b1_3a_status` | État de la fille du gouverneur |
+| `pchar.quest_b1_france_status` | État politique français |
+| `pchar.quest_b1_3_final_outcome` | Une des 7 résolutions |
 | `pchar.quest_b1_4_branch` | Branche suivante retenue |
 
 ## Branches to `B1.4`
 
-Sorties cibles:
+Sorties cibles :
 
 - neutre -> `B1.4a`
 - route Shango / anglo-hollandaise -> `B1.4b`
 - route hispano-portugaise sans France salvatrice -> `B1.4c`
-- route hispano-portugaise avec France engagee et fille sauvee -> `B1.4d`
+- route hispano-portugaise avec France engagée et fille sauvée -> `B1.4d`
 
 ## Anti-patterns
 
-- Ecrire dix quetes sans ossature commune.
-- Faire de `B1.3a` une quete independante sans effet geopolitique.
-- Ne memoriser que le dernier camp choisi au lieu d'un historique de campagne.
-- Oublier de preparer la branche `B1.4` a la fin de `B1.3`.
+- Écrire dix quêtes sans ossature commune.
+- Faire de `B1.3a` une quête indépendante sans effet géopolitique.
+- Ne mémoriser que le dernier camp choisi au lieu d'un historique de campagne.
+- Oublier de préparer la branche `B1.4` à la fin de `B1.3`.

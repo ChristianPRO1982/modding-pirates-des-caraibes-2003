@@ -252,7 +252,7 @@ int CreateOxbayCharacters(int n)
 		n = n + 1;
 		
 		makeref(ch,Characters[n]);
-		ch.name 	= "Frere Bartholomew";
+		ch.name 	= "FrËre Bartholomew";
 		ch.lastname 	= "";
 		ch.id		= "Frere Bartholomew";
 		ch.model	= "Monk2";
@@ -2362,7 +2362,7 @@ int CreateOxbayCharacters(int n)
 		n = n + 1;
 
 		makeref(ch,Characters[n]);
-		ch.name = "Pere Gilbert";
+		ch.name = "PËre Gilbert";
 		ch.lastname = "";
 		ch.id = "Pere Gilbert";
 		ch.model = "Monk";
@@ -3384,7 +3384,7 @@ int CreateOxbayCharacters(int n)
 	n = n + 1;
 
 	makeref(ch,Characters[n]);			//Father Jerald
-	ch.name 	= "Pùre";
+	ch.name 	= "PËre";
 	ch.lastname 	= "Jerald";
 	ch.id		= "Father Jerald";
 	ch.model	= "monk";

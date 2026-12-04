@@ -42,8 +42,8 @@ Swear_10 {Diable !}
 
 TimeGreeting {Bonjour}
 
-Rumour_1 {Il ne s'est pas passé grand-chose récemment. Tout a été assez calme. Je me demande combien de temps ça va durer!}
-Rumour_2 {J'ai entendu dire qu'un cimetière indigène avait été découvert dans la mine d'Oxbay. On aurait trouvé beaucoup d'ossements, de la vaisselle, des épis et des assiettes de terre cuite, mais pas l'ombre d'une once d'or!}
+Rumour_1 {Il ne s'est pas passé grand-chose récemment. Tout a été assez calme. Je me demande combien de temps ça va durer !}
+Rumour_2 {J'ai entendu dire qu'un cimetière indigène avait été découvert dans la mine d'Oxbay. On aurait trouvé beaucoup d'ossements, de la vaisselle, des épis et des assiettes de terre cuite, mais pas l'ombre d'une once d'or !}
 Rumour_3 {J'ai entendu dire que le gouverneur de Redmond avait fait jeter un marchand au cachot pour une malheureuse bagarre de taverne. On dit qu'il a ordonné l'arrestation afin de pouvoir confisquer les stocks de ce marchand.}
 Rumour_4 {J'ai entendu dire que le gouverneur de Redmond avait fait jeter un marchand au cachot pour une malheureuse bagarre de taverne. On dit qu'il a ordonné l'arrestation afin de pouvoir confisquer les stocks de ce marchand.}
 Rumour_5 {J'ai entendu dire que le gouverneur de Redmond avait fait jeter un marchand au cachot pour une malheureuse bagarre de taverne. On dit qu'il a ordonné l'arrestation afin de pouvoir confisquer les stocks de ce marchand.}

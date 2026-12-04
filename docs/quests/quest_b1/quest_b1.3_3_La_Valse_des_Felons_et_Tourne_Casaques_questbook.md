@@ -1,4 +1,4 @@
-# B1.3 - La Valse des Felons et Tourne-Casaques - Livre de quete
+# B1.3 - La Valse des Félons et Tourne-Casaques - Livre de quête
 
 ## Headers recommandes
 
@@ -7,11 +7,11 @@
 #QUEST    PJ_B1_3A
 ```
 
-## `PJ_B1_3` - structure recommandee
+## `PJ_B1_3` - structure recommandée
 
-`B1.3` etant une campagne modulaire, le journal doit rester lisible sans dupliquer dix fois la meme structure.
+`B1.3` étant une campagne modulaire, le journal doit rester lisible sans dupliquer dix fois la même structure.
 
-Trame recommandee:
+Trame recommandée :
 
 ```text
 #QUEST    PJ_B1_3
@@ -28,13 +28,13 @@ On m'a confie une premiere mission dans ce conflit. Il me faudra choisir a qui m
 J'ai accompli une mission de guerre. Les camps commencent a mesurer ma valeur... et ma loyaute.
 
 #TEXT    4
-Une nouvelle mission m'est proposee. La guerre reste limitee, mais chaque succes deplace l'equilibre.
+Une nouvelle mission m'est proposee. La guerre reste limitee, mais chaque succès deplace l'equilibre.
 
 #TEXT    5
 Le conflit prend une tournure plus trouble. Plusieurs ordres contradictoires laissent penser qu'une main cachee encourage cette guerre.
 
 #TEXT    6
-Ma conduite durant cette campagne commence a me designer une place: mercenaire, allie, incorpore... ou traitre.
+Ma conduite durant cette campagne commence a me designer une place : mercenaire, allie, incorpore... ou traitre.
 
 #TEXT    7
 La campagne approche de sa conclusion. Les gouvernements savent maintenant quel homme je suis devenu pour eux.
@@ -43,7 +43,7 @@ La campagne approche de sa conclusion. Les gouvernements savent maintenant quel 
 La guerre s'acheve pour moi sur une issue politique decisive.
 ```
 
-## `PJ_B1_3A` - structure recommandee
+## `PJ_B1_3A` - structure recommandée
 
 ```text
 #QUEST    PJ_B1_3A
@@ -65,4 +65,4 @@ La fille du gouverneur est sauvee. La France peut maintenant prendre parti.
 
 ## Note de forme
 
-Pour `B1.3`, il est preferable d'ajouter des records de mission numerotes ou appendus a `PJ_B1_3` plutot que de creer dix headers differents.
+Pour `B1.3`, il est préférable d'ajouter des records de mission numérotes ou appendus a `PJ_B1_3` plutôt que de créer dix headers différents.

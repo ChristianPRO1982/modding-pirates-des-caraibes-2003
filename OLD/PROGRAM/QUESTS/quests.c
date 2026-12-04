@@ -133,7 +133,7 @@ void QuestsCheck_forLocEnter()
 	if (makeint(pchar.quest_M1_step) == 0 && pchar.location == "QC_pirate_house_inside") PlaceCharacter(characterFromID("Francois_l_Olonnais"), "goto", homelocation);
 	if (makeint(pchar.quest_M1_step) == 9 && pchar.location == "QC_pirate_house_inside") PlaceCharacter(characterFromID("Chui A-poo"), "goto", homelocation);
 	
-	// POUR CREER DES QUETES
+	// POUR CRÉER DES QUÊTES
 	// SetNationRelation2MainCharacter(PIRATE, RELATION_FRIEND);
 	// SetNationRelation2MainCharacter(FRANCE, RELATION_FRIEND);
 	//PJ connaitre a chaque reload des informations (ex : position = pchar.location)

@@ -1,47 +1,47 @@
-# B1.4 - Guerre dans les Caraibes - Pilotage
+# B1.4 - Guerre dans les Caraïbes - Pilotage
 
 ## Objectif
 
-Ordonner l'implementation du bloc final a branches.
+Ordonner l'implémentation du bloc final a branches.
 
 ## Ordre recommande
 
-### Etape 1 - Selecteur de branche
+### Étape 1 - Sélecteur de branche
 
 Calculer la sortie de `B1.3` et poser `pchar.quest_b1_4_branch`.
 
-### Etape 2 - Journal `B1.4`
+### Étape 2 - Journal `B1.4`
 
 Ajouter les headers des branches.
 
-### Etape 3 - `B1.4a`
+### Étape 3 - `B1.4a`
 
 Commencer par la mini-route neutre, la plus courte et la plus structurante.
 
-### Etape 4 - Route commune de fin
+### Étape 4 - Route commune de fin
 
-Poser les flags et evenements de convergence:
+Poser les flags et événements de convergence :
 
-- chute de Shango;
-- confrontation Silehard;
-- epilogue sosie.
+- chute de Shango ;
+- confrontation Silehard ;
+- épilogue sosie.
 
-### Etape 5 - `B1.4c`
+### Étape 5 - `B1.4c`
 
-Implementer ensuite la route hispano-portugaise seculiere.
+Implémenter ensuite la route hispano-portugaise séculière.
 
-### Etape 6 - `B1.4d`
+### Étape 6 - `B1.4d`
 
-Implementer la route francaise complete:
+Implémenter la route française complete :
 
-- revelation ecclesiale;
-- fin d'Inty;
-- infiltration de Shango;
+- révélation ecclésiale ;
+- fin d'Inty ;
+- infiltration de Shango ;
 - final naval et duel.
 
-### Etape 7 - `B1.4b`
+### Étape 7 - `B1.4b`
 
-Traiter la route Shango, qui demandera le plus de ton specifique.
+Traiter la route Shango, qui demandera le plus de ton spécifique.
 
 ## Logs recommandes
 
@@ -55,12 +55,12 @@ Log_SetStringToLog("PJ B1.4: silehard final started");
 Log_SetStringToLog("PJ B1.4: sosie installed");
 ```
 
-## Definition de fini
+## Définition de fini
 
-`B1.4` est stable quand:
+`B1.4` est stable quand :
 
-1. la bonne branche est selectionnee apres `B1.3`;
-2. la route neutre peut rebrancher proprement;
-3. chaque branche atteint une forme de confrontation avec Shango;
-4. la convergence finale vers Silehard fonctionne;
-5. l'epilogue du sosie ferme l'arc proprement.
+1. la bonne branche est sélectionnée après `B1.3`;
+2. la route neutre peut rebrancher proprement ;
+3. chaque branche atteint une forme de confrontation avec Shango ;
+4. la convergence finale vers Silehard fonctionne ;
+5. l'épilogue du sosie ferme l'arc proprement.

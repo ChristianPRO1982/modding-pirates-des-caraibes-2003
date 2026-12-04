@@ -1,61 +1,61 @@
-# B1.3 - La Valse des Felons et Tourne-Casaques - Dialogues
+# B1.3 - La Valse des Félons et Tourne-Casaques - Dialogues
 
-## Role du fichier
+## Rôle du fichier
 
-Ce document regroupe les familles de scenes a ecrire pour `B1.3` et `B1.3a`.
+Ce document regroupe les familles de scènes a écrire pour `B1.3` et `B1.3a`.
 
 ## 1. Gouverneurs de guerre
 
-Fonctions:
+Fonctions :
 
-- presenter les missions;
-- flatter ou menacer selon la reputation du joueur;
-- faire sentir que chaque camp aimerait le posseder sans totalement lui faire confiance.
+- présenter les missions ;
+- flatter ou menacer selon la réputation du joueur ;
+- faire sentir que chaque camp aimerait le posséder sans totalement lui faire confiance.
 
 ## 2. Debriefings de mission
 
-Fonctions:
+Fonctions :
 
-- evaluer la mission;
-- memoriser la loyaute;
+- évaluer la mission ;
+- mémoriser la loyauté ;
 - offrir une lecture politique de l'action.
 
 ## 3. Trahison
 
-Les dialogues de trahison doivent:
+Les dialogues de trahison doivent :
 
-- etre sobres;
-- privilegier le calcul et l'opportunisme, pas le melodrame;
+- être sobres ;
+- privilégier le calcul et l'opportunisme, pas le mélodrame ;
 - montrer que le joueur n'est pas le seul a manipuler.
 
 ## 4. Rumeurs de corruption
 
-Pendant `B1.3`, des fragments de dialogue doivent faire monter Shango sans la nommer clairement:
+Pendant `B1.3`, des fragments de dialogue doivent faire monter Shango sans la nommer clairement :
 
-- pretres etranges;
-- officiers incoherents;
-- dignitaires secrets;
-- contradictions entre ordres officiels et actions reellement demandees.
+- prêtres étranges ;
+- officiers incohérents ;
+- dignitaires secrets ;
+- contradictions entre ordres officiels et actions réellement demandées.
 
-## 5. Gouverneur francais
+## 5. Gouverneur français
 
-Dans `B1.3a`, il doit:
+Dans `B1.3a`, il doit :
 
-- etre digne;
-- hesiter a engager la France;
-- reagir comme un pere avant de reagir comme un diplomate.
+- être digne ;
+- hésiter a engager la France ;
+- réagir comme un père avant de réagir comme un diplomate.
 
-## 6. Fille du gouverneur francais
+## 6. Fille du gouverneur français
 
-Objectifs:
+Objectifs :
 
-- en faire un enjeu politique vivant, pas un simple drapeau a rapporter;
-- faire comprendre qu'elle a ete prise pour peser sur une nation.
+- en faire un enjeu politique vivant, pas un simple drapeau a rapporter ;
+- faire comprendre qu'elle a été prise pour peser sur une nation.
 
 ## 7. Fin de campagne
 
-Les dialogues finaux doivent:
+Les dialogues finaux doivent :
 
-- nommer la place politique du joueur;
-- preparer la branche `B1.4`;
-- ne pas epuiser d'avance toutes les revelations sur Shango.
+- nommer la place politique du joueur ;
+- préparer la branche `B1.4`;
+- ne pas épuiser d'avance toutes les révélations sur Shango.

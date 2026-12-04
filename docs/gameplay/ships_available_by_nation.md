@@ -2,7 +2,7 @@
 
 
 
-Le fichier contient **168 entrées** : 160 variantes nationales, soit 32 par pays, et 8 entrées hors catalogue national. Les cinq pays disposent des mêmes catégories ; seules leurs caractéristiques changent. ?filecite?turn0file0?
+Le fichier contient **168 entrées** : 160 variantes nationales, soit 32 par pays, et 8 entrées hors catalogue national. Les cinq pays disposent des mêmes catégories ; seules leurs caractéristiques changent.
 
 > J?emploie ici « disponible » au sens de **type déclaré pour le pays dans `InitShips()`**. Ce fichier ne permet pas, à lui seul, de garantir que le navire est vendu dans tous les chantiers navals.
 

@@ -21,7 +21,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.1 - La fuite vers Redmond
 
-***Lieu(x): **Redmond*
+***Lieu(x) : **Redmond*
 
 #### Étapes
 
@@ -43,7 +43,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.2 - Retour à Oxbay
 
-***Lieu(x): **Redmond -> Greenford -> Oxbay*
+***Lieu(x) : **Redmond -> Greenford -> Oxbay*
 
 #### Étapes
 
@@ -67,7 +67,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.3 - Quartier libre et coffre maudit
 
-***Lieu(x): **Redmond*
+***Lieu(x) : **Redmond*
 
 #### Étapes
 
@@ -89,7 +89,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.4 - À la recherche de Raoul Rheims
 
-***Lieu(x): **Quebradas Costillas -> Conceicao -> Redmond*
+***Lieu(x) : **Quebradas Costillas -> Conceicao -> Redmond*
 
 #### Étapes
 
@@ -113,7 +113,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.5 - Le messager et la piste du Black Pearl
 
-***Lieu(x): **Redmond -> Quebradas Costillas -> Oxbay -> Falaise de Fleur*
+***Lieu(x) : **Redmond -> Quebradas Costillas -> Oxbay -> Falaise de Fleur*
 
 #### Étapes
 
@@ -133,7 +133,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.6 - Le trésor volé / la collection d’art local
 
-***Lieu(x): **Douwesen*
+***Lieu(x) : **Douwesen*
 
 #### Étapes
 
@@ -149,7 +149,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.7 - Le prisonnier de Greenford et Clément Aurentius
 
-***Lieu(x): **Greenford -> phare d’Oxbay -> Redmond*
+***Lieu(x) : **Greenford -> phare d’Oxbay -> Redmond*
 
 #### Étapes
 
@@ -169,7 +169,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.8 - À nouveau sur les traces de Rheims
 
-***Lieu(x): **Douwesen*
+***Lieu(x) : **Douwesen*
 
 #### Étapes
 
@@ -187,7 +187,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.9 - Retrouver Danielle : bibliothèque, lettres et mine d’Oxbay
 
-***Lieu(x): **Isla Muelle -> Conceicao -> Isla Muelle -> Oxbay -> Isla Muelle*
+***Lieu(x) : **Isla Muelle -> Conceicao -> Isla Muelle -> Oxbay -> Isla Muelle*
 
 #### Étapes
 
@@ -219,7 +219,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.10 - Obtenir des informations du gouverneur et récupérer l’idole
 
-***Lieu(x): **Redmond -> Greenford -> Douwesen -> Isla Muelle*
+***Lieu(x) : **Redmond -> Greenford -> Douwesen -> Isla Muelle*
 
 #### Étapes
 
@@ -245,7 +245,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.11 - Traduction des tablettes et prise de Greenford
 
-***Lieu(x): **Phare d’Oxbay -> Greenford*
+***Lieu(x) : **Phare d’Oxbay -> Greenford*
 
 #### Étapes
 
@@ -269,7 +269,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.12 - Kael Rhoa et le temple inca
 
-***Lieu(x): **Kael Rhoa*
+***Lieu(x) : **Kael Rhoa*
 
 #### Étapes
 
@@ -287,7 +287,7 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ### 1.13 - Le Black Pearl et la fin du jeu
 
-***Lieu(x): **Combat final*
+***Lieu(x) : **Combat final*
 
 #### Étapes
 
@@ -301,11 +301,11 @@ La trame ci-dessous regroupe les passages dispersés dans le document original e
 
 ## 2. Étranges événements dans l’archipel
 
-***Départ: **Douwesen, auprès des mères réunies devant l’hôtel de ville*
+***Départ : **Douwesen, auprès des mères réunies devant l’hôtel de ville*
 
-***Récompense: **Épée « Squall » selon la fin décrite dans la soluce*
+***Récompense : **Épée « Squall » selon la fin décrite dans la soluce*
 
-***Conseil important: **Il est préférable de terminer cette quête avant la prise de Greenford dans la quête principale.*
+***Conseil important : **Il est préférable de terminer cette quête avant la prise de Greenford dans la quête principale.*
 
 Cette quête est l’une des plus longues du document. Elle est ici présentée comme une seule trame continue, avec la sous-enquête sur le père Jerald intégrée au bon endroit.
 
@@ -409,9 +409,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.1 - Artois Voysey
 
-***Départ: **Quebradas Costillas, pendant la recherche de Rheims*
+***Départ : **Quebradas Costillas, pendant la recherche de Rheims*
 
-***Récompense: **50 000 pièces d’or + pistolet « Patte de canard »*
+***Récompense : **50 000 pièces d’or + pistolet « Patte de canard »*
 
 1.  Intervenir dans une rixe entre deux marins et sauver l’homme désarmé.
 
@@ -439,9 +439,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.2 - La fille de Toff
 
-***Départ: **Taverne de Douwesen*
+***Départ : **Taverne de Douwesen*
 
-***Récompense: **Sabre de Nicolas Sharp + bourse d’or du gouverneur*
+***Récompense : **Sabre de Nicolas Sharp + bourse d’or du gouverneur*
 
 1.  Parler à Toff Oremans, dont la fille a été enlevée par un Espagnol au service des Pays-Bas.
 
@@ -461,9 +461,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.3 - Le fils de l’amiral espagnol
 
-***Départ: **Résidence du gouverneur à Isla Muelle*
+***Départ : **Résidence du gouverneur à Isla Muelle*
 
-***Récompense: **Lucas Da Saldanha comme officier + récompense en or*
+***Récompense : **Lucas Da Saldanha comme officier + récompense en or*
 
 1.  Parler à Joaquin Da Saldanha, présent dans la résidence du gouverneur, qui recherche son fils Lucas.
 
@@ -487,7 +487,7 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.4 - Une fille gagnée aux cartes
 
-***Départ: **Une taverne où un joueur de dés propose progressivement une mise spéciale*
+***Départ : **Une taverne où un joueur de dés propose progressivement une mise spéciale*
 
 1.  Jouer aux dés contre les clients de la taverne jusqu’à ce que l’un d’eux propose une partie dont l’enjeu est une jeune femme.
 
@@ -505,15 +505,15 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.5 - Travail d’assassin : la chaîne de Mateus Santos
 
-***Départ: **Taverne de Conceicao, auprès d’Ambros Bricenos*
+***Départ : **Taverne de Conceicao, auprès d’Ambros Bricenos*
 
-***Récompense: **Environ 41 000 pièces d’or au total selon le calcul du document*
+***Récompense : **Environ 41 000 pièces d’or au total selon le calcul du document*
 
 1.  Ambros Bricenos demande d’assassiner Mateus Santos, à Isla Muelle.
 
 2.  Chez Santos, constater qu’il est impossible de le tuer immédiatement. Accepter plutôt de travailler pour lui.
 
-3.  Mission 1 : retourner à Conceicao, retrouver Ambros Bricenos à la Roche de Leviathan, accepter son argent puis le tuer. Retourner voir Santos.
+3.  Mission 1 : retourner à Conceicao, retrouver Ambros Bricenos à la Roche de Léviathan, accepter son argent puis le tuer. Retourner voir Santos.
 
 4.  Mission 2 : tuer le négociant Geffrey Bampfylde à Greenford. Il propose de l’or pour être épargné ; le document suggère de prendre l’argent puis de l’éliminer. Retourner voir Santos.
 
@@ -531,9 +531,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.6 - Patric Cardone et les figurines volées
 
-***Départ: **Devant la résidence du gouverneur à Falaise de Fleur*
+***Départ : **Devant la résidence du gouverneur à Falaise de Fleur*
 
-***Récompense: **3 000 pièces d’or*
+***Récompense : **3 000 pièces d’or*
 
 1.  Parler au marchand Patric Cardone et insister pour l’aider.
 
@@ -553,11 +553,11 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.7 - Une fille a perdu sa foi
 
-***Départ: **Église de Falaise de Fleur*
+***Départ : **Église de Falaise de Fleur*
 
-***Coût: **1 000 pièces d’or*
+***Coût : **1 000 pièces d’or*
 
-***Récompense: **Gain de réputation*
+***Récompense : **Gain de réputation*
 
 1.  Parler au prêtre et demander comment vont les choses.
 
@@ -571,9 +571,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.8 - Baldewyn Coffier et Arnaud Matton
 
-***Condition: **Contenu indiqué comme lié au paquet de mod de NathanKell*
+***Condition : **Contenu indiqué comme lié au paquet de mod de NathanKell*
 
-***Récompense: **Réputation / possibilité de recruter Baldewyn comme caissier*
+***Récompense : **Réputation / possibilité de recruter Baldewyn comme caissier*
 
 1.  À la taverne de Falaise de Fleur, parler à Baldewyn Coffier.
 
@@ -587,9 +587,9 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.9 - Couler la corvette anglaise
 
-***Départ: **Gouverneur de Falaise de Fleur*
+***Départ : **Gouverneur de Falaise de Fleur*
 
-***Condition: **Ne plus être en conflit ouvert avec les Français*
+***Condition : **Ne plus être en conflit ouvert avec les Français*
 
 1.  Parler au gouverneur de Falaise de Fleur une fois les relations avec la France rétablies.
 
@@ -599,7 +599,7 @@ Cette quête est l’une des plus longues du document. Elle est ici présentée 
 
 ### 3.10 - Brebis égarée
 
-***État de la documentation: **Solution absente du document source*
+***État de la documentation : **Solution absente du document source*
 
 La quête est seulement citée comme une quête facile. Le document fourni ne contient pas de procédure détaillée permettant de la restructurer sans inventer des étapes.
 
@@ -674,7 +674,7 @@ Dans la ville, près de l’église, une porte située en contrebas donne accès
 
 ### 4.5 - Exploit de gain d’or lié à la partie de dés
 
-***Nature: **Exploit de gameplay, sans modification de fichiers*
+***Nature : **Exploit de gameplay, sans modification de fichiers*
 
 1.  À Oxbay, jouer aux dés contre les hommes assis à droite dans la taverne et gagner jusqu’à ce qu’ils refusent de continuer.
 

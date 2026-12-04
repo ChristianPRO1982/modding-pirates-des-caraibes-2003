@@ -1,8 +1,8 @@
-# S3 - Par l'Article du Sabre - Livre de quete
+# S3 - Par l'Article du Sabre - Livre de quête
 
 ## Destination
 
-Ces textes sont destines a etre ajoutes dans:
+Ces textes sont destines a être ajoutes dans :
 
 ```text
 RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt
@@ -12,8 +12,8 @@ RESOURCE/INI/TEXTS/FRENCH/QUESTBOOK/quests_texts.txt
 
 Les marqueurs `{TARGET_NAME}`, `{REWARD_GOLD}` et `{TOWN_NAME}` sont des placeholders de documentation.
 
-Avant integration, verifier si le moteur peut remplacer dynamiquement ces valeurs dans le livre de quete.
-Si ce n'est pas le cas, utiliser la version generique sans placeholder.
+Avant intégration, vérifier si le moteur peut remplacer dynamiquement ces valeurs dans le livre de quête.
+Si ce n'est pas le cas, utiliser la version générique sans placeholder.
 
 ## Version avec placeholders
 
@@ -41,7 +41,7 @@ Le commanditaire a tire l'acier quand il a compris que je ne suivrais pas son je
 La ville de {TOWN_NAME} sait maintenant que j'ai elimine une crapule. Certains habitants me remercient a demi-mot. Dans ces iles, c'est deja beaucoup.
 ```
 
-## Version generique sans placeholders
+## Version générique sans placeholders
 
 ```text
 #QUEST    PJ_S3
@@ -67,21 +67,21 @@ Le commanditaire a tire l'acier quand il a compris que je ne suivrais pas son je
 La ville sait maintenant que j'ai elimine une crapule. Certains habitants me remercient a demi-mot. Dans ces iles, c'est deja beaucoup.
 ```
 
-## Correspondance des etapes
+## Correspondance des étapes
 
-| TEXT | Etat de quete | Usage |
+| TEXT | État de quête | Usage |
 |---|---|---|
-| 1 | Contrat accepte | La cible est designee et l'enquete commence. |
-| 2 | Cible tuee | Le joueur doit retourner voir le commanditaire. |
-| 3 | Cible liberee | Le joueur doit confronter le commanditaire. |
-| 4 | Commanditaire paie | Fin apres assassinat de la cible. |
-| 5 | Commanditaire tue | Fin apres liberation de la cible puis duel. |
-| 6 | Ville reconnaissante | Message de cloture si le commanditaire etait une crapule. |
+| 1 | Contrat accepte | La cible est désignée et l'enquête commence. |
+| 2 | Cible tuée | Le joueur doit retourner voir le commanditaire. |
+| 3 | Cible libérée | Le joueur doit confronter le commanditaire. |
+| 4 | Commanditaire paie | Fin après assassinat de la cible. |
+| 5 | Commanditaire tue | Fin après libération de la cible puis duel. |
+| 6 | Ville reconnaissante | Message de clôture si le commanditaire était une crapule. |
 
 ## Points de vigilance
 
 - Le format final attendu par le jeu doit rester simple.
 - Ne pas garder les triples backticks lors de l'insertion dans `quests_texts.txt`.
-- Verifier les tabulations ou espaces attendus autour de `#QUEST` et `#TEXT` selon les fichiers existants.
+- Vérifier les tabulations ou espaces attendus autour de `#QUEST` et `#TEXT` selon les fichiers existants.
 - Conserver l'encodage CP1252 sans BOM et les fins de ligne CRLF.
-- Remplacer ou supprimer les placeholders si le moteur ne les gere pas.
+- Remplacer ou supprimer les placeholders si le moteur ne les gère pas.

@@ -38,13 +38,13 @@ Chaque sous-quête est découpée, quand elle est documentée complètement, en 
 
 ## B1.2 - La Lettre diplomatique et le lieu des rituels
 
-Le bloc `B1.2` est maintenant documente en trois couches pour les dialogues:
+Le bloc `B1.2` est maintenant documente en trois couches pour les dialogues :
 
-- `quest_b1.2_4_..._dialogues.md` pour la synthese de `B1.2b`;
-- `quest_b1.2_5_..._dialogues_b1_2a.md` pour le detail de `B1.2a`;
-- `quest_b1.2_6_..._dialogues_b1_2b.md` pour le detail de `B1.2b`.
+- `quest_b1.2_4_..._dialogues.md` pour la synthèse de `B1.2b`;
+- `quest_b1.2_5_..._dialogues_b1_2a.md` pour le détail de `B1.2a`;
+- `quest_b1.2_6_..._dialogues_b1_2b.md` pour le détail de `B1.2b`.
 
-Liste des fichiers:
+Liste des fichiers :
 
 - `docs/quests/quest_b1/quest_b1.2_1_La_Lettre_diplomatique_et_le_lieu_des_rituels_technique.md`
 - `docs/quests/quest_b1/quest_b1.2_2_La_Lettre_diplomatique_et_le_lieu_des_rituels_pilotage.md`

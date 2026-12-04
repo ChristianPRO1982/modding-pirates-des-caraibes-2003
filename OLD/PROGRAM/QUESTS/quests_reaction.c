@@ -1388,7 +1388,7 @@ void M1_EndQuest()
 		case 9: AddQuestRecord("PJ_M1", 15); break;
 	}
 	
-	//fin de la quete
+	//fin de la quête
 	if (makeint(Pchar.quest_M1_step) == 9) {
 		Log_SetStringToLog(GlobalStringConvert("PJ_M1_AllPorts"));
 		
@@ -13690,7 +13690,7 @@ void QuestComplete(string sQuestName)
 			pchar.quest.quest_S1_fight_won.over = "yes";
 			pchar.quest.quest_S1_fight_won = "completed";
 			
-			//realisation de toutes les quetes
+			//réalisation de toutes les quêtes
 			switch (makeint(pchar.quest_S1_numQuests)) {
 				case 1: pchar.quest_S1_quest_1_completed = true; break;
 				case 2: pchar.quest_S1_quest_2_completed = true; break;
@@ -13715,7 +13715,7 @@ void QuestComplete(string sQuestName)
 			}
 			//DEBUG TEST
 			// pour déboguer la fin rapidement
-			// toutes les quetes sont faites
+			// toutes les quêtes sont faites
 			/*
 			pchar.quest_S1_quest_1_completed = true;
 			pchar.quest_S1_quest_2_completed = true;

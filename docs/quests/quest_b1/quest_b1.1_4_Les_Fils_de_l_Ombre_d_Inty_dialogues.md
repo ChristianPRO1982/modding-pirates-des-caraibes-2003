@@ -1,40 +1,40 @@
 # B1.1 - Les Fils de l'Ombre d'Inty - Dialogues
 
-## Role du fichier
+## Rôle du fichier
 
-Ce document rassemble les scenes de dialogue utiles a `B1.1`.
+Ce document rassemble les scènes de dialogue utiles a `B1.1`.
 
 Il ne remplace pas la spec technique.
-Il sert de reserve de scenes jouables pour:
+Il sert de reserve de scènes jouables pour :
 
 - `PJ Quest B1 Robert Christopher Silehard_dialog.c/.h`;
 - les contacts anglais de `B1.1`;
-- les gardes iberiques de `B1.1`;
+- les gardes ibériques de `B1.1`;
 - le contact hollandais de `B1.1`.
 
-Contraintes d'ecriture retenues:
+Contraintes d'écriture retenues :
 
-- ne jamais reveler directement Shango;
-- ne jamais confirmer qu'Inty est encore active;
-- Silehard doit paraitre plausible, poli, utile, puis legerement inquietant;
-- les Anglais du reseau doivent rester nerveux, prudents et un peu ridicules avec leur couverture diplomatique;
-- le ton doit rester jouable dans PotC et non encyclopedique.
+- ne jamais révéler directement Shango ;
+- ne jamais confirmer qu'Inty est encore active ;
+- Silehard doit paraitre plausible, poli, utile, puis légèrement inquiétant ;
+- les Anglais du réseau doivent rester nerveux, prudents et un peu ridicules avec leur couverture diplomatique ;
+- le ton doit rester jouable dans PotC et non encyclopédique.
 
 ## 1. Silehard - premier entretien
 
 ### Fonction
 
 - lancer `B1.1`;
-- rester credible;
-- presenter la collecte comme une affaire d'antiquites, pas comme un complot.
+- rester crédible ;
+- présenter la collecte comme une affaire d'antiquités, pas comme un complot.
 
 ### Sous-texte
 
-- Silehard teste le joueur;
-- il cache son vrai niveau d'interet;
+- Silehard teste le joueur ;
+- il cache son vrai niveau d'intérêt ;
 - il parle comme un collectionneur et non comme un fanatique.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 SILEHARD
@@ -55,25 +55,25 @@ Un homme d'Etat doit aussi savoir s'interesser a ce qui survivra a son temps.
 
 ### Ce que Silehard doit obtenir
 
-- acceptation du joueur;
-- lancement de la premiere collecte;
-- impression de mission simple et bien payee.
+- acceptation du joueur ;
+- lancement de la première collecte ;
+- impression de mission simple et bien payée.
 
-## 2. Silehard - deuxieme entretien
+## 2. Silehard - deuxième entretien
 
 ### Fonction
 
-- recompenser le premier groupe;
-- basculer vers la statue;
+- récompenser le premier groupe ;
+- basculer vers la statue ;
 - introduire les Fils de l'Ombre d'Inty.
 
 ### Sous-texte
 
-- Silehard se detend trop vite;
-- il en sait plus qu'un simple amateur;
-- il invente un pretexte de couverture sans totalement y croire lui-meme.
+- Silehard se détend trop vite ;
+- il en sait plus qu'un simple amateur ;
+- il invente un prétexte de couverture sans totalement y croire lui-même.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 SILEHARD
@@ -92,22 +92,22 @@ SILEHARD
 Seulement par des papiers, des fragments, des rumeurs de savants. Rien de plus.
 ```
 
-### Consigne cle
+### Consigne clé
 
 ```text
 SILEHARD
-Votre premier contact se trouve sur la Cote eloignee d'Isla Muelle. Et souvenez-vous d'une seule chose: ne parlez qu'aux Anglais.
+Votre premier contact se trouve sur la Cote eloignee d'Isla Muelle. Et souvenez-vous d'une seule chose : ne parlez qu'aux Anglais.
 ```
 
 ## 3. Soldat espagnol - Isla Muelle
 
 ### Fonction
 
-- offrir un mauvais premier choix;
-- ne pas etre hostile gratuitement;
+- offrir un mauvais premier choix ;
+- ne pas être hostile gratuitement ;
 - faire comprendre ensuite que le contact anglais s'est volatilise.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 SOLDAT ESPAGNOL
@@ -122,19 +122,19 @@ Alors renseignez-vous ailleurs. Les rencontres ici sont deja assez etranges.
 
 ### Effet technique
 
-- le soldat n'apprend rien d'utile;
-- l'Anglais disparait;
+- le soldat n'apprend rien d'utile ;
+- l'Anglais disparait ;
 - le journal enregistre l'erreur.
 
 ## 4. Contact anglais - Isla Muelle
 
 ### Fonction
 
-- jouer la couverture diplomatique absurde;
-- refuser de parler devant l'Espagnol;
+- jouer la couverture diplomatique absurde ;
+- refuser de parler devant l'Espagnol ;
 - donner les pieds de la statue ensuite.
 
-### Trame conseillee sur la plage
+### Trame conseillée sur la plage
 
 ```text
 CONTACT ANGLAIS
@@ -147,7 +147,7 @@ CONTACT ANGLAIS
 Naturellement. Une affaire de... relations diplomatiques. Mais certaines relations gagnent a rester tres discretes.
 ```
 
-### Trame conseillee pour la remise
+### Trame conseillée pour la remise
 
 ```text
 CONTACT ANGLAIS
@@ -160,24 +160,24 @@ CONTACT ANGLAIS
 On m'a appris a ne pas discuter ce que mon superieur juge precieux.
 ```
 
-### Sortie de scene
+### Sortie de scène
 
-- destination suivante: `Havre radieux`, `Conceicao`;
-- mention d'un Portugais present;
-- meme consigne implicite: parler au bon homme.
+- destination suivante : `Havre radieux`, `Conceicao`;
+- mention d'un Portugais présent ;
+- même consigne implicite : parler au bon homme.
 
 ## 5. Soldat portugais - Conceicao
 
 ### Fonction
 
-- rejouer le piege sans lourdeur;
-- rappeler la discipline du reseau anglais.
+- rejouer le piège sans lourdeur ;
+- rappeler la discipline du réseau anglais.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 SOLDAT PORTUGAIS
-Vous regardez beaucoup autour de vous, capitaine. Vous attendez quelqu'un?
+Vous regardez beaucoup autour de vous, capitaine. Vous attendez quelqu'un ?
 
 JOUEUR
 A vrai dire, je cherchais surtout un peu de calme.
@@ -188,19 +188,19 @@ Alors vous avez choisi une bien mauvaise plage.
 
 ### Effet technique
 
-- meme punition temporelle qu'a Isla Muelle;
-- pas de combat;
+- même punition temporelle qu'à Isla Muelle ;
+- pas de combat ;
 - pas de branche alternative majeure.
 
 ## 6. Contact anglais - Conceicao
 
 ### Fonction
 
-- confirmer que la couverture est systematique;
-- donner le corps de la statue;
-- envoyer a Douwesen.
+- confirmer que la couverture est systématique ;
+- donner le corps de la statue ;
+- envoyer à Douwesen.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 CONTACT ANGLAIS
@@ -213,14 +213,14 @@ CONTACT ANGLAIS
 Disons que la courtoisie change parfois de forme selon les besoins de la Couronne.
 ```
 
-### Remise conseillee
+### Remise conseillée
 
 ```text
 CONTACT ANGLAIS
-Prenez ceci. Le corps de la statue. Les bras vous attendent a Douwesen, cette fois chez des amis plus naturels.
+Prenez ceci. Le corps de la statue. Les bras vous attendent à Douwesen, cette fois chez des amis plus naturels.
 
 JOUEUR
-Des amis?
+Des amis ?
 
 CONTACT ANGLAIS
 Des Hollandais. Pour une fois, vous ne risquez pas de troubler une ceremonie diplomatique imaginaire.
@@ -230,11 +230,11 @@ Des Hollandais. Pour une fois, vous ne risquez pas de troubler une ceremonie dip
 
 ### Fonction
 
-- rompre le pattern des deux premieres iles;
-- montrer la complicite anglo-hollandaise;
+- rompre le pattern des deux premières îles ;
+- montrer la complicité anglo-hollandaise ;
 - renvoyer calmement vers l'Anglais.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 CONTACT HOLLANDAIS
@@ -244,24 +244,24 @@ JOUEUR
 Vous ne paraissez pas surpris.
 
 CONTACT HOLLANDAIS
-Ici, nous faisons moins semblant qu'a Isla Muelle ou Conceicao. L'Anglais vous attend. Inutile de jouer au plus malin.
+Ici, nous faisons moins semblant qu'à Isla Muelle ou Conceicao. L'Anglais vous attend. Inutile de jouer au plus malin.
 ```
 
 ### Effet technique
 
-- aucun echec si le joueur lui parle d'abord;
-- simple redirection;
+- aucun échec si le joueur lui parle d'abord ;
+- simple redirection ;
 - le joueur peut ensuite parler a l'Anglais.
 
 ## 8. Contact anglais - Douwesen
 
 ### Fonction
 
-- remettre les bras;
-- envoyer vers l'exploration jungle;
-- faire sentir que le reseau ne controle plus totalement le quatrieme morceau.
+- remettre les bras ;
+- envoyer vers l'exploration jungle ;
+- faire sentir que le réseau ne contrôle plus totalement le quatrième morceau.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 CONTACT ANGLAIS
@@ -274,20 +274,20 @@ CONTACT ANGLAIS
 Pas disparue. Cachee. Ou enterree. Un signe ancien dans la jungle devrait vous mener au bon endroit.
 ```
 
-### Information cle
+### Information clé
 
-- la tete n'est plus dans le circuit humain du reseau;
-- l'exploration jungle doit sembler ancienne et autochtone, pas "quete technique".
+- la tête n'est plus dans le circuit humain du réseau ;
+- l'exploration jungle doit sembler ancienne et autochtone, pas "quête technique".
 
 ## 9. Indice jungle
 
 ### Fonction
 
-- court moment d'exploration;
-- rappeler l'anciennete inca;
+- court moment d'exploration ;
+- rappeler l'ancienneté inca ;
 - rester sobre.
 
-### Texte de decouverte possible
+### Texte de découverte possible
 
 ```text
 JOUEUR
@@ -299,16 +299,16 @@ Ce signe ne ressemble pas a une marque de pirate. Trop vieux... et trop soigneus
 ### Fonction
 
 - conclure `B1.1`;
-- rendre Silehard franchement suspect sans preuve;
+- rendre Silehard franchement suspect sans preuve ;
 - ouvrir `B1.2a`.
 
 ### Sous-texte
 
-- Silehard se laisse emporter;
-- il reconnait presque trop bien la statue;
+- Silehard se laisse emporter ;
+- il reconnait presque trop bien la statue ;
 - il se reprend des qu'il sent le danger.
 
-### Trame conseillee
+### Trame conseillée
 
 ```text
 SILEHARD
@@ -318,7 +318,7 @@ JOUEUR
 Vous la connaissez donc mieux que vous ne le disiez.
 
 SILEHARD
-Mieux? Non. Disons que j'en ai lu davantage que la plupart des hommes de gouvernement.
+Mieux ? Non. Disons que j'en ai lu davantage que la plupart des hommes de gouvernement.
 
 JOUEUR
 Vous paraissiez pourtant presque emu.
@@ -327,7 +327,7 @@ SILEHARD
 L'erudition prend parfois des formes que les marins jugent theatrales. N'y voyez rien de plus.
 ```
 
-### Fermeture conseillee
+### Fermeture conseillée
 
 ```text
 SILEHARD
@@ -336,16 +336,16 @@ Vous m'avez bien servi. Je saurai me souvenir de votre efficacite. Des affaires 
 
 ## 11. Lignes a proscrire
 
-- toute confirmation directe que Shango existe;
-- toute phrase disant qu'Inty agit encore aujourd'hui;
-- toute confession trop nette de Silehard;
-- toute ligne transformant le gag diplomatique en farce ouverte;
-- toute explication archeologique trop longue.
+- toute confirmation directe que Shango existe ;
+- toute phrase disant qu'Inty agit encore aujourd'hui ;
+- toute confession trop nette de Silehard ;
+- toute ligne transformant le gag diplomatique en farce ouverte ;
+- toute explication archéologique trop longue.
 
 ## 12. Rappel de ton
 
-- Silehard: poli, maitrise, cultive et inquietant.
-- Contacts anglais: nerveux, professionnels, toujours un peu raides.
-- Soldats iberiques: plausibles, pas idiots, pas caricaturaux.
-- Hollandais de Douwesen: complice, sec, plus detendu que les Anglais.
-- Joueur: curieux, parfois ironique, jamais deja omniscient.
+- Silehard : poli, maitrise, cultive et inquiétant.
+- Contacts anglais : nerveux, professionnels, toujours un peu raides.
+- Soldats ibériques : plausibles, pas idiots, pas caricaturaux.
+- Hollandais de Douwesen : complice, sec, plus détendu que les Anglais.
+- Joueur : curieux, parfois ironique, jamais déjà omniscient.

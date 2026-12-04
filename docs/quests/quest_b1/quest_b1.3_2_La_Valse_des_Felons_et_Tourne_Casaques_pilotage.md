@@ -1,42 +1,42 @@
-# B1.3 - La Valse des Felons et Tourne-Casaques - Pilotage
+# B1.3 - La Valse des Félons et Tourne-Casaques - Pilotage
 
 ## Objectif
 
-Ordonner l'implementation d'une campagne modulaire de guerre, pas d'une seule scene.
+Ordonner l'implémentation d'une campagne modulaire de guerre, pas d'une seule scène.
 
 ## Ordre recommande
 
-### Etape 1 - Journal de campagne
+### Étape 1 - Journal de campagne
 
 Ajouter `PJ_B1_3` et `PJ_B1_3A`.
 
-### Etape 2 - Flags de campagne
+### Étape 2 - Flags de campagne
 
-Poser:
+Poser :
 
-- mission courante;
-- scores de camp;
-- compteurs de trahison;
-- etat francais;
+- mission courante ;
+- scores de camp ;
+- compteurs de trahison ;
+- état français ;
 - sortie `B1.4`.
 
-### Etape 3 - Debut de guerre
+### Étape 3 - Début de guerre
 
-Implementer le declenchement automatique apres `B1.2b`.
+Implémenter le déclenchement automatique après `B1.2b`.
 
-### Etape 4 - Squelette mission 01 a 10
+### Étape 4 - Squelette mission 01 a 10
 
-Creer la boucle mission/debrief sans encore finaliser chaque contenu.
+Créer la boucle mission/debrief sans encore finaliser chaque contenu.
 
-### Etape 5 - Scoring et resolutions intermediaires
+### Étape 5 - Scoring et résolutions intermédiaires
 
-Verifier qu'une mission change bien les scores et que la campagne peut avancer.
+Vérifier qu'une mission change bien les scores et que la campagne peut avancer.
 
-### Etape 6 - `B1.3a`
+### Étape 6 - `B1.3a`
 
-Brancher le kidnaping francais apres six victoires hispano-portugaises.
+Brancher le kidnaping français après six victoires hispano-portugaises.
 
-### Etape 7 - Resolution finale
+### Étape 7 - Résolution finale
 
 Calculer les sept issues et poser `pchar.quest_b1_4_branch`.
 
@@ -52,12 +52,12 @@ Log_SetStringToLog("PJ B1.3a: daughter rescued alive");
 Log_SetStringToLog("PJ B1.3: branch to B1.4 decided");
 ```
 
-## Definition de fini
+## Définition de fini
 
-`B1.3` est stable quand:
+`B1.3` est stable quand :
 
-1. la guerre se declenche automatiquement;
-2. une boucle de dix missions peut s'executer sans casser les scores;
-3. `B1.3a` peut s'ouvrir et se fermer;
-4. l'une des sept sorties est correctement calculee;
-5. la bonne branche `B1.4` est armee.
+1. la guerre se declenche automatiquement ;
+2. une boucle de dix missions peut s'exécuter sans casser les scores ;
+3. `B1.3a` peut s'ouvrir et se fermer ;
+4. l'une des sept sorties est correctement calculée ;
+5. la bonne branche `B1.4` est armée.

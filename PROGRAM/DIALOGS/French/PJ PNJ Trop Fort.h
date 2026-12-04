@@ -7,7 +7,7 @@ string DLG_TEXT[22] = {
 "D'argent (50000)",
 "De points d'expérience (50000)",
 "De notoriété",
-"VOILA !!!",
+"VOILÀ !!!",
 "De quelle réputation as-tu besoin ?",
 "Bonne réputation",
 "Neutre",

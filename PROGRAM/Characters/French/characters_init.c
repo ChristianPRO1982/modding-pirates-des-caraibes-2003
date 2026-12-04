@@ -127,7 +127,7 @@ void CreateCharacters()
 	}
 
 	//QUESTS PJ
-	//S1 : chasseur de tresor
+	//S1 : chasseur de trésor
 	GenerateTreasureHunterQuests();
 	ch.quest_S1_Elizabeth_Goodale_TQC1_visible = false;
 	ch.quest_S1_Eustache_Busket_TQC1_visible = false;

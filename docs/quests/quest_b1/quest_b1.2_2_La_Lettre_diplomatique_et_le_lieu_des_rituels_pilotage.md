@@ -2,115 +2,115 @@
 
 ## Objectif
 
-Ce document ordonne l'implementation de `B1.2a` puis `B1.2b`.
+Ce document ordonne l'implémentation de `B1.2a` puis `B1.2b`.
 
-Regle principale:
+Règle principale :
 
-- une seule modification de fichier a la fois;
-- test entre chaque etape importante.
+- une seule modification de fichier à la fois ;
+- test entre chaque étape importante.
 
-## Decisions fermees
+## Décisions fermées
 
 - `B1.2` suit directement `B1.1`.
-- `B1.2a` est une enquete politique.
-- `B1.2b` ajoute une enquete urbaine, puis un assaut naval, puis une confrontation terrestre.
-- `B1.2a` se ferme et `B1.2b` s'ouvre sur le meme trigger chez Silehard.
+- `B1.2a` est une enquête politique.
+- `B1.2b` ajoute une enquête urbaine, puis un assaut naval, puis une confrontation terrestre.
+- `B1.2a` se ferme et `B1.2b` s'ouvre sur le même trigger chez Silehard.
 - `Malcolm` peut donner une aide de triche pendant `B1.2b`.
-- l'enquete `B1.2b` passe par `Douwesen`, puis `Falaise de Fleur`, puis un retour a Silehard.
+- l'enquête `B1.2b` passe par `Douwesen`, puis `Falaise de Fleur`, puis un retour a Silehard.
 - `Silehard`, et non des soldats anglais, donne la localisation finale du rite.
-- le debarquement narratif est `Cote eloignee`.
+- le débarquement narratif est `Cote eloignee`.
 - le lieu des rituels est une grotte.
-- la flotte defensive est composee de `1 fregate` et `1 corvette`.
-- le choix du gouverneur rapporte seulement une fidelite differree.
-- la guerre demarre quatorze jours apres `B1.2b`.
+- la flotte défensive est composée de `1 fregate` et `1 corvette`.
+- le choix du gouverneur rapporte seulement une fidélité differree.
+- la guerre démarre quatorze jours après `B1.2b`.
 
 ## Ordre recommande
 
-### Etape 1 - Journal `B1.2`
+### Étape 1 - Journal `B1.2`
 
 Ajouter ou mettre a jour les textes `PJ_B1_2A` et `PJ_B1_2B`.
 
-### Etape 2 - Entrees dialogue
+### Étape 2 - Entrées dialogue
 
-Brancher:
+Brancher :
 
-- gouverneur portugais;
+- gouverneur portugais ;
 - Silehard `B1.2a` et `B1.2b`;
 - Malcolm `B1.2b`;
-- gouverneur francais;
-- espion francais.
+- gouverneur français ;
+- espion français.
 
-### Etape 3 - Flags globaux
+### Étape 3 - Flags globaux
 
 Poser le squelette `B1.2a` / `B1.2b` et les transitions.
 
-### Etape 4 - Scene de vol a Redmond
+### Étape 4 - Scène de vol à Redmond
 
-Implementer:
+Implémenter :
 
-- condition de nuit;
-- faux soldats;
-- retrait des objets;
-- memorisation du choix de rapport.
+- condition de nuit ;
+- faux soldats ;
+- retrait des objets ;
+- mémorisation du choix de rapport.
 
-### Etape 5 - Cloture `B1.2a` et ouverture `B1.2b`
+### Étape 5 - Clôture `B1.2a` et ouverture `B1.2b`
 
-Fermer `B1.2a` au dernier dialogue de colere chez Silehard et ouvrir `B1.2b` sur le meme trigger.
+Fermer `B1.2a` au dernier dialogue de colère chez Silehard et ouvrir `B1.2b` sur le même trigger.
 
-### Etape 6 - Malcolm et enquete a Douwesen
+### Étape 6 - Malcolm et enquête à Douwesen
 
-Implementer:
+Implémenter :
 
-- aide de Malcolm;
-- trois temoignages minimum;
-- usage des expressions hollandaises;
-- renvoi vers le Francais.
+- aide de Malcolm ;
+- trois témoignages minimum ;
+- usage des expressions hollandaises ;
+- renvoi vers le Français.
 
-### Etape 7 - Gouverneur francais et espion
+### Étape 7 - Gouverneur français et espion
 
-Faire:
+Faire :
 
-- presentation au gouverneur;
-- renvoi vers l'espion dans la meme piece;
-- briefing du Francais;
+- présentation au gouverneur ;
+- renvoi vers l'espion dans la même pièce ;
+- briefing du Français ;
 - retour chez Silehard.
 
-### Etape 8 - Localisation finale par Silehard
+### Étape 8 - Localisation finale par Silehard
 
-Implementer:
+Implémenter :
 
 - localisation `Cote eloignee`;
-- annonce du rite en grotte;
-- preparation du deplacement a `Isla Muelle`.
+- annonce du rite en grotte ;
+- préparation du déplacement a `Isla Muelle`.
 
-### Etape 9 - Phase navale
+### Étape 9 - Phase navale
 
-Faire apparaitre:
+Faire apparaitre :
 
 - `1 fregate` et `1 corvette`;
-- condition de destruction totale;
-- debarquement ensuite seulement.
+- condition de destruction totale ;
+- débarquement ensuite seulement.
 
-### Etape 10 - Phase terrestre
+### Étape 10 - Phase terrestre
 
-Implementer:
+Implémenter :
 
-- progression vers la grotte;
-- interruption du rite;
+- progression vers la grotte ;
+- interruption du rite ;
 - dialogue du `chef des pretres`;
 - combat obligatoire.
 
-### Etape 11 - Echec de recuperation
+### Étape 11 - Échec de récupération
 
-Verrouiller:
+Verrouiller :
 
-- aucun survivant;
-- aucun objet retrouve;
-- aucun indice supplementaire.
+- aucun survivant ;
+- aucun objet retrouve ;
+- aucun indice supplémentaire.
 
-### Etape 12 - Retour final et timer de guerre
+### Étape 12 - Retour final et timer de guerre
 
-Fermer `B1.2b`, lancer le timer de quatorze jours et preparer `B1.3`.
+Fermer `B1.2b`, lancer le timer de quatorze jours et préparer `B1.3`.
 
 ## Logs recommandes
 
@@ -128,12 +128,12 @@ Log_SetStringToLog("PJ B1.2b: priests dead");
 Log_SetStringToLog("PJ B1.2b: war timer started");
 ```
 
-## Definition de fini
+## Définition de fini
 
-`B1.2` est stable quand les cas suivants sont verifies:
+`B1.2` est stable quand les cas suivants sont vérifies :
 
 1. rapport portugais puis transition normale vers `B1.2b`;
 2. rapport anglais puis transition normale vers `B1.2b`;
-3. Malcolm puis `Douwesen` puis espion francais puis retour Silehard;
-4. flotte detruite puis grotte vide d'indices;
+3. Malcolm puis `Douwesen` puis espion français puis retour Silehard ;
+4. flotte détruite puis grotte vide d'indices ;
 5. timer de quatorze jours qui ouvre bien `B1.3`.

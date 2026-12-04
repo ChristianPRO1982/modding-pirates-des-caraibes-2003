@@ -19,7 +19,7 @@ string DLG_TEXT[54] = {
 "Salutations François l'Olonnais.",
 "Je te léguerai tous mes biens lorsque tu auras pris tous les forts des Caraïbes ! [Kof ! Kof !]",
 "Rien que ça !?!",
-"[Kof ! Kof !] Evidemment, je laisserai le bruit courrir que je suis vivant. Tu auras donc toutes les nations à tes trousses. Les forts vont être défendus par des navires de guerre.",
+"[Kof ! Kof !] Évidemment, je laisserai le bruit courir que je suis vivant. Tu auras donc toutes les nations à tes trousses. Les forts vont être défendus par des navires de guerre.",
 "Mais encore ?",
 "C'est sans moi !",
 "[Kof !] Tu pourras faire des réparations de tes navires gratuitement dans chaque port pris ! Mais reviens à Quebradas Costillas pour faire des achats et pour renflouer ton équipage, il te faudra de l'argent. Mais il te sera impossible de le faire dans les autres îles.",
@@ -51,7 +51,7 @@ string DLG_TEXT[54] = {
 "Il semblerait que des personnes veulent te voir mort.",
 "Il en sera mieux ainsi.",
 "C'est étrange quelque chose ne semble pas aller dans toute cette histoire et ...",
-"C'est terminé. Je m'en vais. Retourne voir Chui A-poo. Il te donnera ta récompence. ADIEU !",
+"C'est terminé. Je m'en vais. Retourne voir Chui A-poo. Il te donnera ta récompense. ADIEU !",
 "Adieu, Fléau des espagnols. [mais tu me cache quelque chose]",
 
 };

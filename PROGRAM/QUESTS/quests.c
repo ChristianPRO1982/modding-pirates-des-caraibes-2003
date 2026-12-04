@@ -50,7 +50,7 @@ void QuestsInit()
 void QuestTracker_EnforceImmutableQuestStates()
 {
 	// Hook generique :
-	// les quetes futures pourront y reimposer des etats qui doivent rester immuables
+	// les quêtes futures pourront y réimposer des états qui doivent rester immuables
 	// pendant leur execution (relations, reloads, flags globaux, etc.).
 	B1_1_EnforceState();
 	B1_2A_EnforceState();
@@ -61,7 +61,7 @@ void QuestTracker_UpdateCurrentQuestState()
 	ref pchar = GetMainCharacter();
 
 	// Hook generique :
-	// les quetes futures pourront y publier un etat de test standardise via
+	// les quêtes futures pourront y publier un état de test standardisé via
 	// pchar.quest_in_progress et pchar.quest_in_progress_step.
 	if (!CheckAttribute(pchar, "quest_in_progress"))
 	{

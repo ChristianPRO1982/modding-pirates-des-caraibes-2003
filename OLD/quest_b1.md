@@ -97,7 +97,7 @@ Cote eloignee - Isla Muelle
     Conversation sur son navire
     |
     v
-    Recuperation des pieds de la statue
+    Récupération des pieds de la statue
     |
     v
 Havre radieux - Conceicao
@@ -132,7 +132,7 @@ Plage aux palmiers - Douwesen
 Conversation sur la plage
 |
 v
-Recuperation des bras
+Récupération des bras
 |
 v
 Obtention de la piste de la tete
@@ -274,7 +274,7 @@ Créer un checkpoint clair avant le retour au gouverneur.
 
 ```text
 TEXT    3
-J'ai reuni les objets demandes. Je dois retourner a Redmond.
+J'ai reuni les objets demandes. Je dois retourner à Redmond.
 ```
 
 #### Gain
@@ -483,7 +483,7 @@ Il donne la destination suivante :
 
 ```text
 TEXT    7
-J'ai recu les pieds de la statue. Le prochain contact se trouve au Havre radieux, a Conceicao. Il devrait etre accompagne d'un Portugais.
+J'ai reçu les pieds de la statue. Le prochain contact se trouve au Havre radieux, à Conceicao. Il devrait être accompagné d'un Portugais.
 ```
 
 #### Gain
@@ -547,7 +547,7 @@ Le contact anglais disparaît immédiatement.
 
 ```text
 TEXT    8
-J'ai parle au Portugais. Le contact anglais a disparu, comme a Isla Muelle. Je devrai revenir demain.
+J'ai parle au Portugais. Le contact anglais a disparu, comme à Isla Muelle. Je devrai revenir demain.
 ```
 
 #### Gain
@@ -1008,7 +1008,7 @@ v
 Saisie de la lettre et du cadeau
 |
 v
-Rencontre avec le vieillard francais
+Rencontre avec le vieillard français
 |
 v
 Enquete a Douwesen
@@ -1036,7 +1036,7 @@ v
 Sortie de la cabane
 |
 v
-Nouvelle rencontre avec l'espion francais
+Nouvelle rencontre avec l'espion français
 |
 v
 Rendez-vous a Falaise de Fleur
@@ -1239,7 +1239,7 @@ Il affirme que :
 
 ```text
 TEXT    4
-Un vieillard francais affirme avoir observe toute la scene. Il se presente comme un espion et doute fortement que ces hommes soient anglais. Il me conseille d'interroger les habitants de Douwesen.
+Un vieillard français affirme avoir observé toute la scène. Il se présente comme un espion et doute fortement que ces hommes soient anglais. Il me conseille d'interroger les habitants de Douwesen.
 ```
 
 #### Gain
@@ -1498,7 +1498,7 @@ Le joueur recherche les cabanes utilisées par les voleurs.
 
 ```text
 TEXT    9
-Je dois fouiller les cabanes situees dans la jungle. Les voleurs ont peut-etre utilise l'une d'elles comme refuge.
+Je dois fouiller les cabanes situées dans la jungle. Les voleurs ont peut-être utilisé l'une d'elles comme refuge.
 ```
 
 #### Gain
@@ -1767,7 +1767,7 @@ v
 Rencontre avec les soldats anglais
 |
 v
-Localisation du lieu des rituels a Isla Muelle
+Localisation du lieu des rituels à Isla Muelle
 |
 v
 Approche de la Cote eloignee
@@ -1846,7 +1846,7 @@ La nouvelle quête commence avec une nouvelle entrée.
 
 ```text
 TEXT    1
-Le gouverneur anglais veut que je poursuive l'enquete sur la lettre et le cadeau diplomatique.
+Le gouverneur anglais veut que je poursuive l'enquête sur la lettre et le cadeau diplomatique.
 ```
 
 #### Gain
@@ -1945,7 +1945,7 @@ Les soldats expliquent que :
 
 ```text
 TEXT    3
-Les soldats anglais affirment que le lieu des rituels se trouve a Isla Muelle. Je dois atteindre la Cote eloignee, puis m'enfoncer dans les terres. Des navires protegent la plage.
+Les soldats anglais affirment que le lieu des rituels se trouve à Isla Muelle. Je dois atteindre la Cote eloignee, puis m'enfoncer dans les terres. Des navires protegent la plage.
 ```
 
 #### Gain

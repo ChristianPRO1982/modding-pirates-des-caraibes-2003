@@ -457,7 +457,7 @@ Association idéale de luxe et de style.
 itmname_jewelry7	{Bague en or avec émeraude}
 itmdescr_jewelry7
 {
-Bien sûr, elle est voyante, mais aurais-tu peur de passer pour un noble?
+Bien sûr, elle est voyante, mais aurais-tu peur de passer pour un noble ?
 }
 
 itmname_jewelry8	{Bague en bronze}
@@ -469,7 +469,7 @@ Ta bague porte-bonheur.
 itmname_jewelry9	{Croix en bronze}
 itmdescr_jewelry9
 {
-Un symbole de foi. Peut-être cette petite croix te sauvera-t-elle la vie dans la fureur des combats?
+Un symbole de foi. Peut-être cette petite croix te sauvera-t-elle la vie dans la fureur des combats ?
 }
 
 itmname_jewelry10	{Bague en or ornée de saphirs}

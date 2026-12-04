@@ -1,7 +1,7 @@
 string DLG_TEXT[8] = {        
 "Comment ça va, ",
-"Bonjour. Je m'appelle Nathaniel Hawk. Je cherche un officier qui manque à l'appel sur mon navire. Ça te dit quelque chose? Il a l'air inoffensif... Pas d'épée, beaux habits...",
-"Alors, tu as trouvé ton homme?",
+"Bonjour. Je m'appelle Nathaniel Hawk. Je cherche un officier qui manque à l'appel sur mon navire. Ça te dit quelque chose ? Il a l'air inoffensif... Pas d'épée, beaux habits...",
+"Alors, tu as trouvé ton homme ?",
 "Je le cherche toujours.",
 "Bonjour, étranger.",
 "Bonjour.",

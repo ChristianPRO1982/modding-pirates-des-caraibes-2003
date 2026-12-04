@@ -1,23 +1,23 @@
-# S3 - Par l'Article du Sabre : le Verbe et la Lame decident
+# S3 - Par l'Article du Sabre : le Verbe et la Lame décident
 
-## Role du fichier
-Ce fichier regroupe les dialogues de la quete `S3`.
+## Rôle du fichier
+Ce fichier regroupe les dialogues de la quête `S3`.
 
-Il ne decrit pas la logique technique de la quete et ne remplace pas la specification technique principale. Il sert de reserve de scenes dialoguables pour les futures integrations dans les fichiers du jeu.
+Il ne décrit pas la logique technique de la quête et ne remplace pas la spécification technique principale. Il sert de reserve de scènes dialoguables pour les futures intégrations dans les fichiers du jeu.
 
-Contraintes d'ecriture retenues :
+Contraintes d'écriture retenues :
 
 - encodage cible : Windows-1252 / CP1252 ;
 - pas de guillemets typographiques ;
 - utiliser "..." et non une ellipse typographique ;
 - les dialogues commencent toujours par le PNJ ;
 - `JOUEUR` indique les choix possibles du joueur ;
-- `{TARGET_NAME}` designe le nom de la cible ;
-- `{REWARD_GOLD}` designe la recompense calculee par le jeu.
+- `{TARGET_NAME}` désigne le nom de la cible ;
+- `{REWARD_GOLD}` désigne la récompense calculée par le jeu.
 
-## 1. Commanditaire - premiere rencontre
+## 1. Commanditaire - première rencontre
 
-### Premiere rencontre - variante 1
+### Première rencontre - variante 1
 
 ```
 COMMANDITAIRE
@@ -27,7 +27,7 @@ JOUEUR
 "Je ne suis pas interesse par tes magouilles."
 ```
 
-### Premiere rencontre - variante 2
+### Première rencontre - variante 2
 
 ```
 COMMANDITAIRE
@@ -37,9 +37,9 @@ JOUEUR
 "Trouve-toi une autre poire."
 ```
 
-## 2. Commanditaire - retour apres refus ou interruption
+## 2. Commanditaire - retour après refus ou interruption
 
-### Deja rencontre - variante 1
+### Déjà rencontre - variante 1
 
 ```
 COMMANDITAIRE
@@ -49,7 +49,7 @@ JOUEUR
 "Je n'ai rien a faire avec toi."
 ```
 
-### Deja rencontre - variante 2
+### Déjà rencontre - variante 2
 
 ```
 COMMANDITAIRE
@@ -173,9 +173,9 @@ JOUEUR
 "Je ne marche pas la-dedans."
 ```
 
-## 4. Commanditaire - propositions supplementaires pour cible masculine
+## 4. Commanditaire - propositions supplémentaires pour cible masculine
 
-Ces variantes sont prevues pour compenser le desequilibre naturel du jeu en PNJ masculins.
+Ces variantes sont prévues pour compenser le déséquilibre naturel du jeu en PNJ masculins.
 
 ### Proposition homme 1
 
@@ -232,11 +232,11 @@ JOUEUR
 "Ce n'est pas mon genre."
 ```
 
-## 5. Commanditaire - demande de precisions
+## 5. Commanditaire - demande de précisions
 
-Ces repliques sont universelles. Elles doivent laisser planer le doute, sans rendre le commanditaire trop caricatural.
+Ces répliques sont universelles. Elles doivent laisser planer le doute, sans rendre le commanditaire trop caricatural.
 
-### Precision 1
+### Précision 1
 
 ```
 COMMANDITAIRE
@@ -246,7 +246,7 @@ JOUEUR
 "Ca sent trop mauvais. Trouve un autre chien de chasse."
 ```
 
-### Precision 2
+### Précision 2
 
 ```
 COMMANDITAIRE
@@ -256,7 +256,7 @@ JOUEUR
 "Des bruits, des ombres, pas de preuves. Je refuse."
 ```
 
-### Precision 3
+### Précision 3
 
 ```
 COMMANDITAIRE
@@ -266,7 +266,7 @@ JOUEUR
 "Je n'aime pas les guerres ou personne ne montre son pavillon. Je passe."
 ```
 
-### Precision 4
+### Précision 4
 
 ```
 COMMANDITAIRE
@@ -276,7 +276,7 @@ JOUEUR
 "Alors que ces gens influents sortent leur propre lame. Moi, je refuse."
 ```
 
-### Precision 5
+### Précision 5
 
 ```
 COMMANDITAIRE
@@ -286,7 +286,7 @@ JOUEUR
 "Je ne tue pas sur une chute et trois chuchotements. Non."
 ```
 
-### Precision 6
+### Précision 6
 
 ```
 COMMANDITAIRE
@@ -296,7 +296,7 @@ JOUEUR
 "Trop vague. Et trop commode. Je refuse."
 ```
 
-### Precision 7
+### Précision 7
 
 ```
 COMMANDITAIRE
@@ -306,9 +306,9 @@ JOUEUR
 "Non. Je ne suis pas la lame d'une histoire que tu refuses de raconter."
 ```
 
-## 6. Commanditaire - acceptation ou refus apres precisions
+## 6. Commanditaire - acceptation ou refus après précisions
 
-### Reponses joueur - acceptation
+### Réponses joueur - acceptation
 
 ```
 JOUEUR
@@ -319,7 +319,7 @@ JOUEUR
 "Ce genre de mission est mon quotidien. L'argent fait le reste."
 ```
 
-### Reponses joueur - refus
+### Réponses joueur - refus
 
 ```
 JOUEUR
@@ -332,7 +332,7 @@ JOUEUR
 
 ## 7. Commanditaire - confirmation finale du contrat
 
-Le commanditaire redonne le nom de la cible et annonce la somme calculee par le jeu.
+Le commanditaire redonne le nom de la cible et annonce la somme calculée par le jeu.
 
 ### Confirmation 1
 
@@ -434,9 +434,9 @@ JOUEUR
 "Trop de risques pour moi. Je refuse cette mission."
 ```
 
-## 8. Cible masculine - premier echange
+## 8. Cible masculine - premier échange
 
-Chaque scene propose trois reponses joueur : poursuivre l'enquete, mettre en garde, ou liberer la cible.
+Chaque scène propose trois réponses joueur : poursuivre l'enquête, mettre en garde, ou libérer la cible.
 
 ### Cible masculine 1
 
@@ -548,9 +548,9 @@ JOUEUR
 "T'as pas l'air pire qu'un autre. Va-t'en."
 ```
 
-## 9. Cible feminine - premier echange
+## 9. Cible féminine - premier échange
 
-### Cible feminine 1
+### Cible féminine 1
 
 ```
 CIBLE_FEMME
@@ -561,7 +561,7 @@ JOUEUR
 "T'as rien a cacher, je le vois. Tu es libre."
 ```
 
-### Cible feminine 2
+### Cible féminine 2
 
 ```
 CIBLE_FEMME
@@ -572,7 +572,7 @@ JOUEUR
 "T'es juste mefiante. Je respecte ca. Va."
 ```
 
-### Cible feminine 3
+### Cible féminine 3
 
 ```
 CIBLE_FEMME
@@ -583,7 +583,7 @@ JOUEUR
 "Pas besoin de te defendre, t'es hors de cause."
 ```
 
-### Cible feminine 4
+### Cible féminine 4
 
 ```
 CIBLE_FEMME
@@ -594,7 +594,7 @@ JOUEUR
 "T'as pas tort. Ce contrat pue. Je te laisse."
 ```
 
-### Cible feminine 5
+### Cible féminine 5
 
 ```
 CIBLE_FEMME
@@ -617,7 +617,7 @@ JOUEUR
 "Minute... Je ne suis pas encore certain de ce que je sais. Je reviendrai."
 ```
 
-### Combat - cible feminine
+### Combat - cible féminine
 
 ```
 CIBLE_FEMME
@@ -627,9 +627,9 @@ JOUEUR
 "Du calme. Je me suis peut-etre emballe. Je vais reflechir encore."
 ```
 
-## 11. Cible - confirmation de liberation
+## 11. Cible - confirmation de libération
 
-### Liberation - cible masculine
+### Libération - cible masculine
 
 ```
 CIBLE_HOMME
@@ -639,7 +639,7 @@ JOUEUR
 "Ne t'emballe pas. Je ne te laisse pas filer, pas encore. Pas avant d'etre sur."
 ```
 
-### Liberation - cible feminine
+### Libération - cible féminine
 
 ```
 CIBLE_FEMME
@@ -649,9 +649,9 @@ JOUEUR
 "Je ne t'ai pas encore blanchie. Je dois revoir deux ou trois choses."
 ```
 
-## 12. Commanditaire - retour si la cible a ete assassinee
+## 12. Commanditaire - retour si la cible a été assassinée
 
-Le joueur n'a qu'une seule reponse. Le dialogue clot le paiement par le commanditaire.
+Le joueur n'a qu'une seule réponse. Le dialogue clôt le paiement par le commanditaire.
 
 ### Paiement 1
 
@@ -743,9 +743,9 @@ JOUEUR
 "Marche conclu. Je ne vais pas trainer dans le coin."
 ```
 
-## 13. Commanditaire - retour si la cible a ete liberee
+## 13. Commanditaire - retour si la cible a été libérée
 
-Le commanditaire declenche le duel. Le joueur repond par une joute verbale, puis le combat commence.
+Le commanditaire declenche le duel. Le joueur répond par une joute verbale, puis le combat commence.
 
 ### Duel commanditaire 1
 
@@ -837,13 +837,13 @@ JOUEUR
 "Peut-etre. Mais mon honneur survivra plus longtemps que toi."
 ```
 
-## 14. Notes d'integration futures
+## 14. Notes d'intégration futures
 
-Points a traiter lors de l'integration technique :
+Points a traiter lors de l'intégration technique :
 
-- remplacer `{TARGET_NAME}` par le nom choisi au lancement de la quete ;
-- remplacer `{REWARD_GOLD}` par la somme calculee par le script ;
-- separer les variantes par contexte de dialogue selon les fichiers `DIALOGS` existants ;
-- garder les choix d'annulation sur la cible pour permettre au joueur de continuer l'enquete ;
-- ne pas ajouter ici les repliques des PNJ informateurs si elles sont deja gerees dans l'annexe de tableaux ;
-- verifier chaque apostrophe et chaque caractere avant integration dans les fichiers du jeu.
+- remplacer `{TARGET_NAME}` par le nom choisi au lancement de la quête ;
+- remplacer `{REWARD_GOLD}` par la somme calculée par le script ;
+- séparer les variantes par contexte de dialogue selon les fichiers `DIALOGS` existants ;
+- garder les choix d'annulation sur la cible pour permettre au joueur de continuer l'enquête ;
+- ne pas ajouter ici les répliques des PNJ informateurs si elles sont déjà gérées dans l'annexe de tableaux ;
+- vérifier chaque apostrophe et chaque caractère avant intégration dans les fichiers du jeu.
