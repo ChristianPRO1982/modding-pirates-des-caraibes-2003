@@ -48,7 +48,14 @@ void B12B_SetReloadEnabled(string locationId, string reloadId, bool enabled)
 		return;
 	}
 
-	Locations[locIdx].reload.(reloadId).disable = enabled ? 0 : 1;
+	if (enabled)
+	{
+		Locations[locIdx].reload.(reloadId).disable = 0;
+	}
+	else
+	{
+		Locations[locIdx].reload.(reloadId).disable = 1;
+	}
 }
 
 void B12B_ApplyTravelLocks()
@@ -634,6 +641,10 @@ void B1_2B_UpdateQuestTracker()
 
 void B1_2B_EnforceState()
 {
+	bool spyRagged = false;
+	bool spyClean = false;
+	string status = B12B_GetStatus();
+
 	B12B_SyncTransverseState();
 
 	if (!B12B_IsStarted() || B12B_IsCompleted())
@@ -643,22 +654,46 @@ void B1_2B_EnforceState()
 
 	B12B_ApplyTravelLocks();
 
-	switch (B12B_GetStatus())
+	switch (status)
 	{
 		case B12B_STATUS_DOUWESEN_INQUIRY:
+			spyRagged = true;
+		break;
+
 		case B12B_STATUS_FRENCH_GOVERNOR:
-			B12B_SpawnDouwesenWitnesses();
-			B12B_SetSpyRagged();
+			spyRagged = true;
 		break;
 
 		case B12B_STATUS_FRENCH_SPY:
-		case B12B_STATUS_RETURN_SILEHARD:
-		case B12B_STATUS_NAVAL_ASSAULT:
-		case B12B_STATUS_RITUAL_CAVE:
-		case B12B_STATUS_PRIESTS_DEAD:
-			B12B_SpawnDouwesenWitnesses();
-			B12B_SetSpyClean();
+			spyClean = true;
 		break;
+
+		case B12B_STATUS_RETURN_SILEHARD:
+			spyClean = true;
+		break;
+
+		case B12B_STATUS_NAVAL_ASSAULT:
+			spyClean = true;
+		break;
+
+		case B12B_STATUS_RITUAL_CAVE:
+			spyClean = true;
+		break;
+
+		case B12B_STATUS_PRIESTS_DEAD:
+			spyClean = true;
+		break;
+	}
+
+	if (spyRagged)
+	{
+		B12B_SpawnDouwesenWitnesses();
+		B12B_SetSpyRagged();
+	}
+	if (spyClean)
+	{
+		B12B_SpawnDouwesenWitnesses();
+		B12B_SetSpyClean();
 	}
 
 	if (B12B_GetStatus() == B12B_STATUS_NAVAL_ASSAULT && !B12B_HasFleetDestroyed())

@@ -12,6 +12,7 @@
 #include "quests\quests_reaction_b1.c"
 #include "quests\quests_reaction_b1.1.c"
 #include "quests\quests_reaction_b1.2a.c"
+#include "quests\quests_reaction_b1.2b.c"
 
 #event_handler("LocationWaitNihgtEnd","WaitDatePostEventControl");
 #event_handler("evntQuestCameraRestore","QuestCameraRestore");
