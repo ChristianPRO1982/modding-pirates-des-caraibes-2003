@@ -1061,3 +1061,7 @@ J'ai remis la statue au gouverneur anglais. Son enthousiasme et ses connaissance
 La Lettre de cachet et le cadeau diplomatique
 #TEXT	1
 Le gouverneur portugais m'a confie une lettre de cachet et un cadeau diplomatique destines au gouverneur anglais de Redmond.
+#TEXT	2
+Des soldats en uniforme anglais m'ont barré la route et ont exigé la lettre et le cadeau, en prétendant agir sur ordre. Leur façon de parler m'a paru étrange.
+#TEXT	3
+Les soldats sont partis avec la lettre de cachet et le cadeau diplomatique. Je dois décider à qui rapporter le vol en premier, à Barreto ou à Silehard.
