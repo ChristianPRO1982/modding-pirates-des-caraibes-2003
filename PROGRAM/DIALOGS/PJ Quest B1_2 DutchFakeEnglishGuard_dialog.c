@@ -29,7 +29,7 @@ void ProcessDialogEvent()
 
 		case "B1_2A_guard":
 			d.Text = "Ordres du roi. Ne restez pas dans nos jambes, capitaine.";
-			Link.l1 = "Vous jouez bien la comedie pour des soldats anglais.";
+			Link.l1 = "Vous jouez bien la comédie pour des soldats anglais.";
 			Link.l1.go = "exit";
 			Diag.TempNode = "B1_2A_guard";
 		break;

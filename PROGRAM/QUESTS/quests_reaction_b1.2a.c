@@ -8,8 +8,6 @@
 
 #define B12_NPC_GUARD1 "PJ_B1_2_DutchFakeEnglishGuard1"
 #define B12_NPC_GUARD2 "PJ_B1_2_DutchFakeEnglishGuard2"
-#define B12_NPC_GUARD3 "PJ_B1_2_DutchFakeEnglishGuard3"
-#define B12_NPC_GUARD4 "PJ_B1_2_DutchFakeEnglishGuard4"
 #define B12_NPC_GUARD_CHIEF "PJ_B1_2_DutchFakeEnglishGuardChief"
 #define B12_NPC_SPY "PJ_B1_2_FrenchSpy_Ragged"
 #define B12_NPC_WITNESS1 "PJ_B1_2_DouwesenWitness1"
@@ -39,8 +37,6 @@
 #define B12A_EVENT_START "PJ_B1_2A_START"
 #define B12A_EVENT_PORTUGAL_HANDOFF "PJ_B1_2A_PORTUGAL_HANDOFF"
 #define B12A_EVENT_REDMOND_ARRIVAL "PJ_B1_2A_REDMOND_ARRIVAL"
-#define B12A_EVENT_THEFT_SCENE "PJ_B1_2A_THEFT_SCENE"
-#define B12A_EVENT_CHIEF_REACHED_PLAYER "PJ_B1_2A_CHIEF_REACHED_PLAYER"
 #define B12A_EVENT_THEFT_COMPLETE "PJ_B1_2A_THEFT_COMPLETE"
 #define B12A_EVENT_REPORT_PORTUGAL "PJ_B1_2A_REPORT_PORTUGAL"
 #define B12A_EVENT_REPORT_ENGLAND "PJ_B1_2A_REPORT_ENGLAND"
@@ -186,8 +182,9 @@ void B12_SetDialogNode(string npcId, string nodeName)
 		return;
 	}
 
-	characterFromID(npcId).Dialog.CurrentNode = nodeName;
-	characterFromID(npcId).Dialog.TempNode = nodeName;
+	ref npc = characterFromID(npcId);
+	npc.Dialog.CurrentNode = nodeName;
+	npc.Dialog.TempNode = nodeName;
 }
 
 void B12_SetDialogFile(string npcId, string dialogFile)
@@ -197,7 +194,8 @@ void B12_SetDialogFile(string npcId, string dialogFile)
 		return;
 	}
 
-	characterFromID(npcId).Dialog.Filename = dialogFile;
+	ref npc = characterFromID(npcId);
+	npc.Dialog.Filename = dialogFile;
 }
 
 void B12_SetModel(ref chref, string modelId, string animation)
@@ -257,8 +255,6 @@ void B12_HideCoreB12Npcs()
 {
 	B11_HideNpc(B12_NPC_GUARD1);
 	B11_HideNpc(B12_NPC_GUARD2);
-	B11_HideNpc(B12_NPC_GUARD3);
-	B11_HideNpc(B12_NPC_GUARD4);
 	B11_HideNpc(B12_NPC_GUARD_CHIEF);
 	B11_HideNpc(B12_NPC_WITNESS1);
 	B11_HideNpc(B12_NPC_WITNESS2);
@@ -391,18 +387,19 @@ void B12A_SpawnTheftGuards()
 
 	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD2, B12_DIALOG_FILE_GUARD);
-	B12_SetDialogFile(B12_NPC_GUARD3, B12_DIALOG_FILE_GUARD);
-	B12_SetDialogFile(B12_NPC_GUARD4, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD_CHIEF, B12_DIALOG_FILE_GUARD_CHIEF);
 
 	B12_SetDialogNode(B12_NPC_GUARD1, "B1_2A_guard");
 	B12_SetDialogNode(B12_NPC_GUARD2, "B1_2A_guard");
-	B12_SetDialogNode(B12_NPC_GUARD3, "B1_2A_guard");
-	B12_SetDialogNode(B12_NPC_GUARD4, "B1_2A_guard");
 	B12_SetDialogNode(B12_NPC_GUARD_CHIEF, "B1_2A_theft");
 
 	if (GetCharacterPos(GetMainCharacter(), &locx, &locy, &locz))
 	{
+		homelocator = LAi_FindNearestFreeLocator("goto", locx, locy, locz);
+		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
+		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD_CHIEF, locationId, homelocator); }
+		else { B11_PlaceNpc(B12_NPC_GUARD_CHIEF, locationId, "goto"); }
+
 		homelocator = LAi_FindNearestFreeLocator("goto", locx, locy, locz);
 		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
 		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD1, locationId, homelocator); }
@@ -412,35 +409,16 @@ void B12A_SpawnTheftGuards()
 		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
 		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD2, locationId, homelocator); }
 		else { B11_PlaceNpc(B12_NPC_GUARD2, locationId, "goto"); }
-
-		homelocator = LAi_FindNearestFreeLocator("goto", locx, locy, locz);
-		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
-		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD3, locationId, homelocator); }
-		else { B11_PlaceNpc(B12_NPC_GUARD3, locationId, "goto"); }
-
-		homelocator = LAi_FindNearestFreeLocator("goto", locx, locy, locz);
-		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
-		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD4, locationId, homelocator); }
-		else { B11_PlaceNpc(B12_NPC_GUARD4, locationId, "goto"); }
-
-		homelocator = LAi_FindNearestFreeLocator("goto", locx, locy, locz);
-		if (homelocator == "") { homelocator = LAi_FindFarLocator("goto", locx, locy, locz); }
-		if (homelocator != "") { B11_PlaceNpcAtLocator(B12_NPC_GUARD_CHIEF, locationId, homelocator); }
-		else { B11_PlaceNpc(B12_NPC_GUARD_CHIEF, locationId, "goto"); }
 	}
 	else
 	{
+		B11_PlaceNpc(B12_NPC_GUARD_CHIEF, locationId, "goto");
 		B11_PlaceNpc(B12_NPC_GUARD1, locationId, "goto");
 		B11_PlaceNpc(B12_NPC_GUARD2, locationId, "goto");
-		B11_PlaceNpc(B12_NPC_GUARD3, locationId, "goto");
-		B11_PlaceNpc(B12_NPC_GUARD4, locationId, "goto");
-		B11_PlaceNpc(B12_NPC_GUARD_CHIEF, locationId, "goto");
 	}
 
 	B11_SetNpcGuardian(B12_NPC_GUARD1);
 	B11_SetNpcGuardian(B12_NPC_GUARD2);
-	B11_SetNpcGuardian(B12_NPC_GUARD3);
-	B11_SetNpcGuardian(B12_NPC_GUARD4);
 }
 
 void B12A_BeginTheftTravel()
@@ -451,33 +429,17 @@ void B12A_BeginTheftTravel()
 void B12A_BeginTheftApproach()
 {
 	ref pchar = GetMainCharacter();
+	ref chief = characterFromID(B12_NPC_GUARD_CHIEF);
 
-	LAi_LockFightMode(pchar, true);
-	LAi_SetActorType(pchar);
+	LAi_SetActorTypeNoGroup(chief);
+	Trace("PJ B1.2a Redmond: requesting chief dialogue, node = " + chief.Dialog.CurrentNode);
+	LAi_ActorDialog(chief, pchar, "", 12.0, 0);
 
 	LAi_SetActorTypeNoGroup(characterFromID(B12_NPC_GUARD1));
 	LAi_ActorFollow(characterFromID(B12_NPC_GUARD1), pchar, "", 12.0);
 
 	LAi_SetActorTypeNoGroup(characterFromID(B12_NPC_GUARD2));
 	LAi_ActorFollow(characterFromID(B12_NPC_GUARD2), pchar, "", 12.0);
-
-	LAi_SetActorTypeNoGroup(characterFromID(B12_NPC_GUARD3));
-	LAi_ActorFollow(characterFromID(B12_NPC_GUARD3), pchar, "", 12.0);
-
-	LAi_SetActorTypeNoGroup(characterFromID(B12_NPC_GUARD4));
-	LAi_ActorFollow(characterFromID(B12_NPC_GUARD4), pchar, "", 12.0);
-
-	LAi_SetActorTypeNoGroup(characterFromID(B12_NPC_GUARD_CHIEF));
-	LAi_ActorFollow(characterFromID(B12_NPC_GUARD_CHIEF), pchar, B12A_EVENT_CHIEF_REACHED_PLAYER, 12.0);
-}
-
-void B12A_StartTheftScene()
-{
-	ref pchar = GetMainCharacter();
-
-	LAi_type_actor_Reset(pchar);
-	LAi_ActorWaitDialog(pchar, characterFromID(B12_NPC_GUARD_CHIEF));
-	LAi_ActorDialog(characterFromID(B12_NPC_GUARD_CHIEF), pchar, "pchar_back_to_player", 3.0, 0);
 }
 
 void B12A_CompleteTheftScene()
@@ -582,8 +544,6 @@ bool QuestComplete_B1_2A(string sQuestName)
 		sQuestName != B12A_EVENT_START &&
 		sQuestName != B12A_EVENT_PORTUGAL_HANDOFF &&
 		sQuestName != B12A_EVENT_REDMOND_ARRIVAL &&
-		sQuestName != B12A_EVENT_THEFT_SCENE &&
-		sQuestName != B12A_EVENT_CHIEF_REACHED_PLAYER &&
 		sQuestName != B12A_EVENT_THEFT_COMPLETE &&
 		sQuestName != B12A_EVENT_REPORT_PORTUGAL &&
 		sQuestName != B12A_EVENT_REPORT_ENGLAND &&
@@ -608,16 +568,6 @@ bool QuestComplete_B1_2A(string sQuestName)
 
 		case B12A_EVENT_REDMOND_ARRIVAL:
 			B12A_RunRedmondArrivalTrigger();
-			return true;
-		break;
-
-		case B12A_EVENT_THEFT_SCENE:
-			B12A_StartTheftScene();
-			return true;
-		break;
-
-		case B12A_EVENT_CHIEF_REACHED_PLAYER:
-			B12A_StartTheftScene();
 			return true;
 		break;
 

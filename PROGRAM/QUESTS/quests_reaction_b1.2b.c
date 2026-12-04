@@ -73,38 +73,26 @@ void B12B_ResetFakeGuardPresentation()
 {
 	ref guard1;
 	ref guard2;
-	ref guard3;
-	ref guard4;
 	ref chief;
 
 	guard1 = characterFromID(B12_NPC_GUARD1);
 	guard2 = characterFromID(B12_NPC_GUARD2);
-	guard3 = characterFromID(B12_NPC_GUARD3);
-	guard4 = characterFromID(B12_NPC_GUARD4);
 	chief = characterFromID(B12_NPC_GUARD_CHIEF);
 
 	B12_SetModel(guard1, "offic_eng", "man");
 	B12_SetModel(guard2, "offic_eng", "man");
-	B12_SetModel(guard3, "offic_eng", "man");
-	B12_SetModel(guard4, "offic_eng", "man");
 	B12_SetModel(chief, "offic_eng", "man");
 
 	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD2, B12_DIALOG_FILE_GUARD);
-	B12_SetDialogFile(B12_NPC_GUARD3, B12_DIALOG_FILE_GUARD);
-	B12_SetDialogFile(B12_NPC_GUARD4, B12_DIALOG_FILE_GUARD);
 	B12_SetDialogFile(B12_NPC_GUARD_CHIEF, B12_DIALOG_FILE_GUARD_CHIEF);
 
 	B12_SetDialogNode(B12_NPC_GUARD1, "First time");
 	B12_SetDialogNode(B12_NPC_GUARD2, "First time");
-	B12_SetDialogNode(B12_NPC_GUARD3, "First time");
-	B12_SetDialogNode(B12_NPC_GUARD4, "First time");
 	B12_SetDialogNode(B12_NPC_GUARD_CHIEF, "First time");
 
 	LAi_SetGuardianType(guard1);
 	LAi_SetGuardianType(guard2);
-	LAi_SetGuardianType(guard3);
-	LAi_SetGuardianType(guard4);
 	LAi_SetGuardianType(chief);
 }
 
@@ -520,44 +508,30 @@ void B12B_PreparePriests()
 {
 	ref guard1;
 	ref guard2;
-	ref guard3;
-	ref guard4;
 	ref chief;
 
 	guard1 = characterFromID(B12_NPC_GUARD1);
 	guard2 = characterFromID(B12_NPC_GUARD2);
-	guard3 = characterFromID(B12_NPC_GUARD3);
-	guard4 = characterFromID(B12_NPC_GUARD4);
 	chief = characterFromID(B12_NPC_GUARD_CHIEF);
 
 	B12_SetModel(guard1, "animists2", "man");
 	B12_SetModel(guard2, "animists2", "man");
-	B12_SetModel(guard3, "animists2", "man");
-	B12_SetModel(guard4, "animists2", "man");
 	B12_SetModel(chief, "animists2", "man");
 
 	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_PRIEST);
 	B12_SetDialogFile(B12_NPC_GUARD2, B12_DIALOG_FILE_PRIEST);
-	B12_SetDialogFile(B12_NPC_GUARD3, B12_DIALOG_FILE_PRIEST);
-	B12_SetDialogFile(B12_NPC_GUARD4, B12_DIALOG_FILE_PRIEST);
 	B12_SetDialogFile(B12_NPC_GUARD_CHIEF, B12_DIALOG_FILE_PRIEST_CHIEF);
 
 	B12_SetDialogNode(B12_NPC_GUARD1, "B1_2B_priest");
 	B12_SetDialogNode(B12_NPC_GUARD2, "B1_2B_priest");
-	B12_SetDialogNode(B12_NPC_GUARD3, "B1_2B_priest");
-	B12_SetDialogNode(B12_NPC_GUARD4, "B1_2B_priest");
 	B12_SetDialogNode(B12_NPC_GUARD_CHIEF, "B1_2B_priest_chief");
 
 	B11_PlaceNpc(B12_NPC_GUARD1, "Muelle_ANIMISTS", "goto");
 	B11_PlaceNpc(B12_NPC_GUARD2, "Muelle_ANIMISTS", "goto");
-	B11_PlaceNpc(B12_NPC_GUARD3, "Muelle_ANIMISTS", "goto");
-	B11_PlaceNpc(B12_NPC_GUARD4, "Muelle_ANIMISTS", "goto");
 	B11_PlaceNpc(B12_NPC_GUARD_CHIEF, "Muelle_ANIMISTS", "goto");
 
 	LAi_SetGuardianType(guard1);
 	LAi_SetGuardianType(guard2);
-	LAi_SetGuardianType(guard3);
-	LAi_SetGuardianType(guard4);
 	LAi_SetActorType(chief);
 }
 
@@ -583,14 +557,10 @@ void B12B_StartPriestFight()
 	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD_CHIEF));
 	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD1));
 	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD2));
-	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD3));
-	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD4));
 
 	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD_CHIEF), B12B_GROUP_PRIESTS);
 	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD1), B12B_GROUP_PRIESTS);
 	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD2), B12B_GROUP_PRIESTS);
-	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD3), B12B_GROUP_PRIESTS);
-	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD4), B12B_GROUP_PRIESTS);
 
 	LAi_group_SetCheck(B12B_GROUP_PRIESTS, B12B_EVENT_PRIESTS_DONE);
 	LAi_group_FightGroups(B12B_GROUP_PRIESTS, LAI_GROUP_PLAYER, true);
