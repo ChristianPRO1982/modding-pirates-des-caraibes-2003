@@ -446,6 +446,7 @@ void B12B_RegisterWitness(string witnessId)
 	if (count == 1)
 	{
 		AddQuestRecord(B12B_HEADER, "1");
+		B1_AddJournalRecord("11");
 	}
 
 	if (count >= 3)

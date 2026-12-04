@@ -1032,6 +1032,8 @@ J'ai signalé le vol à Barreto, le gouverneur portugais.
 J'ai signalé le vol à Silehard, le gouverneur anglais.
 #TEXT	10
 Je dois maintenant mener mon enquête à travers toutes les Caraïbes pour retrouver ces foutus soldats anglais... qui ne sont même pas anglais !
+#TEXT	11
+À Douwesen, un habitant a reconnu l'accent hollandais des faux soldats de Redmond. J'ai enfin une piste.
 #QUEST	PJ_B1_1
 Les Fils de l'Ombre d'Inty
 #TEXT	1
@@ -1085,4 +1087,6 @@ La mission diplomatique est terminée. Je dois reprendre la piste des faux soldat
 #QUEST	PJ_B1_2B
 La Lettre dérobée
 #TEXT	1
-Silehard me charge de retrouver les faux soldats. Je vais questionner les habitants des îles sur leur façon de parler, en commençant par Douwesen.
+À Douwesen, un habitant a reconnu un accent hollandais dans la façon de parler des faux soldats anglais. Je dois recouper son témoignage.
+#TEXT	3
+Les témoignages concordent. Les faux soldats parlaient avec un accent hollandais, et un Français en haillons se renseignait sur eux. Je dois suivre cette piste à Falaise de Fleur.

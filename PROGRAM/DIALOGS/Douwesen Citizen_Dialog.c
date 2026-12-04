@@ -1,4 +1,43 @@
 //nclude "DIALOGS\Douwesen Citizen_Dialog.h"
+int B12B_GetDouwesenWitnessVariant(string npcId)
+{
+	switch (npcId)
+	{
+		case "Mattheus Doull":
+			return 0;
+		break;
+
+		case "Ricout Harmse":
+			return 0;
+		break;
+
+		case "Johan Van Pelt":
+			return 0;
+		break;
+
+		case "Eduard Gerrits":
+			return 1;
+		break;
+
+		case "Raes Stevense":
+			return 1;
+		break;
+
+		case "Yden Kalkman":
+			return 1;
+		break;
+
+		case "Sefia Christoffel":
+			return 2;
+		break;
+
+		case "Dirrik  Jacobse":
+			return 2;
+		break;
+	}
+	return -1;
+}
+
 void ProcessDialogEvent()
 {
     ref NPChar, PChar, d; 
@@ -6,6 +45,8 @@ void ProcessDialogEvent()
 	aref Link, Diag;
 	string NPC_Meeting, TempInfoCharacterID_1, TempInfoCharacterID_2;
 	int DonationSize;
+	int witnessVariant;
+	bool offerInquiry = false;
 	
 	DeleteAttribute(&Dialog,"Links");
 
@@ -13,6 +54,7 @@ void ProcessDialogEvent()
 	makearef(Link, Dialog.Links);
 	makeref(d, Dialog);
 	makearef(Diag, NPChar.Dialog);
+	witnessVariant = B12B_GetDouwesenWitnessVariant(NPChar.id);
 	
 	switch(Dialog.CurrentNode)
 	{
@@ -86,6 +128,8 @@ void ProcessDialogEvent()
 				Link.l3 = DLG_TEXT[40];
 				Link.l3.go = "exit";
 			}
+
+			offerInquiry = true;
 	    	break;
 
 		case "Meeting":
@@ -117,6 +161,39 @@ void ProcessDialogEvent()
 
 				Link.l3 = DLG_TEXT[57];
 				Link.l3.go = "exit";
+				offerInquiry = true;
+		break;
+
+		case "B1_2B_witness":
+			Dialog.snd1 = "";
+			Dialog.snd2 = "";
+			Dialog.snd3 = "";
+			d.Text = DLG_B12B_DOUWESEN[1 + witnessVariant];
+			Link.l1 = DLG_B12B_DOUWESEN[4 + witnessVariant];
+			Link.l1.go = "B1_2B_witness_origin";
+			Link.l2 = DLG_B12B_DOUWESEN[7];
+			Link.l2.go = "B1_2B_witness_exit";
+		break;
+
+		case "B1_2B_witness_origin":
+			d.Text = DLG_B12B_DOUWESEN[8 + witnessVariant];
+			if (B12B_GetWitnessCount() == 2)
+			{
+				d.Text = d.Text + DLG_B12B_DOUWESEN[11];
+			}
+			Link.l1 = DLG_B12B_DOUWESEN[12];
+			Link.l1.go = "B1_2B_witness_confirmed";
+		break;
+
+		case "B1_2B_witness_confirmed":
+			B12B_RegisterWitness(NPChar.id);
+			Diag.CurrentNode = "First time";
+			DialogExit();
+		break;
+
+		case "B1_2B_witness_exit":
+			Diag.CurrentNode = "First time";
+			DialogExit();
 		break;
 
 		case "rumours":
@@ -155,6 +232,7 @@ void ProcessDialogEvent()
 
 				Link.l3 = DLG_TEXT[78];
 				Link.l3.go = "exit";
+				offerInquiry = true;
 		break;
 
 		case "info":
@@ -359,6 +437,23 @@ void ProcessDialogEvent()
 		break;
 
 
-			} // end of switch; 
+	}
+
+	if (offerInquiry && witnessVariant >= 0)
+	{
+		if (B12B_GetStatus() == B12B_STATUS_DOUWESEN_INQUIRY && !B12B_HasWitness(NPChar.id))
+		{
+			if (CheckAttribute(Link, "l2"))
+			{
+				Link.l4 = DLG_B12B_DOUWESEN[0];
+				Link.l4.go = "B1_2B_witness";
+			}
+			else
+			{
+				Link.l2 = DLG_B12B_DOUWESEN[0];
+				Link.l2.go = "B1_2B_witness";
+			}
+		}
+	}
 
 }
