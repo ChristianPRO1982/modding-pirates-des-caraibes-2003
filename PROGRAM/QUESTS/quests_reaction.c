@@ -520,6 +520,14 @@ void QuestComplete(string sQuestName)
 	if (QuestComplete_B1_1(sQuestName)) return;
 	switch(sQuestName)
 	{
+		case "PJ_B1_2B_DOUWESEN_SPY_START":
+			B12B_StartDouwesenSpyScene();
+		break;
+
+		case "PJ_B1_2B_DOUWESEN_SPY_FINISH":
+			B12B_FinishDouwesenSpyScene();
+		break;
+
 		case "begining":
 			Locations[FindLocation("Treasure_Alcove")].locators_radius.goto.goto3 = 5.0;
 			

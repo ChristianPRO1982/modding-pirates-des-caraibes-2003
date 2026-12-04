@@ -8,6 +8,7 @@
 
 #define B12B_STATUS_NOT_STARTED "not_started"
 #define B12B_STATUS_DOUWESEN_INQUIRY "douwesen_inquiry"
+#define B12B_STATUS_DOUWESEN_SPY "douwesen_spy"
 #define B12B_STATUS_FRENCH_GOVERNOR "french_governor"
 #define B12B_STATUS_FRENCH_SPY "french_spy"
 #define B12B_STATUS_RETURN_SILEHARD "return_silehard"
@@ -337,11 +338,32 @@ void B12B_ResetRuntime()
 	B11_HideNpc(B12_NPC_SPY);
 }
 
-void B12B_SetSpyRagged()
+void B12B_StartDouwesenSpyScene()
 {
+	ref pchar = GetMainCharacter();
 	ref spy;
+	float x, y, z;
+	string locator;
 
-	if (!B11_HasNpc(B12_NPC_SPY))
+	if (B12B_GetStatus() != B12B_STATUS_DOUWESEN_SPY)
+	{
+		return;
+	}
+	if (!B11_HasNpc(B12_NPC_SPY) || !IsEntity(loadedLocation))
+	{
+		return;
+	}
+	if (loadedLocation.id != "Douwesen_town")
+	{
+		return;
+	}
+	if (!GetCharacterPos(pchar, &x, &y, &z))
+	{
+		return;
+	}
+
+	locator = LAi_FindNearestFreeLocator("goto", x, y, z);
+	if (locator == "")
 	{
 		return;
 	}
@@ -349,9 +371,27 @@ void B12B_SetSpyRagged()
 	spy = characterFromID(B12_NPC_SPY);
 	B12_SetModel(spy, "brodyaga", "man");
 	B12_SetDialogFile(B12_NPC_SPY, B12_DIALOG_FILE_SPY);
-	B12_SetDialogNode(B12_NPC_SPY, "B1_2B_ragged");
-	ChangeCharacterAddressGroup(spy, "Douwesen_Tavern", "goto", "goto3");
-	LAi_SetCitizenType(spy);
+	B12_SetDialogNode(B12_NPC_SPY, "B1_2B_ragged_briefing");
+	RemoveCharacterEquip(spy, BLADE_ITEM_TYPE);
+	RemoveCharacterEquip(spy, GUN_ITEM_TYPE);
+	LAi_SetStayTypeNoGroup(spy);
+
+	if (ChangeCharacterAddressGroup(spy, loadedLocation.id, "goto", locator))
+	{
+		DialogMain(spy);
+	}
+}
+
+void B12B_FinishDouwesenSpyScene()
+{
+	if (B12B_GetStatus() != B12B_STATUS_DOUWESEN_SPY)
+	{
+		return;
+	}
+
+	AddQuestRecord(B12B_HEADER, "13");
+	B12B_SetStatus(B12B_STATUS_FRENCH_GOVERNOR);
+	B11_HideNpc(B12_NPC_SPY);
 }
 
 void B12B_SetSpyClean()
@@ -408,7 +448,6 @@ void B12B_StartQuest()
 	B12B_ResetRuntime();
 	B12B_SetStatus(B12B_STATUS_DOUWESEN_INQUIRY);
 	pchar.quest_b1_status = "b1_2b_started";
-	B12B_SetSpyRagged();
 	Log_SetStringToLog("PJ B1.2b: investigation started");
 }
 
@@ -426,6 +465,17 @@ void B12B_RecordMalcolmHint()
 	Log_SetStringToLog("PJ B1.2b: Malcolm hint taken");
 }
 
+bool B12B_CanMeetDouwesenSpy()
+{
+	string status = B12B_GetStatus();
+
+	if (status == B12B_STATUS_DOUWESEN_INQUIRY)
+	{
+		return true;
+	}
+	return status == B12B_STATUS_DOUWESEN_SPY;
+}
+
 void B12B_RegisterWitness(string witnessId)
 {
 	int count;
@@ -434,27 +484,21 @@ void B12B_RegisterWitness(string witnessId)
 	{
 		return;
 	}
-	if (B12B_HasWitness(witnessId))
+
+	if (!B12B_HasWitness(witnessId))
 	{
-		return;
+		B12B_MarkWitness(witnessId);
+		count = B12B_GetWitnessCount() + 1;
+		B12B_SetWitnessCount(count);
+
+		if (count == 1)
+		{
+			AddQuestRecord(B12B_HEADER, "1");
+			B1_AddJournalRecord("11");
+		}
 	}
 
-	B12B_MarkWitness(witnessId);
-	count = B12B_GetWitnessCount() + 1;
-	B12B_SetWitnessCount(count);
-
-	if (count == 1)
-	{
-		AddQuestRecord(B12B_HEADER, "1");
-		B1_AddJournalRecord("11");
-	}
-
-	if (count >= 3)
-	{
-		B12B_SetStatus(B12B_STATUS_FRENCH_GOVERNOR);
-		AddQuestRecord(B12B_HEADER, "3");
-		Log_SetStringToLog("PJ B1.2b: Douwesen inquiry complete");
-	}
+	B12B_SetStatus(B12B_STATUS_DOUWESEN_SPY);
 }
 
 void B12B_GovernorRedirect()
@@ -656,7 +700,6 @@ void B1_2B_UpdateQuestTracker()
 
 void B1_2B_EnforceState()
 {
-	bool spyRagged = false;
 	bool spyClean = false;
 	string status = B12B_GetStatus();
 
@@ -671,14 +714,6 @@ void B1_2B_EnforceState()
 
 	switch (status)
 	{
-		case B12B_STATUS_DOUWESEN_INQUIRY:
-			spyRagged = true;
-		break;
-
-		case B12B_STATUS_FRENCH_GOVERNOR:
-			spyRagged = true;
-		break;
-
 		case B12B_STATUS_FRENCH_SPY:
 			spyClean = true;
 		break;
@@ -700,11 +735,6 @@ void B1_2B_EnforceState()
 		break;
 	}
 
-	if (spyRagged)
-	{
-		B12B_SpawnDouwesenWitnesses();
-		B12B_SetSpyRagged();
-	}
 	if (spyClean)
 	{
 		B12B_SpawnDouwesenWitnesses();
@@ -724,11 +754,6 @@ void B1_2B_ProcessLocationEnter()
 
 	B12B_SyncTransverseState();
 
-	if (status == B12B_STATUS_DOUWESEN_INQUIRY || status == B12B_STATUS_FRENCH_GOVERNOR)
-	{
-		B12B_SpawnDouwesenWitnesses();
-		B12B_SetSpyRagged();
-	}
 	if (status == B12B_STATUS_NAVAL_ASSAULT)
 	{
 		B12B_PrepareNavalDefense();

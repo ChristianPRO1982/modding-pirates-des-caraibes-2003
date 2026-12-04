@@ -34,6 +34,30 @@ void ProcessDialogEvent()
 			Diag.TempNode = "B1_2B_ragged";
 		break;
 
+		case "B1_2B_ragged_briefing":
+			d.Text = DLG_TEXT[0];
+			Link.l1 = DLG_TEXT[1];
+			Link.l1.go = "B1_2B_ragged_motive";
+		break;
+
+		case "B1_2B_ragged_motive":
+			d.Text = DLG_TEXT[2];
+			Link.l1 = DLG_TEXT[3];
+			Link.l1.go = "B1_2B_ragged_rendezvous";
+		break;
+
+		case "B1_2B_ragged_rendezvous":
+			d.Text = DLG_TEXT[4];
+			Link.l1 = DLG_TEXT[5];
+			Link.l1.go = "B1_2B_ragged_briefing_exit";
+		break;
+
+		case "B1_2B_ragged_briefing_exit":
+			Diag.CurrentNode = Diag.TempNode;
+			AddDialogExitQuest("PJ_B1_2B_DOUWESEN_SPY_FINISH");
+			DialogExit();
+		break;
+
 		case "B1_2B_clean":
 			d.Text = "Nous nous sommes deja croises, mais la misere est un meilleur deguisement qu'un uniforme bien brosse.";
 			Link.l1 = "Je vous reconnais a peine sans vos haillons.";

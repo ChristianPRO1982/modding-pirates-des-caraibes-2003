@@ -177,17 +177,14 @@ void ProcessDialogEvent()
 
 		case "B1_2B_witness_origin":
 			d.Text = DLG_B12B_DOUWESEN[8 + witnessVariant];
-			if (B12B_GetWitnessCount() == 2)
-			{
-				d.Text = d.Text + DLG_B12B_DOUWESEN[11];
-			}
-			Link.l1 = DLG_B12B_DOUWESEN[12];
+			Link.l1 = DLG_B12B_DOUWESEN[11];
 			Link.l1.go = "B1_2B_witness_confirmed";
 		break;
 
 		case "B1_2B_witness_confirmed":
 			B12B_RegisterWitness(NPChar.id);
 			Diag.CurrentNode = "First time";
+			AddDialogExitQuest("PJ_B1_2B_DOUWESEN_SPY_START");
 			DialogExit();
 		break;
 
@@ -441,7 +438,7 @@ void ProcessDialogEvent()
 
 	if (offerInquiry && witnessVariant >= 0)
 	{
-		if (B12B_GetStatus() == B12B_STATUS_DOUWESEN_INQUIRY && !B12B_HasWitness(NPChar.id))
+		if (B12B_CanMeetDouwesenSpy())
 		{
 			if (CheckAttribute(Link, "l2"))
 			{

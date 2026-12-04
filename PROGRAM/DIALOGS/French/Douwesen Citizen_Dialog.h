@@ -164,7 +164,7 @@ string DLG_TEXT[162] = {
 
 };
 
-string DLG_B12B_DOUWESEN[13] = {
+string DLG_B12B_DOUWESEN[12] = {
 	"Il y a du travail sur les quais, ces jours-ci ?",
 	"Du travail ? Autant porter de l'eau à la mer. Depuis trois jours, on est dix à attendre qu'un navire ait besoin de bras.",
 	"J'ai demandé au contremaître ce matin. Il m'a répondu : « Tu comptes pour du lard et des haricots dans cette affaire. » Je suis reparti.",
@@ -176,6 +176,5 @@ string DLG_B12B_DOUWESEN[13] = {
 	"C'est une expression hollandaise. Mon père disait ça quand je m'obstinais à faire quelque chose qui ne servait à rien.",
 	"Oui, c'est une expression hollandaise. Le contremaître voulait me dire que je n'avais aucune importance dans l'affaire.",
 	"C'est une expression hollandaise. On la dit quand quelqu'un finit par montrer ce qu'il cachait.",
-	" Un Français en haillons est passé. Il posait des questions sur des hommes en uniforme anglais. Si vous cherchez à le retrouver, essayez à Falaise de Fleur.",
 	"Tiens donc... C'est un homme en uniforme anglais qui me l'a sortie. Merci, vous venez peut-être de me donner une piste."
 };

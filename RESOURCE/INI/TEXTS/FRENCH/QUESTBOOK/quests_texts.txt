@@ -1090,3 +1090,5 @@ La Lettre dérobée
 À Douwesen, un habitant a identifié l'accent hollandais des faux soldats de Redmond. Il reste à trouver un témoin qui les aurait vus passer.
 #TEXT	3
 Les témoignages recueillis à Douwesen concordent : les faux soldats parlaient avec un accent hollandais. Un Français en haillons se renseignait sur eux. La piste mène à Falaise de Fleur.
+#TEXT	13
+L'espion français confirme que les soldats hollandais se faisaient passer pour des Anglais afin de brouiller le Portugal et l'Angleterre. Le rendez-vous est chez le gouverneur qui sert le roi ayant pris le soleil pour emblème.
