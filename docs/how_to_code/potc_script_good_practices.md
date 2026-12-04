@@ -320,6 +320,12 @@ Règle pratique :
 6. Ajouter un message global dans `globals.txt` seulement si nécessaire.
 7. Fermer proprement les branches de quête.
 
+### Ton des entrées du journal
+
+- **Journal de bord** (`PJ_B1`) — Chaque entrée est écrite à la première personne, avec un « je » explicite. Le capitaine raconte ce qu’il a vécu, ce qu’il en pense ou ce qu’il compte faire, dans sa propre voix.
+- **Livres de quête** (par exemple `PJ_B1_2B`, « La Lettre dérobée ») — Un ton impersonnel convient. Consigner les faits, les indices et l’objectif en cours.
+- Dans les deux cas, s’en tenir à ce que le joueur a appris au moment où l’entrée apparaît.
+
 ## 5. Nettoyage obligatoire
 
 Ne pas laisser une quête "ouverte partout".

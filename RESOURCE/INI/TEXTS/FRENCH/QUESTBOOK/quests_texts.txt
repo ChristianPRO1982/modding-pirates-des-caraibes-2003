@@ -1015,9 +1015,9 @@ Journal de bord
 #TEXT	1
 Silehard m'a confié une affaire d'antiquités incas qui paraissait d'abord assez simple. Je dois réunir une première série d'objets disséminés dans l'archipel.
 #TEXT	2
-Cette première collecte n'était qu'un prélude. Silehard m'a parlé d'une ancienne secte liée à une statue inca dispersée entre plusieurs contacts anglais, et il exige désormais plus de discrétion.
+Je comprends que la première collecte n'était qu'un prélude. Silehard m'a parlé d'une ancienne secte liée à une statue inca dispersée entre plusieurs contacts anglais. Je vais devoir me montrer plus discret.
 #TEXT	3
-Les fragments de la statue m'ont mené d'Isla Muelle à Conceicao puis à Douwesen. Mais l'embuscade tendue autour de la tête prouve qu'il y a quelque chose de louche derrière tout cela, et l'organisation de Shango est peut-être plus trouble encore qu'elle ne le paraissait.
+J'ai suivi la piste des fragments d'Isla Muelle à Conceicao, puis à Douwesen. Après l'embuscade tendue autour de la tête, je me demande ce que cache vraiment l'organisation de Shango.
 #TEXT	4
 Pendant le retour vers Redmond, j'ai enfin pu reconstituer la statue complète. Il ne me reste plus qu'à la remettre à Silehard pour voir ce qu'il attendait réellement de moi.
 #TEXT	5
@@ -1025,7 +1025,7 @@ J'ai remis la statue complète à Silehard. Son intérêt pour cette affaire dépasse
 #TEXT	6
 Silehard m'a fait entrer dans une affaire plus politique encore. Je dois gagner Conceicao pour y récupérer, auprès du gouverneur portugais, une lettre de cachet anglaise et un cadeau diplomatique.
 #TEXT	7
-De faux soldats anglais m'ont pris la lettre de cachet et le cadeau diplomatique.
+J'ai perdu la lettre de cachet et le cadeau diplomatique. De faux soldats anglais me les ont pris.
 #TEXT	8
 J'ai signalé le vol à Barreto, le gouverneur portugais.
 #TEXT	9
@@ -1033,7 +1033,7 @@ J'ai signalé le vol à Silehard, le gouverneur anglais.
 #TEXT	10
 Je dois maintenant mener mon enquête à travers toutes les Caraïbes pour retrouver ces foutus soldats anglais... qui ne sont même pas anglais !
 #TEXT	11
-À Douwesen, un habitant a reconnu l'accent hollandais des faux soldats de Redmond. J'ai enfin une piste.
+J'ai enfin une piste, même si elle est maigre : les faux soldats de Redmond sont bien hollandais. Il faut que je trouve quelqu'un qui a vu passer ces sales types.
 #QUEST	PJ_B1_1
 Les Fils de l'Ombre d'Inty
 #TEXT	1
@@ -1087,6 +1087,6 @@ La mission diplomatique est terminée. Je dois reprendre la piste des faux soldat
 #QUEST	PJ_B1_2B
 La Lettre dérobée
 #TEXT	1
-À Douwesen, un habitant a reconnu un accent hollandais dans la façon de parler des faux soldats anglais. Je dois recouper son témoignage.
+À Douwesen, un habitant a identifié l'accent hollandais des faux soldats de Redmond. Il reste à trouver un témoin qui les aurait vus passer.
 #TEXT	3
-Les témoignages concordent. Les faux soldats parlaient avec un accent hollandais, et un Français en haillons se renseignait sur eux. Je dois suivre cette piste à Falaise de Fleur.
+Les témoignages recueillis à Douwesen concordent : les faux soldats parlaient avec un accent hollandais. Un Français en haillons se renseignait sur eux. La piste mène à Falaise de Fleur.
