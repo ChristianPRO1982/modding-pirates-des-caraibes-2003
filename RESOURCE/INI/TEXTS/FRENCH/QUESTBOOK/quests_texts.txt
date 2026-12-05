@@ -1090,5 +1090,9 @@ La Lettre dérobée
 À Douwesen, un habitant a identifié l'accent hollandais des faux soldats de Redmond. Il reste à trouver un témoin qui les aurait vus passer.
 #TEXT	3
 Les témoignages recueillis à Douwesen concordent : les faux soldats parlaient avec un accent hollandais. Un Français en haillons se renseignait sur eux. La piste mène à Falaise de Fleur.
+#TEXT	4
+À Falaise de Fleur, le gouverneur Le Moigne a présenté son espion, rencontré en haillons à Douwesen.
+#TEXT	5
+L'espion a suivi la piste des Hollandais jusqu'à Isla Muelle, où se prépare un rite lié à Shango. La plage et le lieu exact restent inconnus. Un rapport à Silehard pourrait préciser la destination.
 #TEXT	13
 L'espion français confirme que les soldats hollandais se faisaient passer pour des Anglais afin de brouiller le Portugal et l'Angleterre. Le rendez-vous est chez le gouverneur qui sert le roi ayant pris le soleil pour emblème.

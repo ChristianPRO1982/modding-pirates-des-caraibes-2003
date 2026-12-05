@@ -1,4 +1,4 @@
-string DLG_TEXT[84] = {
+string DLG_TEXT[91] = {
 "Qui es-tu, ",
 "?",
 "Je suis ",
@@ -83,5 +83,11 @@ string DLG_TEXT[84] = {
 "Retire ça ! Je vais m'en charger, mais ne t'avise plus de m'insulter !",
 "Tu me dégoûtes. Sors immédiatement de mon bureau !",
 "Comme tu voudras.",
-
+	"Votre espion m'a donné rendez-vous ici, monsieur le gouverneur.",
+	"Il m'a prévenu de votre visite. Le roi de France a tout intérêt à savoir ce que trament les Hollandais. Que vous a dit mon homme à Douwesen ?",
+	"Il m'a confirmé que les hommes qui m'ont dépouillé à Redmond étaient des soldats hollandais déguisés en Anglais.",
+	"Voilà justement mon espion. Il a du nouveau depuis votre dernière rencontre. Je lui laisse la parole.",
+	"Je vous écoute.",
+	"Mon homme n'est pas encore là. Repassez me voir, capitaine.",
+	"Je reviendrai."
 };

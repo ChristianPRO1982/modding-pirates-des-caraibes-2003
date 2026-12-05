@@ -528,6 +528,10 @@ void QuestComplete(string sQuestName)
 			B12B_FinishDouwesenSpyScene();
 		break;
 
+		case "PJ_B1_2B_FALAISE_SPY_START":
+			B12B_StartFalaiseSpyDialog();
+		break;
+
 		case "begining":
 			Locations[FindLocation("Treasure_Alcove")].locators_radius.goto.goto3 = 5.0;
 			

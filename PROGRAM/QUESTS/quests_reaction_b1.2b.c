@@ -394,21 +394,51 @@ void B12B_FinishDouwesenSpyScene()
 	B11_HideNpc(B12_NPC_SPY);
 }
 
-void B12B_SetSpyClean()
+bool B12B_SetSpyClean()
 {
+	ref pchar = GetMainCharacter();
 	ref spy;
+	float x, y, z;
+	string locator;
 
-	if (!B11_HasNpc(B12_NPC_SPY))
+	if (!IsEntity(loadedLocation) || !B11_HasNpc(B12_NPC_SPY))
 	{
-		return;
+		return false;
+	}
+	if (loadedLocation.id != "Falaise_De_Fleur_townhall")
+	{
+		return false;
 	}
 
 	spy = characterFromID(B12_NPC_SPY);
-	B12_SetModel(spy, "chameleon", "man");
+	if (IsEntity(spy) && spy.location == loadedLocation.id)
+	{
+		return true;
+	}
+
+	if (!GetCharacterPos(pchar, &x, &y, &z))
+	{
+		return false;
+	}
+	locator = LAi_FindNearestFreeLocator("goto", x, y, z);
+	if (locator == "")
+	{
+		return false;
+	}
+
+	B12_SetModel(spy, "soldier_fra6", "man");
 	B12_SetDialogFile(B12_NPC_SPY, B12_DIALOG_FILE_SPY);
 	B12_SetDialogNode(B12_NPC_SPY, "B1_2B_clean");
-	B11_PlaceNpc(B12_NPC_SPY, "Falaise_de_fleur_townhall", "goto");
-	LAi_SetCitizenType(spy);
+	LAi_SetStayTypeNoGroup(spy);
+	if (ChangeCharacterAddressGroup(spy, loadedLocation.id, "goto", locator))
+	{
+		if (IsEntity(spy))
+		{
+			return true;
+		}
+	}
+	B11_HideNpc(B12_NPC_SPY);
+	return false;
 }
 
 void B12B_SpawnDouwesenWitnesses()
@@ -501,17 +531,64 @@ void B12B_RegisterWitness(string witnessId)
 	B12B_SetStatus(B12B_STATUS_DOUWESEN_SPY);
 }
 
-void B12B_GovernorRedirect()
+bool B12B_CanDiscussFalaise()
 {
+	ref pchar = GetMainCharacter();
+	aref questBook;
+
+	if (B12B_GetStatus() != B12B_STATUS_FRENCH_GOVERNOR)
+	{
+		return false;
+	}
+	if (!CheckAttribute(pchar, "QuestInfo.PJ_B1_2B.Text"))
+	{
+		return false;
+	}
+
+	makearef(questBook, pchar.QuestInfo.PJ_B1_2B);
+	return CheckQuestRecord(questBook, "13");
+}
+
+bool B12B_GovernorRedirect()
+{
+	if (!B12B_CanDiscussFalaise())
+	{
+		return false;
+	}
+	if (!B12B_SetSpyClean())
+	{
+		return false;
+	}
+
 	B12B_SetStatus(B12B_STATUS_FRENCH_SPY);
 	AddQuestRecord(B12B_HEADER, "4");
-	B12B_SetSpyClean();
 	Log_SetStringToLog("PJ B1.2b: french governor redirected to spy");
+	return true;
+}
+
+void B12B_StartFalaiseSpyDialog()
+{
+	ref spy;
+
+	if (B12B_GetStatus() != B12B_STATUS_FRENCH_SPY)
+	{
+		return;
+	}
+	if (B12B_SetSpyClean())
+	{
+		spy = characterFromID(B12_NPC_SPY);
+		DialogMain(spy);
+	}
 }
 
 void B12B_SpyBriefingComplete()
 {
 	ref pchar = GetMainCharacter();
+
+	if (B12B_GetStatus() != B12B_STATUS_FRENCH_SPY)
+	{
+		return;
+	}
 
 	pchar.quest_b1_2b_french_spy_met = true;
 	B12B_SetStatus(B12B_STATUS_RETURN_SILEHARD);
@@ -738,6 +815,9 @@ void B1_2B_EnforceState()
 	if (spyClean)
 	{
 		B12B_SpawnDouwesenWitnesses();
+	}
+	if (status == B12B_STATUS_FRENCH_SPY)
+	{
 		B12B_SetSpyClean();
 	}
 

@@ -59,34 +59,39 @@ void ProcessDialogEvent()
 		break;
 
 		case "B1_2B_clean":
-			d.Text = "Nous nous sommes deja croises, mais la misere est un meilleur deguisement qu'un uniforme bien brosse.";
-			Link.l1 = "Je vous reconnais a peine sans vos haillons.";
+			d.Text = DLG_TEXT[6];
+			Link.l1 = DLG_TEXT[7];
 			Link.l1.go = "B1_2B_clean_2";
-			Diag.TempNode = "B1_2B_clean_repeat";
 		break;
 
 		case "B1_2B_clean_2":
-			d.Text = "Je n'ai pas pu les suivre jusqu'au bout. Les Hollandais ont pris la mer vers une ile separee, du cote de Isla Muelle.";
-			Link.l1 = "Et vous ignorez leur plage exacte ?";
+			d.Text = DLG_TEXT[8];
+			Link.l1 = DLG_TEXT[9];
 			Link.l1.go = "B1_2B_clean_3";
 		break;
 
 		case "B1_2B_clean_3":
+			d.Text = DLG_TEXT[10];
+			Link.l1 = DLG_TEXT[11];
+			Link.l1.go = "B1_2B_clean_done";
+		break;
+
+		case "B1_2B_clean_done":
 			QuestComplete_B1_2B("PJ_B1_2B_FRENCH_SPY");
-			d.Text = "J'ignore la plage. J'ignore leur dernier abri. Mais j'ai entendu parler d'un rite, et d'une secte dangereuse. Shango.";
-			Link.l1 = "C'est peu, mais assez pour relancer la piste.";
-			Link.l1.go = "exit";
+			Diag.TempNode = "B1_2B_clean_repeat";
+			Diag.CurrentNode = Diag.TempNode;
+			DialogExit();
 		break;
 
 		case "B1_2B_clean_repeat":
-			d.Text = "Je vous ai deja livre l'essentiel : Isla Muelle, une ile separee, et un rite de Shango. Pour le reste, retournez voir Silehard.";
-			Link.l1 = "Je m'en souviendrai.";
+			d.Text = DLG_TEXT[12];
+			Link.l1 = DLG_TEXT[13];
 			Link.l1.go = "exit";
 		break;
 
 		case "exit":
-			DialogExit();
 			Diag.CurrentNode = Diag.TempNode;
+			DialogExit();
 		break;
 	}
 }

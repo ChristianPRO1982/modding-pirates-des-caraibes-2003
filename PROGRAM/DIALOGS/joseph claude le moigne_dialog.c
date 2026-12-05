@@ -43,13 +43,13 @@ void ProcessDialogEvent()
 			{
 				Dialog.Text = DLG_TEXT[5] + npchar.name + " " + npchar.lastname + DLG_TEXT[6];
 				link.l1 = DLG_TEXT[7];
-				link.l1.go = "second time";
+				link.l1.go = "Second time";
 			}
 			else
 			{
 				Dialog.text = DLG_TEXT[8] + Address_form.fra + DLG_TEXT[9];
 				link.l1 = DLG_TEXT[10];
-				link.l1.go = "second time";
+				link.l1.go = "Second time";
 			}
 		break;
 
@@ -64,7 +64,44 @@ void ProcessDialogEvent()
 			}
 			link.l2 = DLG_TEXT[15];
 			link.l2.go = "node_2";
+			if (B12B_CanDiscussFalaise())
+			{
+				link.l3 = DLG_TEXT[84];
+				link.l3.go = "B1_2B_falaise_audience";
+			}
 			NextDiag.TempNode = "Second time";
+		break;
+
+		case "B1_2B_falaise_audience":
+			dialog.text = DLG_TEXT[85];
+			link.l1 = DLG_TEXT[86];
+			link.l1.go = "B1_2B_falaise_introduction";
+		break;
+
+		case "B1_2B_falaise_introduction":
+			if (B12B_GovernorRedirect())
+			{
+				dialog.text = DLG_TEXT[87];
+				link.l1 = DLG_TEXT[88];
+				link.l1.go = "B1_2B_falaise_handoff";
+			}
+			else
+			{
+				dialog.text = DLG_TEXT[89];
+				link.l1 = DLG_TEXT[90];
+				link.l1.go = "B1_2B_falaise_exit";
+			}
+		break;
+
+		case "B1_2B_falaise_handoff":
+			NextDiag.CurrentNode = NextDiag.TempNode;
+			AddDialogExitQuest("PJ_B1_2B_FALAISE_SPY_START");
+			DialogExit();
+		break;
+
+		case "B1_2B_falaise_exit":
+			NextDiag.CurrentNode = NextDiag.TempNode;
+			DialogExit();
 		break;
 
 		case "node_2":
