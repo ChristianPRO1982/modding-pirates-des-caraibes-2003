@@ -1,4 +1,4 @@
-string DLG_TEXT[71] = {
+string DLG_TEXT[81] = {
 	"Aaah. Capitaine ",
 	" servant sur le fameux ",
 	". ",
@@ -69,5 +69,15 @@ string DLG_TEXT[71] = {
 	"Je prends la route.",
 	"Vous avez ce que Barreto devait vous remettre. Maintenant, retournez à Redmond sans attirer l'attention.",
 	"Je poursuis.",
-	"À les entendre, j'ai cru qu'ils venaient d'un autre pays. Je serais bien en peine de vous dire lequel."
+	"À les entendre, j'ai cru qu'ils venaient d'un autre pays. Je serais bien en peine de vous dire lequel.",
+	"J'ai du nouveau sur les faux soldats.",
+	"Vous voilà, capitaine. Qu'avez-vous appris à Falaise de Fleur ?",
+	"Les Hollandais ont gagné Isla Muelle. Un espion français y a entendu parler d'un rite de Shango, mais il ignore où ils ont débarqué.",
+	"Isla Muelle, donc. Gagnez la Côte éloignée. De là, rejoignez la grotte où ils comptent tenir leur rite.",
+	"Vous en savez beaucoup pour un homme qui attendait mon rapport.",
+	"Vous avez votre destination, capitaine. Allez interrompre ce rite. Je veux savoir ce qu'ils préparent.",
+	"Je pars pour la Côte éloignée.",
+	"Pouvez-vous me rappeler où se tient le rite ?",
+	"La Côte éloignée, à Isla Muelle. Cherchez la grotte et interrompez le rite.",
+	"Je me mets en route."
 };

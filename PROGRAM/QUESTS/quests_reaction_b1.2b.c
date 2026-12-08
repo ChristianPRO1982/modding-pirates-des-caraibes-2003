@@ -156,6 +156,11 @@ void B12B_PrepareNavalDefense()
 		return;
 	}
 
+	if (!B11_HasNpc(B12_NPC_CAPTAIN1) || !B11_HasNpc(B12_NPC_CAPTAIN2))
+	{
+		return;
+	}
+
 	captain1 = characterFromID(B12_NPC_CAPTAIN1);
 	captain2 = characterFromID(B12_NPC_CAPTAIN2);
 
@@ -600,12 +605,20 @@ void B12B_SilehardDestination()
 {
 	ref pchar = GetMainCharacter();
 
+	if (B12B_GetStatus() != B12B_STATUS_RETURN_SILEHARD)
+	{
+		return;
+	}
+
 	pchar.quest_b1_2b_silehard_location_known = true;
 	B12B_SetStatus(B12B_STATUS_NAVAL_ASSAULT);
 	AddQuestRecord(B12B_HEADER, "6");
-	AddQuestRecord(B12B_HEADER, "7");
 	B12B_PrepareNavalDefense();
-	B12B_ApplyTravelLocks();
+	if (CheckAttribute(pchar, "quest_b1_2b_naval_prepared"))
+	{
+		AddQuestRecord(B12B_HEADER, "7");
+		B12B_ApplyTravelLocks();
+	}
 	Log_SetStringToLog("PJ B1.2b: Silehard named shore and cave");
 }
 

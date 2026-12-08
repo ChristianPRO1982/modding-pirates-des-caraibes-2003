@@ -104,6 +104,19 @@ void ProcessDialogEvent()
 				}
 			}
 
+			if (B12B_GetStatus() == B12B_STATUS_RETURN_SILEHARD)
+			{
+				Link.l1 = DLG_TEXT[71];
+				Link.l1.go = "B1_2B_return_report";
+				break;
+			}
+			if (B12B_GetStatus() == B12B_STATUS_NAVAL_ASSAULT)
+			{
+				Link.l1 = DLG_TEXT[78];
+				Link.l1.go = "B1_2B_destination_reminder";
+				break;
+			}
+
 			if (B1_IsAnotherSubquestActive(B11_TRANS_SUBQUEST) && !B1_IsSubquestActive(B12A_TRANS_SUBQUEST))
 			{
 				break;
@@ -266,6 +279,36 @@ void ProcessDialogEvent()
 			QuestComplete_B1_2A("PJ_B1_2A_SILEHARD_TRANSITION");
 			d.Text = "Bien. Vous allez reprendre leur piste. Vite. Proprement. Sans bruit. Je veux une enquete efficace, rapide et discrete. Retrouvons d'abord leur pays, puis leur port.";
 			Link.l1 = "Je vais leur trouver un accent, puis un refuge.";
+			Link.l1.go = "exit";
+		break;
+
+		case "B1_2B_return_report":
+			d.Text = DLG_TEXT[72];
+			Link.l1 = DLG_TEXT[73];
+			Link.l1.go = "B1_2B_named_destination";
+		break;
+
+		case "B1_2B_named_destination":
+			d.Text = DLG_TEXT[74];
+			Link.l1 = DLG_TEXT[75];
+			Link.l1.go = "B1_2B_ritual_orders";
+		break;
+
+		case "B1_2B_ritual_orders":
+			d.Text = DLG_TEXT[76];
+			Link.l1 = DLG_TEXT[77];
+			Link.l1.go = "B1_2B_destination_confirmed";
+		break;
+
+		case "B1_2B_destination_confirmed":
+			QuestComplete_B1_2B("PJ_B1_2B_SILEHARD_DESTINATION");
+			Diag.CurrentNode = Diag.TempNode;
+			DialogExit();
+		break;
+
+		case "B1_2B_destination_reminder":
+			d.Text = DLG_TEXT[79];
+			Link.l1 = DLG_TEXT[80];
 			Link.l1.go = "exit";
 		break;
 
