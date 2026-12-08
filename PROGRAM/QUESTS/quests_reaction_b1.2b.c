@@ -3,6 +3,8 @@
 #define B12B_HEADER "PJ_B1_2B"
 #define B12B_TRANS_SUBQUEST "B1.2b"
 
+#event_handler(EVENT_SEA_LOGIN, "B12B_FrigateOnSeaLogin");
+
 #define B12B_GROUP_CAPTAINS "B12B_NAVAL_CAPTAINS"
 #define B12B_GROUP_PRIESTS "B12B_SHANGO_PRIESTS"
 
@@ -141,67 +143,120 @@ bool B12B_AreNavalCaptainsDead()
 	return LAi_IsDead(characterFromID(B12_NPC_CAPTAIN1)) && LAi_IsDead(characterFromID(B12_NPC_CAPTAIN2));
 }
 
+int B12B_GetFrigateCaptainIndex()
+{
+	int captainIndex = GetCharacterIndex(B12_NPC_CAPTAIN1);
+	ref captain;
+
+	if (captainIndex >= 0)
+	{
+		return captainIndex;
+	}
+
+	// The captain needs a permanent slot, including in saves from before this encounter.
+	for (int i = BOARDING_CHARACTERS - 1; i > 0; i--)
+	{
+		captain = GetCharacter(i);
+		if (captain.id != "0")
+		{
+			continue;
+		}
+
+		captain.id = B12_NPC_CAPTAIN1;
+		captain.name = "Cornelis";
+		captain.lastname = "van der Velde";
+		captain.model = "offic_hol";
+		captain.model.animation = "man";
+		captain.nation = HOLLAND;
+		captain.rank = 25;
+		captain.skill.Leadership = 9;
+		captain.skill.Fencing = 8;
+		captain.skill.Sailing = 10;
+		captain.skill.Accuracy = 9;
+		captain.skill.Cannons = 10;
+		captain.skill.Grappling = 5;
+		captain.skill.Repair = 8;
+		captain.skill.Defence = 9;
+		captain.skill.Commerce = 3;
+		captain.skill.Sneak = 3;
+		captain.Ship.Type = SHIP_FRIGATE_HOLLAND;
+		captain.Ship.Name = "Furie de Shango";
+		captain.Ship.Stopped = false;
+		SetBaseShipData(captain);
+		LAi_NoRebirthEnable(captain);
+		return i;
+	}
+
+	Trace("PJ B1.2b: no free slot for the frigate captain");
+	return -1;
+}
+
 void B12B_PrepareNavalDefense()
 {
 	ref pchar = GetMainCharacter();
-	ref captain1;
-	ref captain2;
+	ref captain;
+	int captainIndex;
 
-	if (B12B_HasFleetDestroyed())
+	if (B12B_GetStatus() != B12B_STATUS_NAVAL_ASSAULT)
 	{
 		return;
 	}
-	if (CheckAttribute(pchar, "quest_b1_2b_naval_prepared"))
-	{
-		return;
-	}
-
-	if (!B11_HasNpc(B12_NPC_CAPTAIN1) || !B11_HasNpc(B12_NPC_CAPTAIN2))
+	if (B12B_HasFleetDestroyed() || CheckAttribute(pchar, "quest_b1_2b_naval_prepared"))
 	{
 		return;
 	}
 
-	captain1 = characterFromID(B12_NPC_CAPTAIN1);
-	captain2 = characterFromID(B12_NPC_CAPTAIN2);
+	captainIndex = B12B_GetFrigateCaptainIndex();
+	if (captainIndex < 0)
+	{
+		return;
+	}
+	captain = GetCharacter(captainIndex);
+	if (LAi_IsDead(captain))
+	{
+		return;
+	}
+	if (Group_CreateGroup(B12B_GROUP_CAPTAINS) < 0)
+	{
+		return;
+	}
 
-	B12B_CleanupNavalDefense();
-	B12_SetDialogFile(B12_NPC_CAPTAIN1, B12_DIALOG_FILE_CAPTAIN);
-	B12_SetDialogFile(B12_NPC_CAPTAIN2, B12_DIALOG_FILE_CAPTAIN);
-	B12_SetDialogNode(B12_NPC_CAPTAIN1, "B1_2B_captain");
-	B12_SetDialogNode(B12_NPC_CAPTAIN2, "B1_2B_captain_repeat");
-
-	captain1.nation = HOLLAND;
-	captain1.Ship.Type = SHIP_FRIGATE_HOLLAND;
-	SetBaseShipData(captain1);
-	captain1.Ship.Name = "Furie de Shango";
-
-	captain2.nation = HOLLAND;
-	captain2.Ship.Type = SHIP_CORVETTE_HOLLAND;
-	SetBaseShipData(captain2);
-	captain2.Ship.Name = "Veilleur de Muelle";
-
-	SetCharacterRelationBoth(GetCharacterIndex(B12_NPC_CAPTAIN1), GetMainCharacterIndex(), RELATION_ENEMY);
-	SetCharacterRelationBoth(GetCharacterIndex(B12_NPC_CAPTAIN2), GetMainCharacterIndex(), RELATION_ENEMY);
-
-	Group_CreateGroup(B12B_GROUP_CAPTAINS);
+	Character_SetAbordageEnable(captain, false);
+	SetCharacterRelationBoth(captainIndex, GetMainCharacterIndex(), RELATION_ENEMY);
 	Group_AddCharacter(B12B_GROUP_CAPTAINS, B12_NPC_CAPTAIN1);
-	Group_AddCharacter(B12B_GROUP_CAPTAINS, B12_NPC_CAPTAIN2);
 	Group_SetGroupCommander(B12B_GROUP_CAPTAINS, B12_NPC_CAPTAIN1);
-	Group_SetTaskAttack(B12B_GROUP_CAPTAINS, PLAYER_GROUP);
-	Group_SetPursuitGroup(B12B_GROUP_CAPTAINS, PLAYER_GROUP);
 	Group_SetAddress(B12B_GROUP_CAPTAINS, "IslaMuelle", "Quest_Ships", "Quest_Ship_2");
+	Group_SetPursuitGroup(B12B_GROUP_CAPTAINS, PLAYER_GROUP);
+	Group_SetTaskAttack(B12B_GROUP_CAPTAINS, PLAYER_GROUP);
 	Group_LockTask(B12B_GROUP_CAPTAINS);
 
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN1_DEAD.win_condition.l1 = "NPC_Death";
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN1_DEAD.win_condition.l1.character = B12_NPC_CAPTAIN1;
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN1_DEAD.win_condition = B12B_EVENT_NAVAL_DONE;
-
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN2_DEAD.win_condition.l1 = "NPC_Death";
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN2_DEAD.win_condition.l1.character = B12_NPC_CAPTAIN2;
-	pchar.quest.PJ_B1_2B_NAVAL_CAPTAIN2_DEAD.win_condition = B12B_EVENT_NAVAL_DONE;
-
 	pchar.quest_b1_2b_naval_prepared = true;
-	Log_SetStringToLog("PJ B1.2b: naval defense prepared");
+	Log_SetStringToLog("PJ B1.2b: Dutch frigate prepared");
+}
+
+void B12B_FrigateOnSeaLogin()
+{
+	ref pchar = GetMainCharacter();
+	ref captain;
+
+	if (B12B_GetStatus() != B12B_STATUS_NAVAL_ASSAULT)
+	{
+		return;
+	}
+	if (pchar.location != "IslaMuelle")
+	{
+		return;
+	}
+
+	B12B_PrepareNavalDefense();
+	if (CheckAttribute(pchar, "quest_b1_2b_naval_prepared") && B11_HasNpc(B12_NPC_CAPTAIN1))
+	{
+		captain = characterFromID(B12_NPC_CAPTAIN1);
+		if (!LAi_IsDead(captain))
+		{
+			AddQuestRecord(B12B_HEADER, "7");
+		}
+	}
 }
 
 string B12B_GetStatus()
@@ -614,11 +669,6 @@ void B12B_SilehardDestination()
 	B12B_SetStatus(B12B_STATUS_NAVAL_ASSAULT);
 	AddQuestRecord(B12B_HEADER, "6");
 	B12B_PrepareNavalDefense();
-	if (CheckAttribute(pchar, "quest_b1_2b_naval_prepared"))
-	{
-		AddQuestRecord(B12B_HEADER, "7");
-		B12B_ApplyTravelLocks();
-	}
 	Log_SetStringToLog("PJ B1.2b: Silehard named shore and cave");
 }
 
@@ -630,7 +680,7 @@ void B12B_StartNavalScene()
 	}
 
 	B12B_PrepareNavalDefense();
-	Log_SetStringToLog("Une fregate et une corvette hollandaises barrent l'acces a la Cote eloignee.");
+	Log_SetStringToLog("Une fregate hollandaise protege les abords de la Cote eloignee.");
 }
 
 void B12B_StartNavalFight()
