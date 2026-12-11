@@ -1098,5 +1098,9 @@ L'espion a suivi la piste des Hollandais jusqu'à Isla Muelle, où se prépare un r
 Silehard a situé le rite de Shango dans une grotte accessible depuis la Côte éloignée d'Isla Muelle. Il charge le capitaine d'interrompre le rite.
 #TEXT	7
 La Furie de Shango, une frégate hollandaise, attaque le navire du capitaine au large d'Isla Muelle. L'abordage est impossible.
+#TEXT	9
+Dans la grotte d'Isla Muelle, un prêtre de Shango officie sous la protection de soldats hollandais. Leur chef est celui de l'embuscade de Redmond.
+#TEXT	10
+Le rite de Shango a été interrompu. La lettre de cachet et le cadeau diplomatique sont introuvables dans la grotte.
 #TEXT	13
 L'espion français confirme que les soldats hollandais se faisaient passer pour des Anglais afin de brouiller le Portugal et l'Angleterre. Le rendez-vous est chez le gouverneur qui sert le roi ayant pris le soleil pour emblème.

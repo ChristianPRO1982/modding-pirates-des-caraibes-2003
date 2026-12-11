@@ -101,6 +101,7 @@ void QuestsCheck_forLocEnter()
 	S3_ProcessLocationEnter();
 	B1_1_ProcessLocationEnter();
 	B1_2A_ProcessLocationEnter();
+	B1_2B_ProcessLocationEnter();
 	QuestTracker_UpdateCurrentQuestState();
 }
 

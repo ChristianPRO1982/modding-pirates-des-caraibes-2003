@@ -69,18 +69,18 @@ void CreateCharacters()
 	ch.rank 	= 1;
 	ch.reputation = "50";
 	ch.experience = 0;//CalculateExperienceFromRank(sti(ch.rank));
-	ch.skill.Leadership = "1";
-	ch.skill.Fencing = "1";
-	ch.skill.Sailing = "1";
-	ch.skill.Accuracy = "1";
-	ch.skill.Cannons = "1";
-	ch.skill.Grappling = "1";
-	ch.skill.Repair = "1";
-	ch.skill.Defence = "1";
-	ch.skill.Commerce = "1";
-	ch.skill.Sneak = "1";
-	ch.skill.freeskill = 2;
-	ch.perks.freepoints = 1;
+	ch.skill.Leadership = "1";//Commandement
+	ch.skill.Fencing = "1";//Escrime
+	ch.skill.Sailing = "1";//Navigation
+	ch.skill.Accuracy = "1";//Précision
+	ch.skill.Cannons = "1";//Artillerie
+	ch.skill.Grappling = "1";//Abordage
+	ch.skill.Repair = "1";//Réparation
+	ch.skill.Defence = "1";//Défense
+	ch.skill.Commerce = "1";//Commerce
+	ch.skill.Sneak = "1";//Furtivité
+	ch.skill.freeskill = 2;//Points de compétence à répartir
+	ch.perks.freepoints = 1;//Points d?aptitude à répartir
 	ch.money = "1000";
 	ch.Ship.Name = "Victory";
 	// ch.Ship.Type = SHIP_FEARLESS;
@@ -163,7 +163,7 @@ void CreateCharacters()
 	// GiveItem2Character(ch, "blade2");
 	// GiveItem2Character(ch, "blade3");
 	// GiveItem2Character(ch, "blade4");
-	// GiveItem2Character(ch, "blade5");
+	// GiveItem2Character(ch, "blade5");//dague
 	// GiveItem2Character(ch, "blade6");
 	// GiveItem2Character(ch, "blade7");
 	// GiveItem2Character(ch, "blade8");
@@ -177,17 +177,17 @@ void CreateCharacters()
 	// GiveItem2Character(ch, "blade16");
 	// GiveItem2Character(ch, "blade17");
 	// GiveItem2Character(ch, "blade18");
-	// GiveItem2Character(ch, "blade19");
+	// GiveItem2Character(ch, "blade19");//bonne défense
 	// GiveItem2Character(ch, "blade20");
 	// GiveItem2Character(ch, "blade21");
 	// GiveItem2Character(ch, "blade22");
 	// GiveItem2Character(ch, "blade23");
-	// GiveItem2Character(ch, "pistol1");
-	// GiveItem2Character(ch, "pistol2");
-	// GiveItem2Character(ch, "pistol3");
-	// GiveItem2Character(ch, "pistol4");
-	// GiveItem2Character(ch, "pistol5");
-	// GiveItem2Character(ch, "pistol6");
+	// GiveItem2Character(ch, "pistol1");//petit
+	// GiveItem2Character(ch, "pistol2");//moyen
+	// GiveItem2Character(ch, "pistol3");//pétoire
+	// GiveItem2Character(ch, "pistol4");//4 coups
+	// GiveItem2Character(ch, "pistol5");//tireur d'élite
+	// GiveItem2Character(ch, "pistol6");//double canon
 	// GiveItem2Character(ch, "indian1");
 	// GiveItem2Character(ch, "indian2");
 	// GiveItem2Character(ch, "indian3");

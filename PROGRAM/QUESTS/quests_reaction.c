@@ -532,6 +532,14 @@ void QuestComplete(string sQuestName)
 			B12B_StartFalaiseSpyDialog();
 		break;
 
+		case "PJ_B1_2B_PRIEST_FIGHT":
+			B12B_StartPriestFight();
+		break;
+
+		case "PJ_B1_2B_PRIESTS_DONE":
+			B12B_FinishPriestFight();
+		break;
+
 		case "begining":
 			Locations[FindLocation("Treasure_Alcove")].locators_radius.goto.goto3 = 5.0;
 			

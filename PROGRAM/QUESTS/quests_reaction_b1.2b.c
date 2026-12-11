@@ -7,6 +7,7 @@
 
 #define B12B_GROUP_CAPTAINS "B12B_NAVAL_CAPTAINS"
 #define B12B_GROUP_PRIESTS "B12B_SHANGO_PRIESTS"
+#define B12B_NPC_RITUAL_PRIEST "PJ_B1_2_RitualPriest"
 
 #define B12B_STATUS_NOT_STARTED "not_started"
 #define B12B_STATUS_DOUWESEN_INQUIRY "douwesen_inquiry"
@@ -61,22 +62,28 @@ void B12B_SetReloadEnabled(string locationId, string reloadId, bool enabled)
 	}
 }
 
-void B12B_ApplyTravelLocks()
+bool B12B_CanReachRitual()
 {
-	string status = B12B_GetStatus();
-	bool shoreEnabled = B12B_HasFleetDestroyed();
-	bool caveEnabled = B12B_HasFleetDestroyed();
-	bool ritualEnabled = status == B12B_STATUS_RITUAL_CAVE || status == B12B_STATUS_PRIESTS_DEAD || status == B12B_STATUS_COMPLETED || status == B12B_STATUS_CLOSED;
+	ref pchar = GetMainCharacter();
 
-	if (!B12B_IsStarted())
+	if (!CheckAttribute(pchar, "quest_b1_2b_silehard_location_known"))
+	{
+		return false;
+	}
+	return sti(pchar.quest_b1_2b_silehard_location_known) == true;
+}
+
+void B12B_OpenRitualRoute()
+{
+	if (!B12B_CanReachRitual())
 	{
 		return;
 	}
 
-	Island_SetReloadEnableLocal("IslaMuelle", "reload_2", shoreEnabled);
-	B12B_SetReloadEnabled("Muelle_shore_02", "l1", caveEnabled);
-	B12B_SetReloadEnabled("Muelle_shore_02", "l3", caveEnabled);
-	B12B_SetReloadEnabled("Muelle_Cave", "l1", ritualEnabled);
+	Island_SetReloadEnableLocal("IslaMuelle", "reload_2", true);
+	B12B_SetReloadEnabled("Muelle_shore_02", "l1", true);
+	B12B_SetReloadEnabled("Muelle_shore_02", "l3", true);
+	B12B_SetReloadEnabled("Muelle_Cave", "l1", true);
 }
 
 void B12B_ResetFakeGuardPresentation()
@@ -143,6 +150,22 @@ bool B12B_AreNavalCaptainsDead()
 	return LAi_IsDead(characterFromID(B12_NPC_CAPTAIN1)) && LAi_IsDead(characterFromID(B12_NPC_CAPTAIN2));
 }
 
+int B12B_FindFreeQuestCharacterSlot()
+{
+	ref npc;
+
+	// Use a permanent slot below the boarding and encounter characters.
+	for (int i = BOARDING_CHARACTERS - 1; i > 0; i--)
+	{
+		npc = GetCharacter(i);
+		if (npc.id == "0")
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+
 int B12B_GetFrigateCaptainIndex()
 {
 	int captainIndex = GetCharacterIndex(B12_NPC_CAPTAIN1);
@@ -152,43 +175,37 @@ int B12B_GetFrigateCaptainIndex()
 	{
 		return captainIndex;
 	}
-
-	// The captain needs a permanent slot, including in saves from before this encounter.
-	for (int i = BOARDING_CHARACTERS - 1; i > 0; i--)
+	captainIndex = B12B_FindFreeQuestCharacterSlot();
+	if (captainIndex < 0)
 	{
-		captain = GetCharacter(i);
-		if (captain.id != "0")
-		{
-			continue;
-		}
-
-		captain.id = B12_NPC_CAPTAIN1;
-		captain.name = "Cornelis";
-		captain.lastname = "van der Velde";
-		captain.model = "offic_hol";
-		captain.model.animation = "man";
-		captain.nation = HOLLAND;
-		captain.rank = 25;
-		captain.skill.Leadership = 9;
-		captain.skill.Fencing = 8;
-		captain.skill.Sailing = 10;
-		captain.skill.Accuracy = 9;
-		captain.skill.Cannons = 10;
-		captain.skill.Grappling = 5;
-		captain.skill.Repair = 8;
-		captain.skill.Defence = 9;
-		captain.skill.Commerce = 3;
-		captain.skill.Sneak = 3;
-		captain.Ship.Type = SHIP_FRIGATE_HOLLAND;
-		captain.Ship.Name = "Furie de Shango";
-		captain.Ship.Stopped = false;
-		SetBaseShipData(captain);
-		LAi_NoRebirthEnable(captain);
-		return i;
+		Trace("PJ B1.2b: no free slot for the frigate captain");
+		return -1;
 	}
 
-	Trace("PJ B1.2b: no free slot for the frigate captain");
-	return -1;
+	captain = GetCharacter(captainIndex);
+	captain.id = B12_NPC_CAPTAIN1;
+	captain.name = "Cornelis";
+	captain.lastname = "van der Velde";
+	captain.model = "offic_hol";
+	captain.model.animation = "man";
+	captain.nation = HOLLAND;
+	captain.rank = 25;
+	captain.skill.Leadership = 9;
+	captain.skill.Fencing = 8;
+	captain.skill.Sailing = 10;
+	captain.skill.Accuracy = 9;
+	captain.skill.Cannons = 10;
+	captain.skill.Grappling = 5;
+	captain.skill.Repair = 8;
+	captain.skill.Defence = 9;
+	captain.skill.Commerce = 3;
+	captain.skill.Sneak = 3;
+	captain.Ship.Type = SHIP_FRIGATE_HOLLAND;
+	captain.Ship.Name = "Furie de Shango";
+	captain.Ship.Stopped = false;
+	SetBaseShipData(captain);
+	LAi_NoRebirthEnable(captain);
+	return captainIndex;
 }
 
 void B12B_PrepareNavalDefense()
@@ -197,7 +214,7 @@ void B12B_PrepareNavalDefense()
 	ref captain;
 	int captainIndex;
 
-	if (B12B_GetStatus() != B12B_STATUS_NAVAL_ASSAULT)
+	if (!B12B_CanReachRitual() || !B12B_IsStarted() || B12B_IsCompleted())
 	{
 		return;
 	}
@@ -239,7 +256,7 @@ void B12B_FrigateOnSeaLogin()
 	ref pchar = GetMainCharacter();
 	ref captain;
 
-	if (B12B_GetStatus() != B12B_STATUS_NAVAL_ASSAULT)
+	if (!B12B_CanReachRitual() || !B12B_IsStarted() || B12B_IsCompleted())
 	{
 		return;
 	}
@@ -248,6 +265,7 @@ void B12B_FrigateOnSeaLogin()
 		return;
 	}
 
+	B12B_OpenRitualRoute();
 	B12B_PrepareNavalDefense();
 	if (CheckAttribute(pchar, "quest_b1_2b_naval_prepared") && B11_HasNpc(B12_NPC_CAPTAIN1))
 	{
@@ -387,7 +405,8 @@ void B12B_ResetRuntime()
 	DeleteAttribute(pchar, "quest_b1_2b_fleet_destroyed");
 	DeleteAttribute(pchar, "quest_b1_2b_priests_dead");
 	DeleteAttribute(pchar, "quest_b1_2b_naval_scene_started");
-	DeleteAttribute(pchar, "quest_b1_2b_ritual_scene_started");
+	DeleteAttribute(pchar, "quest_b1_2b_ritual_fight_started");
+	DeleteAttribute(pchar, "quest.PJ_B1_2B_RITUAL_COMBAT");
 	DeleteAttribute(pchar, "quest_b1_2b_naval_prepared");
 	DeleteAttribute(pchar, "quest_b1_2b_war_timer_started");
 	DeleteAttribute(pchar, "quest_b1_3_available");
@@ -668,6 +687,7 @@ void B12B_SilehardDestination()
 	pchar.quest_b1_2b_silehard_location_known = true;
 	B12B_SetStatus(B12B_STATUS_NAVAL_ASSAULT);
 	AddQuestRecord(B12B_HEADER, "6");
+	B12B_OpenRitualRoute();
 	B12B_PrepareNavalDefense();
 	Log_SetStringToLog("PJ B1.2b: Silehard named shore and cave");
 }
@@ -706,84 +726,217 @@ void B12B_FinishNavalFight()
 	B12B_SetStatus(B12B_STATUS_RITUAL_CAVE);
 	AddQuestRecord(B12B_HEADER, "8");
 	B12B_CleanupNavalDefense();
-	B12B_ApplyTravelLocks();
+	B12B_OpenRitualRoute();
 	Log_SetStringToLog("PJ B1.2b: bay defense destroyed");
 }
 
-void B12B_PreparePriests()
+int B12B_GetRitualPriestIndex()
 {
-	ref guard1;
-	ref guard2;
-	ref chief;
+	int index = GetCharacterIndex(B12B_NPC_RITUAL_PRIEST);
+	ref priest;
 
-	guard1 = characterFromID(B12_NPC_GUARD1);
-	guard2 = characterFromID(B12_NPC_GUARD2);
-	chief = characterFromID(B12_NPC_GUARD_CHIEF);
+	if (index >= 0)
+	{
+		return index;
+	}
+	index = B12B_FindFreeQuestCharacterSlot();
+	if (index < 0)
+	{
+		Trace("PJ B1.2b: no free slot for the ritual priest");
+		return -1;
+	}
 
-	B12_SetModel(guard1, "animists2", "man");
-	B12_SetModel(guard2, "animists2", "man");
-	B12_SetModel(chief, "animists2", "man");
+	priest = GetCharacter(index);
+	priest.id = B12B_NPC_RITUAL_PRIEST;
+	priest.name = "Prêtre de Shango";
+	priest.lastname = "";
+	priest.sound_type = "priest";
+	priest.nation = HOLLAND;
+	priest.rank = 18;
+	priest.skill.Fencing = 8;
+	priest.skill.Defence = 7;
+	LAi_NoRebirthEnable(priest);
+	LAi_SetLoginTime(priest, 0.0, 24.0);
+	LAi_SetHP(priest, 100.0, 100.0);
+	GiveItem2Character(priest, "blade20");
+	EquipCharacterByItem(priest, "blade20");
+	return index;
+}
 
-	B12_SetDialogFile(B12_NPC_GUARD1, B12_DIALOG_FILE_PRIEST);
-	B12_SetDialogFile(B12_NPC_GUARD2, B12_DIALOG_FILE_PRIEST);
+string B12B_FindRitualLocator(string preferredLocator)
+{
+	ref pchar = GetMainCharacter();
+	aref point;
+	float x, y, z;
+
+	if (CheckAttribute(loadedLocation, "locators.goto." + preferredLocator))
+	{
+		makearef(point, loadedLocation.locators.goto.(preferredLocator));
+		x = stf(point.x);
+		y = stf(point.y);
+		z = stf(point.z);
+		if (CheckLocationPosition(loadedLocation, x, y, z))
+		{
+			return preferredLocator;
+		}
+		return LAi_FindNearestFreeLocator("goto", x, y, z);
+	}
+	if (GetCharacterPos(pchar, &x, &y, &z))
+	{
+		return LAi_FindNearestFreeLocator("goto", x, y, z);
+	}
+	return "";
+}
+
+bool B12B_PlaceRitualCombatant(string npcId, string model, string preferredLocator)
+{
+	ref npc;
+	string locator;
+
+	if (!B11_HasNpc(npcId))
+	{
+		return false;
+	}
+	npc = characterFromID(npcId);
+	if (!IsEntity(npc))
+	{
+		locator = B12B_FindRitualLocator(preferredLocator);
+		if (locator == "")
+		{
+			return false;
+		}
+		B12_SetModel(npc, model, "man");
+		if (!ChangeCharacterAddressGroup(npc, "Muelle_ANIMISTS", "goto", locator))
+		{
+			return false;
+		}
+		if (!IsEntity(npc))
+		{
+			B11_HideNpc(npcId);
+			return false;
+		}
+	}
+	LAi_SetStayTypeNoGroup(npc);
+	LAi_SetImmortal(npc, true);
+	LAi_group_MoveCharacter(npc, B12B_GROUP_PRIESTS);
+	return true;
+}
+
+bool B12B_PreparePriests()
+{
+	if (B12B_GetRitualPriestIndex() < 0)
+	{
+		return false;
+	}
+	if (!B12B_PlaceRitualCombatant(B12_NPC_GUARD_CHIEF, "offic_hol", "goto37"))
+	{
+		return false;
+	}
+	if (!B12B_PlaceRitualCombatant(B12B_NPC_RITUAL_PRIEST, "ANIMISTS1", "goto28"))
+	{
+		return false;
+	}
+	if (!B12B_PlaceRitualCombatant(B12_NPC_GUARD1, "soldier_hol2", "goto11"))
+	{
+		return false;
+	}
+	if (!B12B_PlaceRitualCombatant(B12_NPC_GUARD2, "soldier_hol3", "goto12"))
+	{
+		return false;
+	}
+
 	B12_SetDialogFile(B12_NPC_GUARD_CHIEF, B12_DIALOG_FILE_PRIEST_CHIEF);
-
-	B12_SetDialogNode(B12_NPC_GUARD1, "B1_2B_priest");
-	B12_SetDialogNode(B12_NPC_GUARD2, "B1_2B_priest");
 	B12_SetDialogNode(B12_NPC_GUARD_CHIEF, "B1_2B_priest_chief");
+	return true;
+}
 
-	B11_PlaceNpc(B12_NPC_GUARD1, "Muelle_ANIMISTS", "goto");
-	B11_PlaceNpc(B12_NPC_GUARD2, "Muelle_ANIMISTS", "goto");
-	B11_PlaceNpc(B12_NPC_GUARD_CHIEF, "Muelle_ANIMISTS", "goto");
+void B12B_ResumeRitualCombatant(string npcId)
+{
+	ref npc;
 
-	LAi_SetGuardianType(guard1);
-	LAi_SetGuardianType(guard2);
-	LAi_SetActorType(chief);
+	if (!B11_HasNpc(npcId))
+	{
+		return;
+	}
+	npc = characterFromID(npcId);
+	if (LAi_IsDead(npc))
+	{
+		return;
+	}
+	LAi_SetWarriorTypeNoGroup(npc);
+	LAi_SetImmortal(npc, false);
+	LAi_group_MoveCharacter(npc, B12B_GROUP_PRIESTS);
+}
+
+void B12B_ResumeRitualFight()
+{
+	B12B_ResumeRitualCombatant(B12_NPC_GUARD_CHIEF);
+	B12B_ResumeRitualCombatant(B12_NPC_GUARD1);
+	B12B_ResumeRitualCombatant(B12_NPC_GUARD2);
+	B12B_ResumeRitualCombatant(B12B_NPC_RITUAL_PRIEST);
+	LAi_group_FightGroups(B12B_GROUP_PRIESTS, LAI_GROUP_PLAYER, true);
 }
 
 void B12B_StartRitualScene()
 {
 	ref pchar = GetMainCharacter();
+	ref chief;
 
-	if (CheckAttribute(pchar, "quest_b1_2b_ritual_scene_started"))
+	if (CheckAttribute(pchar, "quest_b1_2b_ritual_fight_started"))
+	{
+		B12B_ResumeRitualFight();
+		return;
+	}
+	if (!B12B_PreparePriests())
 	{
 		return;
 	}
 
-	pchar.quest_b1_2b_ritual_scene_started = true;
 	AddQuestRecord(B12B_HEADER, "9");
-	B12B_PreparePriests();
-	LAi_LockFightMode(pchar, true);
-	LAi_ActorDialog(characterFromID(B12_NPC_GUARD_CHIEF), pchar, "", 12.0, 1.0);
+	chief = characterFromID(B12_NPC_GUARD_CHIEF);
+	LAi_SetActorTypeNoGroup(chief);
+	LAi_ActorDialog(chief, pchar, "", 12.0, 0);
 }
 
 void B12B_StartPriestFight()
 {
-	LAi_LockFightMode(GetMainCharacter(), false);
-	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD_CHIEF));
-	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD1));
-	LAi_SetWarriorType(characterFromID(B12_NPC_GUARD2));
+	ref pchar = GetMainCharacter();
 
-	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD_CHIEF), B12B_GROUP_PRIESTS);
-	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD1), B12B_GROUP_PRIESTS);
-	LAi_group_MoveCharacter(characterFromID(B12_NPC_GUARD2), B12B_GROUP_PRIESTS);
+	if (B12B_GetStatus() != B12B_STATUS_RITUAL_CAVE)
+	{
+		return;
+	}
+	if (CheckAttribute(pchar, "quest_b1_2b_ritual_fight_started"))
+	{
+		return;
+	}
 
-	LAi_group_SetCheck(B12B_GROUP_PRIESTS, B12B_EVENT_PRIESTS_DONE);
-	LAi_group_FightGroups(B12B_GROUP_PRIESTS, LAI_GROUP_PLAYER, true);
+	pchar.quest_b1_2b_ritual_fight_started = true;
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l1 = "NPC_Death";
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l1.character = B12_NPC_GUARD_CHIEF;
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l2 = "NPC_Death";
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l2.character = B12_NPC_GUARD1;
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l3 = "NPC_Death";
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l3.character = B12_NPC_GUARD2;
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l4 = "NPC_Death";
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition.l4.character = B12B_NPC_RITUAL_PRIEST;
+	pchar.quest.PJ_B1_2B_RITUAL_COMBAT.win_condition = B12B_EVENT_PRIESTS_DONE;
+	B12B_ResumeRitualFight();
 }
 
 void B12B_FinishPriestFight()
 {
 	ref pchar = GetMainCharacter();
 
+	if (B12B_GetStatus() != B12B_STATUS_RITUAL_CAVE)
+	{
+		return;
+	}
+
 	pchar.quest_b1_2b_priests_dead = true;
 	B12B_SetStatus(B12B_STATUS_PRIESTS_DEAD);
 	AddQuestRecord(B12B_HEADER, "10");
-	B12B_ResetFakeGuardPresentation();
-	B12_HideCoreB12Npcs();
-	LAi_LockFightMode(pchar, false);
-	B12B_ApplyTravelLocks();
-	Log_SetStringToLog("PJ B1.2b: priests eliminated");
+	Log_SetStringToLog("La lettre de cachet et le cadeau diplomatique sont introuvables.");
 }
 
 void B12B_FinalReport()
@@ -800,7 +953,7 @@ void B12B_FinalReport()
 	B12B_ResetFakeGuardPresentation();
 	B12_HideCoreB12Npcs();
 	B11_HideNpc(B12_NPC_SPY);
-	B12B_ApplyTravelLocks();
+	B12B_OpenRitualRoute();
 	pchar.quest.PJ_B1_2B_WAR_TIMER.win_condition.l1 = "Timer";
 	pchar.quest.PJ_B1_2B_WAR_TIMER.win_condition.l1.date.day = GetAddingDataDay(0, 0, 14);
 	pchar.quest.PJ_B1_2B_WAR_TIMER.win_condition.l1.date.month = GetAddingDataMonth(0, 0, 14);
@@ -850,7 +1003,7 @@ void B1_2B_EnforceState()
 		return;
 	}
 
-	B12B_ApplyTravelLocks();
+	B12B_OpenRitualRoute();
 
 	switch (status)
 	{
@@ -892,31 +1045,36 @@ void B1_2B_EnforceState()
 
 void B1_2B_ProcessLocationEnter()
 {
-	ref pchar = GetMainCharacter();
 	string status = B12B_GetStatus();
 
-	B12B_SyncTransverseState();
-
-	if (status == B12B_STATUS_NAVAL_ASSAULT)
+	if (!B12B_CanReachRitual() || !IsEntity(loadedLocation))
 	{
-		B12B_PrepareNavalDefense();
-
-		if (pchar.location == "Muelle_shore_02")
-		{
-			Log_SetStringToLog("La baie n'est pas encore sure. Il faut d'abord couler la fregate et la corvette.");
-		}
-		if (pchar.location == "Muelle_Cave")
-		{
-			Log_SetStringToLog("La grotte devra attendre. Il faut d'abord balayer la defense navale.");
-		}
-		if (pchar.location == "Muelle_ANIMISTS")
-		{
-			Log_SetStringToLog("Le rite est encore protege par la baie. Reprenez la mer.");
-		}
+		return;
 	}
-	if (status == B12B_STATUS_RITUAL_CAVE && pchar.location == "Muelle_ANIMISTS")
+
+	switch (loadedLocation.id)
 	{
-		QuestComplete_B1_2B(B12B_EVENT_RITUAL_SCENE);
+		case "Muelle_shore_02":
+			B12B_OpenRitualRoute();
+		break;
+
+		case "Muelle_Cave":
+			B12B_OpenRitualRoute();
+		break;
+
+		case "Muelle_ANIMISTS":
+			switch (status)
+			{
+				case B12B_STATUS_NAVAL_ASSAULT:
+					B12B_SetStatus(B12B_STATUS_RITUAL_CAVE);
+					B12B_StartRitualScene();
+				break;
+
+				case B12B_STATUS_RITUAL_CAVE:
+					B12B_StartRitualScene();
+				break;
+			}
+		break;
 	}
 }
 
