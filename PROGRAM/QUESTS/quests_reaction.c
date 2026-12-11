@@ -12516,11 +12516,29 @@ void QuestComplete(string sQuestName)
 			DoQuestReloadToLocation("redmond_residence", "goto", "goto3", "blaze_from_prison_to_residence_complete");
 			// la ligne si dessous uniquement pour le développement de la quête G1
 			characters[GetCharacterIndex("Robert Christopher Silehard")].dialog.filename = "PJ Quest B1 Robert Christopher Silehard_dialog.c";
-			// les lignes ci-dessous uniquement pour le développement de la quête B1.2a
-			// elles simulent une B1.1 déjà terminée pour proposer directement B1.2 chez Silehard
-			PChar.quest_b1_status = "b1_1_completed";
-			PChar.quest_b1_2a_available = "yes";
-			
+			// Raccourci de test : passer la remise des objets et commencer l'enquete.
+			if (B12B_GetStatus() == B12B_STATUS_NOT_STARTED)
+			{
+				if (B12A_IsStarted() && !B12A_IsCompleted())
+				{
+					B12A_ResetRuntime();
+				}
+				DeleteAttribute(PChar, "quest_b1_2a_available");
+				CloseQuestHeader(B12A_HEADER);
+				PChar.quest_b1_2a_status = B12A_STATUS_CLOSED;
+				B1_SetState(B12A_TRANS_SUBQUEST, B1_STEP_COMPLETED);
+				PChar.quest_b1_2b_letter_missing = "yes";
+				PChar.quest_b1_2b_gift_missing = "yes";
+				B1_AddJournalRecord("10");
+				B12B_StartQuest();
+			}
+
+			AddMoneyToCharacter(PChar, 500000);
+			if (sti(PChar.rank) < 25)
+			{
+				AddCharacterExp(PChar, CalculateExperienceFromRank(25) - sti(PChar.experience));
+			}
+			ChangeCharacterReputation(PChar, REPUTATION_MAX - sti(PChar.reputation));
 			Log_SetStringToLog(GlobalStringConvert("PJ_END_MQ_2"));
 		break;
 		// fin ajout PJ
