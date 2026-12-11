@@ -166,6 +166,12 @@ int B12B_FindFreeQuestCharacterSlot()
 	return -1;
 }
 
+void B12B_ConfigureFrigateCombat(ref captain)
+{
+	captain.Ship.Cannons.Type = CANNON_TYPE_CANNON_LBS24;
+	captain.perks.list.ShipDefenseProfessional = true;
+}
+
 int B12B_GetFrigateCaptainIndex()
 {
 	int captainIndex = GetCharacterIndex(B12_NPC_CAPTAIN1);
@@ -203,6 +209,7 @@ int B12B_GetFrigateCaptainIndex()
 	captain.Ship.Type = SHIP_FRIGATE_HOLLAND;
 	captain.Ship.Name = "Furie de Shango";
 	captain.Ship.Stopped = false;
+	B12B_ConfigureFrigateCombat(captain);
 	SetBaseShipData(captain);
 	LAi_NoRebirthEnable(captain);
 	return captainIndex;
@@ -272,6 +279,7 @@ void B12B_FrigateOnSeaLogin()
 		captain = characterFromID(B12_NPC_CAPTAIN1);
 		if (!LAi_IsDead(captain))
 		{
+			B12B_ConfigureFrigateCombat(captain);
 			AddQuestRecord(B12B_HEADER, "7");
 		}
 	}
@@ -752,14 +760,10 @@ int B12B_GetRitualPriestIndex()
 	priest.lastname = "";
 	priest.sound_type = "priest";
 	priest.nation = HOLLAND;
-	priest.rank = 18;
-	priest.skill.Fencing = 8;
 	priest.skill.Defence = 7;
 	LAi_NoRebirthEnable(priest);
 	LAi_SetLoginTime(priest, 0.0, 24.0);
 	LAi_SetHP(priest, 100.0, 100.0);
-	GiveItem2Character(priest, "blade20");
-	EquipCharacterByItem(priest, "blade20");
 	return index;
 }
 
@@ -788,6 +792,43 @@ string B12B_FindRitualLocator(string preferredLocator)
 	return "";
 }
 
+void B12B_EquipRitualWeapon(ref npc, string itemId)
+{
+	if (!CheckCharacterItem(npc, itemId))
+	{
+		GiveItem2Character(npc, itemId);
+	}
+	EquipCharacterByItem(npc, itemId);
+}
+
+void B12B_ConfigureRitualCombatant(ref npc)
+{
+	npc.skill.Sneak = 10;
+
+	if (npc.id == B12B_NPC_RITUAL_PRIEST)
+	{
+		npc.rank = 75;
+		npc.skill.Leadership = 10;
+		npc.skill.Fencing = 3;
+		B12B_EquipRitualWeapon(npc, "blade5");
+		if (CheckAttribute(npc, "equip.gun"))
+		{
+			RemoveCharacterEquip(npc, GUN_ITEM_TYPE);
+		}
+		return;
+	}
+
+	npc.rank = 50;
+	npc.skill.Leadership = 2;
+	npc.skill.Fencing = 10;
+	if (npc.id == B12_NPC_GUARD_CHIEF)
+	{
+		npc.skill.Leadership = 9;
+	}
+	B12B_EquipRitualWeapon(npc, "blade19");
+	B12B_EquipRitualWeapon(npc, "pistol3");
+}
+
 bool B12B_PlaceRitualCombatant(string npcId, string model, string preferredLocator)
 {
 	ref npc;
@@ -798,6 +839,7 @@ bool B12B_PlaceRitualCombatant(string npcId, string model, string preferredLocat
 		return false;
 	}
 	npc = characterFromID(npcId);
+	B12B_ConfigureRitualCombatant(npc);
 	if (!IsEntity(npc))
 	{
 		locator = B12B_FindRitualLocator(preferredLocator);
@@ -863,6 +905,7 @@ void B12B_ResumeRitualCombatant(string npcId)
 	{
 		return;
 	}
+	B12B_ConfigureRitualCombatant(npc);
 	LAi_SetWarriorTypeNoGroup(npc);
 	LAi_SetImmortal(npc, false);
 	LAi_group_MoveCharacter(npc, B12B_GROUP_PRIESTS);
